@@ -1,0 +1,9 @@
+{
+  "_comment": "Site owner fills this in with the real clinician reviewer. While `name` is empty, shared/nav.js renderClinicalReview() renders nothing in the footer and about/index.html shows the neutral 'Clinical review: pending' sentence instead — an unreviewed site must never imply review.",
+  "name": "",
+  "credentials": "",
+  "affiliation": "",
+  "reviewed_on": "",
+  "scope": "",
+  "profile_url": ""
+}

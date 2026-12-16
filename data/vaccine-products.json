@@ -1,0 +1,421 @@
+{
+  "_schema": "TinyHumanMD US vaccine product catalog for the clinic shot planner (catch-up/shot-planner.js). One entry per brand. antigens use the catch-up engine keys (catch-up/catch-up-engine.js SERIES ids) plus menb, flu, covid and rsv, which the engine does not compute. minAge is inclusive; maxAge is EXCLUSIVE (the product may be given only before that age), so 'through 4 years' is stored as maxAge 5 years. Units: days, weeks, months (calendar), years (calendar). licensedDoses lists, per antigen, the dose numbers in that antigen's series the product may be credited for; \"any\" means no product-level limit. rules are machine-readable flags the planner enforces; notes are for people. Ages and dose limits come only from the clinician spec (2026-11-06) and the clinical review; anything not stated there is left null and listed under OPEN QUESTIONS in docs/shot-planner.md.",
+  "version": 1,
+  "updated": "2026-11-27",
+  "ageGroups": [
+    { "id": "0-4y", "label": "0-4 yr" },
+    { "id": "4-6y", "label": "4-6 yr" },
+    { "id": "7-18y", "label": "7-18 yr" },
+    { "id": "all", "label": "All ages" }
+  ],
+  "antigenLabels": {
+    "hepb": "HepB",
+    "rv": "Rotavirus",
+    "dtap": "DTaP",
+    "hib": "Hib",
+    "pcv": "PCV",
+    "ipv": "IPV",
+    "mmr": "MMR",
+    "var": "Varicella",
+    "hepa": "HepA",
+    "menacwy": "MenACWY",
+    "tdap": "Tdap/Td",
+    "hpv": "HPV",
+    "menb": "MenB",
+    "flu": "Influenza",
+    "covid": "COVID-19",
+    "rsv": "RSV antibody"
+  },
+  "products": [
+    {
+      "id": "vaxelis", "brand": "Vaxelis", "maker": "MSP Vaccine Company (Merck and Sanofi)",
+      "label": "DTaP + IPV + Hib + HepB", "antigens": ["dtap", "ipv", "hib", "hepb"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 6, "unit": "weeks" }, "maxAge": { "value": 5, "unit": "years" },
+      "ageGroups": ["0-4y"],
+      "licensedDoses": { "dtap": [1, 2, 3], "ipv": [1, 2, 3], "hib": [1, 2, 3], "hepb": [1, 2, 3] },
+      "rules": ["notHepBBirthDose", "notHibBooster", "extraAntigenAllowed:hepb,ipv"],
+      "notes": "Licensed 6 weeks through 4 years, doses 1-3 only. Not for the HepB birth dose. Not for the Hib booster."
+    },
+    {
+      "id": "pediarix", "brand": "Pediarix", "maker": "GSK",
+      "label": "DTaP + HepB + IPV", "antigens": ["dtap", "hepb", "ipv"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 6, "unit": "weeks" }, "maxAge": { "value": 7, "unit": "years" },
+      "ageGroups": ["0-4y"],
+      "licensedDoses": { "dtap": [1, 2, 3], "hepb": [1, 2, 3], "ipv": [1, 2, 3] },
+      "rules": ["notHepBBirthDose", "extraAntigenAllowed:hepb,ipv"],
+      "notes": "Licensed 6 weeks through 6 years, doses 1-3 only. Not for the HepB birth dose."
+    },
+    {
+      "id": "pentacel", "brand": "Pentacel", "maker": "Sanofi",
+      "label": "DTaP + IPV + Hib", "antigens": ["dtap", "ipv", "hib"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 6, "unit": "weeks" }, "maxAge": { "value": 5, "unit": "years" },
+      "ageGroups": ["0-4y"],
+      "licensedDoses": { "dtap": [1, 2, 3, 4], "ipv": [1, 2, 3], "hib": [1, 2, 3, 4] },
+      "rules": ["pentacelDose4Ipv", "extraAntigenAllowed:ipv"],
+      "notes": "Licensed 6 weeks through 4 years as a 4-dose series. The IPV in a 4th Pentacel dose does not count as the final IPV dose: IPV is still due at 4 years or older."
+    },
+    {
+      "id": "kinrix", "brand": "Kinrix", "maker": "GSK",
+      "label": "DTaP + IPV", "antigens": ["dtap", "ipv"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 4, "unit": "years" }, "maxAge": { "value": 7, "unit": "years" },
+      "ageGroups": ["4-6y"],
+      "licensedDoses": { "dtap": [5], "ipv": [4] },
+      "rules": ["requiresAllComponentsDue"],
+      "notes": "Licensed 4 through 6 years for DTaP dose 5 and IPV dose 4 only."
+    },
+    {
+      "id": "quadracel", "brand": "Quadracel", "maker": "Sanofi",
+      "label": "DTaP + IPV", "antigens": ["dtap", "ipv"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 4, "unit": "years" }, "maxAge": { "value": 7, "unit": "years" },
+      "ageGroups": ["4-6y"],
+      "licensedDoses": { "dtap": [5], "ipv": [4, 5] },
+      "rules": ["requiresAllComponentsDue"],
+      "notes": "Licensed 4 through 6 years for DTaP dose 5 and IPV dose 4 or 5."
+    },
+    {
+      "id": "daptacel", "brand": "Daptacel", "maker": "Sanofi",
+      "label": "DTaP", "antigens": ["dtap"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 6, "unit": "weeks" }, "maxAge": { "value": 7, "unit": "years" },
+      "ageGroups": ["0-4y", "4-6y"],
+      "licensedDoses": { "dtap": [1, 2, 3, 4, 5] },
+      "rules": [],
+      "notes": "DTaP for children 6 weeks through 6 years."
+    },
+    {
+      "id": "infanrix", "brand": "Infanrix", "maker": "GSK",
+      "label": "DTaP", "antigens": ["dtap"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 6, "unit": "weeks" }, "maxAge": { "value": 7, "unit": "years" },
+      "ageGroups": ["0-4y", "4-6y"],
+      "licensedDoses": { "dtap": [1, 2, 3, 4, 5] },
+      "rules": [],
+      "notes": "DTaP for children 6 weeks through 6 years."
+    },
+    {
+      "id": "ipol", "brand": "IPOL", "maker": "Sanofi",
+      "label": "Polio (IPV)", "antigens": ["ipv"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 6, "unit": "weeks" }, "maxAge": null,
+      "ageGroups": ["0-4y", "4-6y", "7-18y"],
+      "licensedDoses": { "ipv": "any" },
+      "rules": [],
+      "notes": "Inactivated polio vaccine. IM or subcutaneous; counted as one shot."
+    },
+    {
+      "id": "acthib", "brand": "ActHIB", "maker": "Sanofi",
+      "label": "Hib", "antigens": ["hib"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 2, "unit": "months" }, "maxAge": { "value": 6, "unit": "years" },
+      "ageGroups": ["0-4y"],
+      "licensedDoses": { "hib": "any" },
+      "rules": [],
+      "notes": "PRP-T. Licensed 2 months through 5 years. 3-dose primary series."
+    },
+    {
+      "id": "hiberix", "brand": "Hiberix", "maker": "GSK",
+      "label": "Hib", "antigens": ["hib"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 6, "unit": "weeks" }, "maxAge": { "value": 5, "unit": "years" },
+      "ageGroups": ["0-4y"],
+      "licensedDoses": { "hib": "any" },
+      "rules": [],
+      "notes": "PRP-T. Licensed 6 weeks through 4 years. 3-dose primary series."
+    },
+    {
+      "id": "pedvaxhib", "brand": "PedvaxHIB", "maker": "Merck",
+      "label": "Hib", "antigens": ["hib"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 2, "unit": "months" }, "maxAge": { "value": 72, "unit": "months" },
+      "ageGroups": ["0-4y"],
+      "licensedDoses": { "hib": "any" },
+      "rules": ["hibPrpOmp"],
+      "notes": "PRP-OMP. Licensed 2 through 71 months. A PedvaxHIB-only primary series is 2 doses, then a booster at 12 months or older."
+    },
+    {
+      "id": "engerix-b", "brand": "Engerix-B", "maker": "GSK",
+      "label": "HepB", "antigens": ["hepb"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 0, "unit": "days" }, "maxAge": null,
+      "ageGroups": ["0-4y", "7-18y"],
+      "licensedDoses": { "hepb": "any" },
+      "rules": [],
+      "notes": "Hepatitis B, pediatric/adolescent formulation."
+    },
+    {
+      "id": "recombivax-hb", "brand": "Recombivax HB", "maker": "Merck",
+      "label": "HepB", "antigens": ["hepb"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 0, "unit": "days" }, "maxAge": null,
+      "ageGroups": ["0-4y", "7-18y"],
+      "licensedDoses": { "hepb": "any" },
+      "rules": [],
+      "notes": "Hepatitis B, pediatric/adolescent formulation. The 2-dose adolescent schedule is not planned by this tool."
+    },
+    {
+      "id": "prevnar-20", "brand": "Prevnar 20", "maker": "Pfizer",
+      "label": "PCV20", "antigens": ["pcv"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 6, "unit": "weeks" }, "maxAge": null,
+      "ageGroups": ["0-4y"],
+      "licensedDoses": { "pcv": "any" },
+      "rules": [],
+      "notes": "20-valent pneumococcal conjugate vaccine."
+    },
+    {
+      "id": "vaxneuvance", "brand": "Vaxneuvance", "maker": "Merck",
+      "label": "PCV15", "antigens": ["pcv"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 6, "unit": "weeks" }, "maxAge": null,
+      "ageGroups": ["0-4y"],
+      "licensedDoses": { "pcv": "any" },
+      "rules": [],
+      "notes": "15-valent pneumococcal conjugate vaccine."
+    },
+    {
+      "id": "rotateq", "brand": "RotaTeq", "maker": "Merck",
+      "label": "Rotavirus (RV5, oral)", "antigens": ["rv"],
+      "route": "oral", "countsAsShot": false,
+      "minAge": { "value": 6, "unit": "weeks" }, "maxAge": null,
+      "ageGroups": ["0-4y"],
+      "licensedDoses": { "rv": [1, 2, 3] },
+      "rules": ["rotavirusLimits", "rotavirus3Dose"],
+      "notes": "3-dose series. Do not start at 15 weeks or older (dose 1 by 14 weeks 6 days). No dose after 8 months 0 days."
+    },
+    {
+      "id": "rotarix", "brand": "Rotarix", "maker": "GSK",
+      "label": "Rotavirus (RV1, oral)", "antigens": ["rv"],
+      "route": "oral", "countsAsShot": false,
+      "minAge": { "value": 6, "unit": "weeks" }, "maxAge": null,
+      "ageGroups": ["0-4y"],
+      "licensedDoses": { "rv": [1, 2, 3] },
+      "rules": ["rotavirusLimits", "rotavirus2Dose"],
+      "notes": "2-dose series when every dose is Rotarix. If any dose was RotaTeq or an unknown brand, the series is 3 doses. Same age limits as RotaTeq."
+    },
+    {
+      "id": "beyfortus", "brand": "Beyfortus", "maker": "Sanofi and AstraZeneca",
+      "label": "Nirsevimab (RSV antibody)", "antigens": ["rsv"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 0, "unit": "days" }, "maxAge": null,
+      "ageGroups": ["0-4y"],
+      "licensedDoses": { "rsv": "any" },
+      "rules": ["seasonalAntibody"],
+      "notes": "Seasonal monoclonal antibody, not a catch-up vaccine. Used by the planner only if the catch-up engine lists an RSV item. Eligibility is in the RSV note on the catch-up page."
+    },
+    {
+      "id": "enflonsia", "brand": "Enflonsia", "maker": "Merck",
+      "label": "Clesrovimab (RSV antibody)", "antigens": ["rsv"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 0, "unit": "days" }, "maxAge": null,
+      "ageGroups": ["0-4y"],
+      "licensedDoses": { "rsv": "any" },
+      "rules": ["seasonalAntibody"],
+      "notes": "Seasonal monoclonal antibody, not a catch-up vaccine. Used by the planner only if the catch-up engine lists an RSV item."
+    },
+    {
+      "id": "mmr-ii", "brand": "M-M-R II", "maker": "Merck",
+      "label": "MMR", "antigens": ["mmr"],
+      "route": "SC", "countsAsShot": true,
+      "minAge": { "value": 12, "unit": "months" }, "maxAge": null,
+      "ageGroups": ["0-4y", "4-6y", "7-18y"],
+      "licensedDoses": { "mmr": "any" },
+      "rules": ["live"],
+      "notes": "Live vaccine. Same day as other live injectable or intranasal vaccines, or at least 28 days apart."
+    },
+    {
+      "id": "priorix", "brand": "Priorix", "maker": "GSK",
+      "label": "MMR", "antigens": ["mmr"],
+      "route": "SC", "countsAsShot": true,
+      "minAge": { "value": 12, "unit": "months" }, "maxAge": null,
+      "ageGroups": ["0-4y", "4-6y", "7-18y"],
+      "licensedDoses": { "mmr": "any" },
+      "rules": ["live"],
+      "notes": "Live vaccine. Same day as other live injectable or intranasal vaccines, or at least 28 days apart."
+    },
+    {
+      "id": "varivax", "brand": "Varivax", "maker": "Merck",
+      "label": "Varicella", "antigens": ["var"],
+      "route": "SC", "countsAsShot": true,
+      "minAge": { "value": 12, "unit": "months" }, "maxAge": null,
+      "ageGroups": ["0-4y", "4-6y", "7-18y"],
+      "licensedDoses": { "var": "any" },
+      "rules": ["live"],
+      "notes": "Live vaccine. Same day as other live injectable or intranasal vaccines, or at least 28 days apart."
+    },
+    {
+      "id": "proquad", "brand": "ProQuad", "maker": "Merck",
+      "label": "MMRV", "antigens": ["mmr", "var"],
+      "route": "SC", "countsAsShot": true,
+      "minAge": { "value": 12, "unit": "months" }, "maxAge": { "value": 13, "unit": "years" },
+      "ageGroups": ["0-4y", "4-6y"],
+      "licensedDoses": { "mmr": "any", "var": "any" },
+      "rules": ["live", "requiresAllComponentsDue", "mmrvDose1ParentPreference"],
+      "notes": "Licensed 12 months through 12 years. For dose 1 at 12-47 months, separate MMR + varicella is preferred; MMRV only if the parent prefers it."
+    },
+    {
+      "id": "havrix", "brand": "Havrix", "maker": "GSK",
+      "label": "HepA", "antigens": ["hepa"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 12, "unit": "months" }, "maxAge": null,
+      "ageGroups": ["0-4y", "7-18y"],
+      "licensedDoses": { "hepa": "any" },
+      "rules": [],
+      "notes": "Hepatitis A, pediatric formulation."
+    },
+    {
+      "id": "vaqta", "brand": "Vaqta", "maker": "Merck",
+      "label": "HepA", "antigens": ["hepa"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 12, "unit": "months" }, "maxAge": null,
+      "ageGroups": ["0-4y", "7-18y"],
+      "licensedDoses": { "hepa": "any" },
+      "rules": [],
+      "notes": "Hepatitis A, pediatric formulation."
+    },
+    {
+      "id": "adacel", "brand": "Adacel", "maker": "Sanofi",
+      "label": "Tdap", "antigens": ["tdap"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 10, "unit": "years" }, "maxAge": { "value": 65, "unit": "years" },
+      "ageGroups": ["7-18y"],
+      "licensedDoses": { "tdap": "any" },
+      "rules": ["pertussis"],
+      "notes": "Tdap. Licensed 10 through 64 years. ACIP use at 7-9 years is off-label and is not planned automatically."
+    },
+    {
+      "id": "boostrix", "brand": "Boostrix", "maker": "GSK",
+      "label": "Tdap", "antigens": ["tdap"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 10, "unit": "years" }, "maxAge": null,
+      "ageGroups": ["7-18y"],
+      "licensedDoses": { "tdap": "any" },
+      "rules": ["pertussis"],
+      "notes": "Tdap. Licensed from 10 years. ACIP use at 7-9 years is off-label and is not planned automatically."
+    },
+    {
+      "id": "tenivac", "brand": "Tenivac", "maker": "Sanofi",
+      "label": "Td", "antigens": ["tdap"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 7, "unit": "years" }, "maxAge": null,
+      "ageGroups": ["7-18y"],
+      "licensedDoses": { "tdap": "any" },
+      "rules": ["tdOnly"],
+      "notes": "Td (no pertussis). Used only for dose 2 or later of a multi-dose tetanus catch-up series; dose 1 and any single routine dose need Tdap."
+    },
+    {
+      "id": "tdvax", "brand": "TdVax", "maker": "MassBiologics",
+      "label": "Td", "antigens": ["tdap"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 7, "unit": "years" }, "maxAge": null,
+      "ageGroups": ["7-18y"],
+      "licensedDoses": { "tdap": "any" },
+      "rules": ["tdOnly"],
+      "notes": "Td (no pertussis). Used only for dose 2 or later of a multi-dose tetanus catch-up series; dose 1 and any single routine dose need Tdap."
+    },
+    {
+      "id": "gardasil-9", "brand": "Gardasil 9", "maker": "Merck",
+      "label": "HPV", "antigens": ["hpv"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 9, "unit": "years" }, "maxAge": { "value": 46, "unit": "years" },
+      "ageGroups": ["7-18y"],
+      "licensedDoses": { "hpv": "any" },
+      "rules": [],
+      "notes": "9-valent HPV, licensed 9 through 45 years."
+    },
+    {
+      "id": "menveo", "brand": "Menveo", "maker": "GSK",
+      "label": "MenACWY", "antigens": ["menacwy"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 2, "unit": "months" }, "maxAge": { "value": 56, "unit": "years" },
+      "ageGroups": ["7-18y"],
+      "licensedDoses": { "menacwy": "any" },
+      "rules": [],
+      "notes": "MenACWY-CRM, licensed 2 months through 55 years."
+    },
+    {
+      "id": "menquadfi", "brand": "MenQuadfi", "maker": "Sanofi",
+      "label": "MenACWY", "antigens": ["menacwy"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 6, "unit": "weeks" }, "maxAge": null,
+      "ageGroups": ["7-18y"],
+      "licensedDoses": { "menacwy": "any" },
+      "rules": [],
+      "notes": "MenACWY-TT. Infant approval (from 6 weeks) per the spec source; routine use in this tool is the adolescent series."
+    },
+    {
+      "id": "bexsero", "brand": "Bexsero", "maker": "GSK",
+      "label": "MenB", "antigens": ["menb"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 10, "unit": "years" }, "maxAge": { "value": 26, "unit": "years" },
+      "ageGroups": ["7-18y"],
+      "licensedDoses": { "menb": "any" },
+      "rules": ["menbFamily:bexsero"],
+      "notes": "MenB-4C, licensed 10 through 25 years. Not interchangeable with Trumenba: finish the series with the same family (Bexsero or Penmenvy)."
+    },
+    {
+      "id": "trumenba", "brand": "Trumenba", "maker": "Pfizer",
+      "label": "MenB", "antigens": ["menb"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 10, "unit": "years" }, "maxAge": { "value": 26, "unit": "years" },
+      "ageGroups": ["7-18y"],
+      "licensedDoses": { "menb": "any" },
+      "rules": ["menbFamily:trumenba"],
+      "notes": "MenB-FHbp, licensed 10 through 25 years. Not interchangeable with Bexsero: finish the series with the same family (Trumenba or Penbraya)."
+    },
+    {
+      "id": "penbraya", "brand": "Penbraya", "maker": "Pfizer",
+      "label": "MenACWY + MenB", "antigens": ["menacwy", "menb"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 10, "unit": "years" }, "maxAge": { "value": 26, "unit": "years" },
+      "ageGroups": ["7-18y"],
+      "licensedDoses": { "menacwy": "any", "menb": "any" },
+      "rules": ["requiresAllComponentsDue", "menbFamily:trumenba"],
+      "notes": "MenABCWY, licensed 10 through 25 years. Only when MenACWY and MenB are both due at the same visit. MenB component is the Trumenba family."
+    },
+    {
+      "id": "penmenvy", "brand": "Penmenvy", "maker": "GSK",
+      "label": "MenACWY + MenB", "antigens": ["menacwy", "menb"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 10, "unit": "years" }, "maxAge": { "value": 26, "unit": "years" },
+      "ageGroups": ["7-18y"],
+      "licensedDoses": { "menacwy": "any", "menb": "any" },
+      "rules": ["requiresAllComponentsDue", "menbFamily:bexsero"],
+      "notes": "MenABCWY, licensed 10 through 25 years. Only when MenACWY and MenB are both due at the same visit. MenB component is the Bexsero family."
+    },
+    {
+      "id": "flu-injectable", "brand": "Influenza (injectable)", "maker": "Various",
+      "label": "Influenza, injectable", "antigens": ["flu"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 6, "unit": "months" }, "maxAge": null,
+      "ageGroups": ["all"],
+      "licensedDoses": { "flu": "any" },
+      "rules": ["generic"],
+      "notes": "Generic entry for any age-appropriate injectable influenza vaccine. Check the product's licensed age and dose volume."
+    },
+    {
+      "id": "flu-laiv", "brand": "FluMist (LAIV)", "maker": "AstraZeneca",
+      "label": "Influenza, live nasal", "antigens": ["flu"],
+      "route": "nasal", "countsAsShot": false,
+      "minAge": { "value": 2, "unit": "years" }, "maxAge": { "value": 50, "unit": "years" },
+      "ageGroups": ["all"],
+      "licensedDoses": { "flu": "any" },
+      "rules": ["live", "laiv", "generic"],
+      "notes": "Live attenuated nasal influenza vaccine, 2 through 49 years. Live: same day as MMR/varicella/MMRV or 28+ days apart. Screen for LAIV contraindications."
+    },
+    {
+      "id": "covid-19", "brand": "COVID-19 vaccine", "maker": "Various",
+      "label": "COVID-19", "antigens": ["covid"],
+      "route": "IM", "countsAsShot": true,
+      "minAge": { "value": 6, "unit": "months" }, "maxAge": null,
+      "ageGroups": ["all"],
+      "licensedDoses": { "covid": "any" },
+      "rules": ["generic"],
+      "notes": "Generic entry for any age-appropriate COVID-19 vaccine. Licensed ages differ by product: check the product in hand."
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Free Pediatric Calculators for Clinicians | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/" />
+  <meta name="description" content="Twenty free pediatric calculators for the bedside: vaccines, growth, bilirubin, fluids, dosing, PECARN and more, each guideline-cited. Works offline." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/" />
+  <meta property="og:title" content="Free Pediatric Calculators for Clinicians | TinyHumanMD" />
+  <meta property="og:description" content="Every TinyHumanMD pediatric clinical calculator in one place." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/design.css" />
+  <link rel="stylesheet" href="calculators.css" />
+  <link rel="manifest" href="../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Pediatric Calculators for Clinicians | TinyHumanMD" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-blue">Pediatric Toolkit</span>
+        <h1 class="tool-title">Pediatric Calculators for Clinicians</h1>
+        <p class="tool-subtitle">Free pediatric tools for clinicians: every TinyHumanMD clinical calculator in one place. Built for the bedside, offline-capable, no accounts. Not sure which one? Read <a href="/guides/pediatric-calculators/">which pediatric calculator to use when</a>.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Toolbar: search · sort · view toggle -->
+      <div class="calc-toolbar" role="region" aria-label="Calculator search and filters">
+        <div class="calc-toolbar-search">
+          <svg class="calc-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input
+            type="search"
+            id="calcSearch"
+            class="calc-search-input"
+            placeholder="Search calculators, tags, sources…"
+            aria-label="Search calculators"
+            autocomplete="off"
+          />
+          <button type="button" class="calc-search-clear" id="calcSearchClear" aria-label="Clear search" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="calc-toolbar-controls">
+          <label class="calc-sort-wrap" for="calcSort">
+            <span class="calc-sort-label">Sort</span>
+            <select id="calcSort" class="calc-sort-select" aria-label="Sort calculators">
+              <option value="name-asc">Name (A→Z)</option>
+              <option value="name-desc">Name (Z→A)</option>
+              <option value="recent">Recently added</option>
+              <option value="specialty">Specialty</option>
+            </select>
+          </label>
+
+          <div class="calc-view-toggle" role="tablist" aria-label="View mode">
+            <button type="button" role="tab" id="calcViewTable" class="calc-view-btn is-active" aria-selected="true" aria-controls="calcContent" data-view="table" aria-label="Table view">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+              <span>Table</span>
+            </button>
+            <button type="button" role="tab" id="calcViewGrid" class="calc-view-btn" aria-selected="false" aria-controls="calcContent" data-view="grid" aria-label="Grid view">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span>Grid</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active tag chips + clear all -->
+      <div class="calc-active-filters" id="calcActiveFilters" role="status" aria-live="polite" hidden>
+        <span class="calc-active-label">Filters:</span>
+        <div class="calc-active-chips" id="calcActiveChips"></div>
+        <button type="button" class="calc-clear-all" id="calcClearAll">Clear all</button>
+      </div>
+
+      <!-- Result count for screen readers + visible count on narrow screens -->
+      <p class="calc-result-count" id="calcResultCount" aria-live="polite"></p>
+
+      <!-- Content: table view (default) or grid view -->
+      <div id="calcContent" class="calc-content" role="tabpanel" aria-labelledby="calcViewTable">
+        <!-- TABLE VIEW (rendered by calculators.js) -->
+        <div class="calc-table-wrap" id="calcTableWrap">
+          <table class="calc-table" id="calcTable">
+            <caption class="visually-hidden">All TinyHumanMD calculators</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="calc-th-name">Calculator</th>
+                <th scope="col" class="calc-th-tags">Tags</th>
+                <th scope="col" class="calc-th-source">Source</th>
+              </tr>
+            </thead>
+            <tbody id="calcTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- GRID VIEW (rendered by calculators.js) -->
+        <div class="calc-grid" id="calcGrid" hidden></div>
+
+        <!-- Empty state -->
+        <div class="calc-empty" id="calcEmpty" hidden>
+          <p>No calculators match <strong id="calcEmptyQuery"></strong>.</p>
+          <button type="button" class="calc-clear-all" id="calcEmptyClear">Clear filters</button>
+        </div>
+      </div>
+
+      <p class="calc-footnote">More calculators coming. <button class="calc-footnote-btn" type="button" id="suggestCalcBtn">Suggest one →</button></p>
+    </div>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="container">
+      <p>© <span id="footerYear"></span> TinyHumanMD · <a href="/about/">About</a> · <a href="/guides/">Guides</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+      <p class="footer-disclaimer">For clinical decision support only — not a substitute for clinical judgment.</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../shared/analytics-config.js"></script>
+  <script src="../shared/analytics.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../shared/nav.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="calculators.js"></script>
+  <script>
+    document.getElementById('suggestCalcBtn').addEventListener('click', function () {
+      if (window.TinyHumanSuggest && typeof window.TinyHumanSuggest.open === 'function') {
+        window.TinyHumanSuggest.open('calc_footnote');
+        return;
+      }
+      // Fallback: forward to the header button if the new API isn't loaded yet.
+      var btn = document.getElementById('suggest-addition-btn');
+      if (btn) btn.click();
+    });
+  </script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

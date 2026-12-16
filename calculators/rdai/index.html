@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>RDAI Bronchiolitis Severity Score Calculator | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/rdai/" />
+  <meta name="description" content="Score bronchiolitis severity in infants from wheezing and retractions on the 0-17 Respiratory Distress Assessment Instrument (Lowell 1987). Free, offline." />
+  <meta name="keywords" content="RDAI, respiratory distress, bronchiolitis, wheezing, retractions, bronchiolitis severity, respiratory assessment, pediatric respiratory, infant respiratory distress" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/rdai/" />
+  <meta property="og:title" content="RDAI Bronchiolitis Severity Score Calculator | TinyHumanMD" />
+  <meta property="og:description" content="RDAI bronchiolitis severity scoring: wheezing and retraction components, total 0–17. Lowell 1987." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RDAI Bronchiolitis Severity Score Calculator | TinyHumanMD" />
+  <meta name="twitter:description" content="Calculate RDAI score for bronchiolitis severity assessment. Wheezing location/extent + retractions." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/design.css" />
+  <link rel="stylesheet" href="rdai.css" />
+  <link rel="manifest" href="../../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-blue">Lowell DI et al. 1987</span>
+        <h1 class="tool-title">RDAI Bronchiolitis Severity Score Calculator</h1>
+        <p class="tool-subtitle">Bronchiolitis severity scoring. Wheezing and retraction components, total score 0–17. Validated in infants with bronchiolitis.</p>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <div id="formErrors" class="field-error" role="alert" aria-live="polite" style="display:none"></div>
+
+      <!-- RDAI Form -->
+      <div class="tool-card">
+        <h2>RDAI Components</h2>
+
+        <!-- Wheezing section -->
+        <div class="rdai-section">
+          <div class="section-header">
+            <span class="section-badge">Wheezing</span>
+            <span class="section-max">Max 8 pts</span>
+          </div>
+          <p class="retraction-note">Score wheezing in upper and lower lung fields. 0 None · 1 End-expiratory · 2 Entire expiration · 3 Inspiration and expiration · 4 Audible without stethoscope or silent chest.</p>
+
+          <!-- Wheezing. Upper lung fields -->
+          <div class="criterion-section">
+            <div class="criterion-header">
+              <span class="criterion-num">1</span>
+              <div class="criterion-name">Wheezing. Upper lung fields</div>
+            </div>
+            <div class="score-row score-row-5" role="group" aria-label="Wheezing upper lung fields score">
+              <label class="score-opt"><input type="radio" name="wheezingUpper" value="0" /><span class="score-num">0</span><span class="score-desc">None</span></label>
+              <label class="score-opt"><input type="radio" name="wheezingUpper" value="1" /><span class="score-num">1</span><span class="score-desc">End-expiratory only</span></label>
+              <label class="score-opt"><input type="radio" name="wheezingUpper" value="2" /><span class="score-num">2</span><span class="score-desc">Entire expiration</span></label>
+              <label class="score-opt"><input type="radio" name="wheezingUpper" value="3" /><span class="score-num">3</span><span class="score-desc">Inspiration &amp; expiration</span></label>
+              <label class="score-opt"><input type="radio" name="wheezingUpper" value="4" /><span class="score-num">4</span><span class="score-desc">Audible without stethoscope / silent chest</span></label>
+            </div>
+          </div>
+
+          <!-- Wheezing. Lower lung fields -->
+          <div class="criterion-section">
+            <div class="criterion-header">
+              <span class="criterion-num">2</span>
+              <div class="criterion-name">Wheezing. Lower lung fields</div>
+            </div>
+            <div class="score-row score-row-5" role="group" aria-label="Wheezing lower lung fields score">
+              <label class="score-opt"><input type="radio" name="wheezingLower" value="0" /><span class="score-num">0</span><span class="score-desc">None</span></label>
+              <label class="score-opt"><input type="radio" name="wheezingLower" value="1" /><span class="score-num">1</span><span class="score-desc">End-expiratory only</span></label>
+              <label class="score-opt"><input type="radio" name="wheezingLower" value="2" /><span class="score-num">2</span><span class="score-desc">Entire expiration</span></label>
+              <label class="score-opt"><input type="radio" name="wheezingLower" value="3" /><span class="score-num">3</span><span class="score-desc">Inspiration &amp; expiration</span></label>
+              <label class="score-opt"><input type="radio" name="wheezingLower" value="4" /><span class="score-num">4</span><span class="score-desc">Audible without stethoscope / silent chest</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Retractions section -->
+        <div class="rdai-section">
+          <div class="section-header">
+            <span class="section-badge section-badge-alt">Retractions</span>
+            <span class="section-max">Max 9 pts</span>
+          </div>
+          <p class="retraction-note">Score each of 4 anatomic sites 0–3 (None / Mild / Moderate / Severe). Site sum is capped at 9 per the published Lowell 1987 RDAI.</p>
+
+          <!-- Supraclavicular -->
+          <div class="criterion-section">
+            <div class="criterion-header">
+              <span class="criterion-num">3</span>
+              <div class="criterion-name">Supraclavicular Retractions</div>
+            </div>
+            <div class="score-row score-row-4" role="group" aria-label="Supraclavicular retractions score">
+              <label class="score-opt"><input type="radio" name="supraclavicular" value="0" /><span class="score-num">0</span><span class="score-desc">None</span></label>
+              <label class="score-opt"><input type="radio" name="supraclavicular" value="1" /><span class="score-num">1</span><span class="score-desc">Mild</span></label>
+              <label class="score-opt"><input type="radio" name="supraclavicular" value="2" /><span class="score-num">2</span><span class="score-desc">Moderate</span></label>
+              <label class="score-opt"><input type="radio" name="supraclavicular" value="3" /><span class="score-num">3</span><span class="score-desc">Severe</span></label>
+            </div>
+          </div>
+
+          <!-- Intercostal -->
+          <div class="criterion-section">
+            <div class="criterion-header">
+              <span class="criterion-num">4</span>
+              <div class="criterion-name">Intercostal Retractions</div>
+            </div>
+            <div class="score-row score-row-4" role="group" aria-label="Intercostal retractions score">
+              <label class="score-opt"><input type="radio" name="intercostal" value="0" /><span class="score-num">0</span><span class="score-desc">None</span></label>
+              <label class="score-opt"><input type="radio" name="intercostal" value="1" /><span class="score-num">1</span><span class="score-desc">Mild</span></label>
+              <label class="score-opt"><input type="radio" name="intercostal" value="2" /><span class="score-num">2</span><span class="score-desc">Moderate</span></label>
+              <label class="score-opt"><input type="radio" name="intercostal" value="3" /><span class="score-num">3</span><span class="score-desc">Severe</span></label>
+            </div>
+          </div>
+
+          <!-- Substernal -->
+          <div class="criterion-section">
+            <div class="criterion-header">
+              <span class="criterion-num">5</span>
+              <div class="criterion-name">Substernal Retractions</div>
+            </div>
+            <div class="score-row score-row-4" role="group" aria-label="Substernal retractions score">
+              <label class="score-opt"><input type="radio" name="substernal" value="0" /><span class="score-num">0</span><span class="score-desc">None</span></label>
+              <label class="score-opt"><input type="radio" name="substernal" value="1" /><span class="score-num">1</span><span class="score-desc">Mild</span></label>
+              <label class="score-opt"><input type="radio" name="substernal" value="2" /><span class="score-num">2</span><span class="score-desc">Moderate</span></label>
+              <label class="score-opt"><input type="radio" name="substernal" value="3" /><span class="score-num">3</span><span class="score-desc">Severe</span></label>
+            </div>
+          </div>
+
+          <!-- Subcostal -->
+          <div class="criterion-section">
+            <div class="criterion-header">
+              <span class="criterion-num">6</span>
+              <div class="criterion-name">Subcostal Retractions</div>
+            </div>
+            <div class="score-row score-row-4" role="group" aria-label="Subcostal retractions score">
+              <label class="score-opt"><input type="radio" name="subcostal" value="0" /><span class="score-num">0</span><span class="score-desc">None</span></label>
+              <label class="score-opt"><input type="radio" name="subcostal" value="1" /><span class="score-num">1</span><span class="score-desc">Mild</span></label>
+              <label class="score-opt"><input type="radio" name="subcostal" value="2" /><span class="score-num">2</span><span class="score-desc">Moderate</span></label>
+              <label class="score-opt"><input type="radio" name="subcostal" value="3" /><span class="score-num">3</span><span class="score-desc">Severe</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:var(--s-5)">
+          <button class="btn btn-primary" id="calcBtn">Calculate</button>
+          <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Results card -->
+      <div class="tool-card" id="resultsCard" style="display:none" role="status" aria-live="polite">
+        <div id="staleNotice" class="stale-notice" hidden>Inputs changed. Recalculate to update these results.</div>
+        <h2>RDAI Score Result</h2>
+        <div id="riskBanner" class="risk-banner"></div>
+        <div class="result-grid" id="resultsGrid"></div>
+        <div class="score-breakdown" id="scoreBreakdown"></div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-secondary" id="downloadPdfBtn" hidden>Download PDF</button>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data never leaves this device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions About RDAI and Bronchiolitis</h2>
+
+      <div class="faq-item">
+        <button class="faq-question">What is the RDAI and what is it used for?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The <strong>Respiratory Distress Assessment Instrument (RDAI)</strong> was developed by Lowell et al. (1987) as a standardized scoring tool for assessing severity of respiratory distress in infants with bronchiolitis. It quantifies wheezing graded across upper and lower lung fields (0–8) and retractions across four anatomic sites. Supraclavicular, intercostal, substernal, and subcostal (0–9, capped). For a total of 0–17.</p>
+          <p>It was originally used to measure response to epinephrine in infants with wheezing. RDAI is useful for tracking clinical response to therapy and communicating disease severity.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">How are RDAI scores interpreted?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>RDAI scores are typically interpreted as:</p>
+          <ul>
+            <li><strong>0–3:</strong> Mild respiratory distress. Suitable for discharge home with return precautions</li>
+            <li><strong>4–8:</strong> Moderate respiratory distress. Further treatment and observation warranted</li>
+            <li><strong>9–12:</strong> Severe respiratory distress. Escalation of care required</li>
+            <li><strong>≥13:</strong> Impending respiratory failure. Immediate stabilization, consider PICU</li>
+          </ul>
+          <p>These bands guide management but should be interpreted in context with O₂ saturation, respiratory rate, feeding ability, and parental concerns.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">What treatments are recommended for bronchiolitis per current AAP guidelines?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>Per AAP 2014 (updated) bronchiolitis guidelines:</p>
+          <ul>
+            <li><strong>Supportive care:</strong> Supplemental O₂ if SpO₂ &lt;90–92%, nasal suctioning, hydration (oral or IV if needed)</li>
+            <li><strong>Bronchodilators (albuterol, racemic epinephrine):</strong> Not routinely recommended; may be trialed but continued only if objective improvement documented</li>
+            <li><strong>Steroids:</strong> Not recommended (no proven benefit)</li>
+            <li><strong>Antibiotics:</strong> Not recommended unless bacterial co-infection confirmed</li>
+            <li><strong>Hypertonic saline (3%):</strong> May be considered for inpatients; evidence mixed</li>
+          </ul>
+          <p>Treatment decisions should be based on the clinical picture, O₂ saturation, feeding, and RDAI response to any trialed interventions.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">When is hospitalization indicated for bronchiolitis?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>Consider hospitalization when: SpO₂ &lt;90–92% on room air, significant respiratory distress (RDAI ≥4 with inadequate response to supportive care), apnea or cyanotic episodes, inability to feed, age &lt;12 weeks (especially &lt;3 months), prematurity (&lt;34 weeks), hemodynamically significant congenital heart disease, or significant immunocompromise.</p>
+          <p>Social factors (parental reliability, distance from care, no transportation) also factor into admission decisions.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">What are the limitations of the RDAI?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The RDAI has several limitations: (1) it focuses on wheezing and retractions but does not capture O₂ saturation, respiratory rate, or feeding ability. Important clinical parameters; (2) inter-rater variability exists in assessing wheezing extent and retraction severity, especially across raters of differing experience; (3) it was validated in the context of epinephrine response in bronchiolitis, not as a standalone discharge/admission tool; (4) several modified versions exist in the literature (varying retraction-site sets, addition of nasal flaring/grunting). Document the version used when tracking serial scores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="related-tools-placeholder"></div>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p>Reference: <a href="https://pubmed.ncbi.nlm.nih.gov/3588129/" target="_blank" rel="noopener">Lowell DI, Lister G, Von Koss H, McCarthy P. Wheezing in infants: the response to epinephrine. Pediatrics 1987;79(6):939-945</a>.</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols.</p>
+      <p class="footer-legal-links"><a href="/guides/">Clinical Guides</a> <span aria-hidden="true">|</span> <a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+      <p class="footer-disclaimer-short">Not medical advice. Always consult a qualified healthcare provider.</p>
+    </div>
+  </footer>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the RDAI and what is it used for?","acceptedAnswer":{"@type":"Answer","text":"The Respiratory Distress Assessment Instrument (RDAI) by Lowell et al. 1987 scores bronchiolitis severity via wheezing (upper and lower lung fields, 0–8) and retractions (4 sites, 0–9 capped) for a total of 0–17. Used to track response to therapy and communicate severity."}},{"@type":"Question","name":"How are RDAI scores interpreted?","acceptedAnswer":{"@type":"Answer","text":"0–3: Mild. 4–8: Moderate. 9–12: Severe. ≥13: Impending respiratory failure. Interpret with O₂ sat, respiratory rate, feeding, and parental concerns."}},{"@type":"Question","name":"What treatments are recommended for bronchiolitis?","acceptedAnswer":{"@type":"Answer","text":"Per AAP 2014: supportive care (O₂, suctioning, hydration). Bronchodilators only if objective improvement. No steroids, no antibiotics unless bacterial co-infection."}},{"@type":"Question","name":"When is hospitalization indicated for bronchiolitis?","acceptedAnswer":{"@type":"Answer","text":"SpO₂ <90-92%, RDAI ≥4 with inadequate response, apnea, inability to feed, age <12 weeks, prematurity, significant CHD, or immunocompromise."}},{"@type":"Question","name":"What are the limitations of the RDAI?","acceptedAnswer":{"@type":"Answer","text":"Does not capture O₂ sat, RR, or feeding. Inter-rater variability exists. Originally validated for epinephrine response, not as standalone admission/discharge tool."}}]}
+  </script>
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://tinyhumanmd.com/calculators/"},{"@type":"ListItem","position":3,"name":"RDAI Bronchiolitis","item":"https://tinyhumanmd.com/calculators/rdai/"}]}
+  </script>
+  <!-- Structured Data: MedicalWebPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MedicalWebPage","name":"RDAI. Respiratory Distress Assessment Instrument for Bronchiolitis","description":"RDAI bronchiolitis severity scoring calculator. Wheezing and retraction components, total 0–17. Lowell DI et al. Pediatrics 1987.","url":"https://tinyhumanmd.com/calculators/rdai/","inLanguage":"en-US","isAccessibleForFree":true,"about":[{"@type":"MedicalCondition","name":"Bronchiolitis","dateModified":"2026-06-15"},{"@type":"MedicalCondition","name":"Respiratory Distress"},{"@type":"MedicalCondition","name":"Wheezing in Infants"}],"specialty":{"@type":"MedicalSpecialty","name":"Pediatrics"}}
+  </script>
+
+  <script src="../../shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../../shared/nav.js"></script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../../shared/analytics-config.js"></script>
+  <script src="../../shared/analytics.js"></script>
+  <script src="../../shared/seo.js"></script>
+  <script src="../../shared/pdf.js"></script>
+  <script src="rdai.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

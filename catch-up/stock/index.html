@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Clinic Vaccine Stock | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/catch-up/stock/" />
+  <meta name="description" content="Tick the vaccine brands your clinic has in stock so the catch-up shot planner can cover due doses in the fewest injections. Saved on this device only." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="stylesheet" href="/shared/design.css" />
+  <link rel="stylesheet" href="/catch-up/catch-up.css" />
+  <link rel="stylesheet" href="/catch-up/shot-planner.css" />
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-blue">Shot planner · step 1 of 2</span>
+        <h1 class="tool-title">Clinic Vaccine Stock</h1>
+        <p class="tool-subtitle">Tick the brands your clinic has. The planner uses only these to cover the due doses in the fewest shots. Saved in this browser; nothing leaves the device.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="sp-backlinks" aria-label="Shot planner">
+        <a href="/catch-up/">&larr; Back to the catch-up calculator</a>
+      </nav>
+
+      <div id="caseNotice" class="plan-note level-info" hidden></div>
+
+      <div class="tool-card">
+        <h2>Clinic</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="clinicName">Clinic name (shown on the parent handout)</label>
+            <input type="text" id="clinicName" maxlength="100" autocomplete="organization" placeholder="e.g. Riverside Pediatrics" />
+          </div>
+        </div>
+        <div class="sp-actions">
+          <button type="button" class="btn btn-secondary" id="exportBtn">Export setup file</button>
+          <label class="btn btn-secondary stock-file-label" for="importFile">Import setup file
+            <input type="file" id="importFile" class="stock-file-input" accept="application/json,.json" />
+          </label>
+        </div>
+        <div id="stockError" class="calc-error" role="alert" aria-live="polite" style="display:none"></div>
+        <div id="stockStatus" class="sp-status" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="tool-card">
+        <h2>Brands in stock</h2>
+        <p class="sp-note">All brands start ticked. A brand listed under two age headings is one setting: ticking it in one place ticks it in both.</p>
+        <div id="stockGroups"><p class="sp-note">Loading the product list&hellip;</p></div>
+      </div>
+
+      <div class="form-row" style="justify-content:center;margin-bottom:var(--s-4)">
+        <a class="btn btn-primary" id="continueBtn" href="/catch-up/plan/" style="padding:12px 40px;font-size:var(--text-base)">Continue to the plan &rarr;</a>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your stock setup is saved in this browser only. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p>US brands only. Licensed ages and dose limits from the product labels as summarised in the clinician specification; see <a href="/catch-up/">the catch-up calculator</a> for the ACIP rules.</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols.</p>
+      <p class="footer-legal-links"><a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"Catch-Up Immunization Calculator","item":"https://tinyhumanmd.com/catch-up/"},{"@type":"ListItem","position":3,"name":"Clinic Vaccine Stock","item":"https://tinyhumanmd.com/catch-up/stock/"}]}
+  </script>
+
+  <!-- Deliberately no analytics, Sentry or web fonts on the shot-planner
+       pages: they hold patient-entered data and make no third-party requests. -->
+  <script src="/shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="/shared/nav.js"></script>
+  <script src="/catch-up/clinic-stock.js"></script>
+  <script src="/catch-up/stock/stock.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

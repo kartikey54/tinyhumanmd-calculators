@@ -1,0 +1,149 @@
+{
+  "_source": "Kemper AR, Newman TB, Slaughter JL, Maisels MJ, Watchko JF, Downs SM, Grout RW, Bundy DG, Stark AR, Bogen DL, Holmes AV, Feldman-Winter LB, Bhutani VK, Brown SR, Maradiaga Panayotti GM, Okechukwu K, Rappo PD, Russell TL. Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation. Pediatrics. 2022;150(3):e2022058859. doi:10.1542/peds.2022-058859",
+  "_note": "AAP 2022 Figure 7 postdischarge follow-up banding, keyed on (phototherapy threshold - measured TcB/TSB) in mg/dL: a POSITIVE difference means the measured bilirubin is below the hour-specific phototherapy threshold. Bands, sub-row conditions, recommendations, options and footnotes are transcribed verbatim from Figure 7 and KAS 24. Only the postdischarge-follow-up portion of the source dataset is carried here; its escalation-of-care, urgent-exchange and bilirubin/albumin-ratio sections are out of scope for this page and were not shipped, and neither were the four author-composed narrative fields that dataset's own verification flagged as restatements rather than quotations.",
+  "_unit": "mg/dL",
+  "approximate": false,
+  "_meta": {
+    "dataset": "aap2022-postdischarge-followup-figure7",
+    "units": "mg/dL total serum bilirubin (TSB) unless stated; ages in hours after birth",
+    "citation": "Kemper AR, Newman TB, Slaughter JL, Maisels MJ, Watchko JF, Downs SM, Grout RW, Bundy DG, Stark AR, Bogen DL, Holmes AV, Feldman-Winter LB, Bhutani VK, Brown SR, Maradiaga Panayotti GM, Okechukwu K, Rappo PD, Russell TL. Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation. Pediatrics. 2022;150(3):e2022058859. doi:10.1542/peds.2022-058859",
+    "url": "https://publications.aap.org/pediatrics/article/150/3/e2022058859/188726/Clinical-Practice-Guideline-Revision-Management-of",
+    "urlUsedForRetrieval": "https://web.archive.org/web/20251218113525/https://publications.aap.org/pediatrics/article/150/3/e2022058859/188726/Clinical-Practice-Guideline-Revision-Management-of",
+    "retrievalNote": "publications.aap.org returns HTTP 403 to non-browser clients (Cloudflare bot check). The full open-access text was read from the Internet Archive snapshot dated 2025-12-18 of the same article, and Figures 4 and 7 were read from the figure images in that snapshot.",
+    "tableReference": "Figure 7 (flow diagram + embedded table) and KAS 24",
+    "valuesAreDerived": false,
+    "transcriptionNote": "All bands, timings and numeric criteria below are transcribed verbatim (or near-verbatim with wording preserved) from the guideline text and from Figures 4 and 7. Nothing is interpolated or inferred.",
+    "gaps": [
+      "Figure 7 is a flow diagram, not a numeric table; no band is given for a NEGATIVE difference (TSB at or above the phototherapy threshold) because that branch exits the diagram to 'Begin phototherapy'.",
+      "Figure 7 gives no follow-up guidance for infants < 12 h old or infants who received phototherapy during the birth hospitalization; the guideline states data are insufficient. The only stated fallback for a < 12 h discharge is captured in preconditions.",
+      "Figure 7's own box words the confirmation rule as 'Measure TSB if TcB exceeds 3.0 mg/dL below the phototherapy treatment threshold'; KAS 6 in the body text words the identical rule as 'if the TcB exceeds or is within 3 mg/dL of the phototherapy treatment threshold'. Both reduce to TcB > threshold - 3.0. The Figure 7 phrasing is kept verbatim in preconditions.",
+      "The sub-row conditions that key on discharge timing ('Discharging <72 hours' / 'Discharging >=72 hours') depend on a planned discharge time, which this dataset does not carry and a calculator collecting only postnatal age cannot infer; both sub-rows must be shown."
+    ]
+  },
+  "postdischargeFollowUp": {
+    "_reference": "Figure 7: 'Flow diagram for infants during the birth hospitalization to determine postdischarge follow-up for infants who have not received phototherapy.' Plus KAS 24.",
+    "kas24": "KAS 24: Beginning at least 12 hours after birth, if discharge is being considered, the difference between the bilirubin concentration measured closest to discharge and the phototherapy threshold at the time of the bilirubin measurement should be calculated and used to guide follow-up, as detailed in Fig 7. (Aggregate Evidence Quality Grade C, Recommendation)",
+    "keyName": "phototherapyThresholdMinusTcbOrTsb",
+    "keyDefinition": "Figure 7 column header, verbatim: 'Phototherapy threshold minus TcB or TSB' (mg/dL). Positive values mean the measured bilirubin is BELOW the hour-specific phototherapy threshold.",
+    "preconditions": [
+      "Start: TcB or TSB measure in infant >=12 hours old.",
+      "Determine hour-specific phototherapy threshold based on gestational age and presence of a known hyperbilirubinemia neurotoxicity risk factor (Table 2) from Figure 2 or Figure 3.",
+      "Measure TSB if TcB exceeds 3.0 mg/dL below the phototherapy treatment threshold or if the TcB is >=15 mg/dL.",
+      "If TSB is at or above the phototherapy threshold: begin phototherapy (this table does not apply).",
+      "Figure 7 is only applicable for infants at least 12 hours after birth and for infants who have not received phototherapy before discharge.",
+      "Any infant discharged before 12 hours of age should have a follow-up bilirubin measure between 24 and 48 hours of age."
+    ],
+    "footnotes": {
+      "a": "Use clinical judgment and shared decision making to determine when to repeat the bilirubin measure within this 4 to 24 hour time window.",
+      "b": "Clinical judgment decisions should include physical examination, the presence of risk factors for the development of hyperbilirubinemia (Table 1) or hyperbilirubinemia neurotoxicity risk factors (Table 2), feeding adequacy, weight trajectory, and family support."
+    },
+    "bands": [
+      {
+        "bandLabel": "0.1-1.9 mg/dL",
+        "minMgDl": 0.1,
+        "maxMgDl": 1.9,
+        "subrows": [
+          {
+            "condition": "Age <24 hours",
+            "recommendation": "Delay discharge, consider phototherapy, measure TSB in 4 to 8 hours",
+            "options": null,
+            "footnoteRefs": []
+          },
+          {
+            "condition": "Age >=24 hours",
+            "recommendation": "Measure TSB in 4 to 24 hours",
+            "options": [
+              "Delay discharge and consider phototherapy",
+              "Discharge with home phototherapy if all considerations in the guideline are met",
+              "Discharge without phototherapy but with close follow-up"
+            ],
+            "footnoteRefs": [
+              "a"
+            ]
+          }
+        ]
+      },
+      {
+        "bandLabel": "2.0-3.4 mg/dL",
+        "minMgDl": 2.0,
+        "maxMgDl": 3.4,
+        "subrows": [
+          {
+            "condition": "Regardless of age or discharge time",
+            "recommendation": "TSB or TcB in 4 to 24 hours",
+            "options": null,
+            "footnoteRefs": [
+              "a"
+            ]
+          }
+        ]
+      },
+      {
+        "bandLabel": "3.5-5.4 mg/dL",
+        "minMgDl": 3.5,
+        "maxMgDl": 5.4,
+        "subrows": [
+          {
+            "condition": "Regardless of age or discharge time",
+            "recommendation": "TSB or TcB in 1-2 days",
+            "options": null,
+            "footnoteRefs": []
+          }
+        ]
+      },
+      {
+        "bandLabel": "5.5-6.9 mg/dL",
+        "minMgDl": 5.5,
+        "maxMgDl": 6.9,
+        "subrows": [
+          {
+            "condition": "Discharging <72 hours",
+            "recommendation": "Follow-up within 2 days; TcB or TSB according to clinical judgment",
+            "options": null,
+            "footnoteRefs": [
+              "b"
+            ]
+          },
+          {
+            "condition": "Discharging >=72 hours",
+            "recommendation": "Clinical judgment",
+            "options": null,
+            "footnoteRefs": [
+              "b"
+            ]
+          }
+        ]
+      },
+      {
+        "bandLabel": ">=7.0 mg/dL",
+        "minMgDl": 7.0,
+        "maxMgDl": null,
+        "subrows": [
+          {
+            "condition": "Discharging <72 hours",
+            "recommendation": "Follow-up within 3 days; TcB or TSB according to clinical judgment",
+            "options": null,
+            "footnoteRefs": [
+              "b"
+            ]
+          },
+          {
+            "condition": "Discharging >=72 hours",
+            "recommendation": "Clinical judgment",
+            "options": null,
+            "footnoteRefs": [
+              "b"
+            ]
+          }
+        ]
+      }
+    ],
+    "additionalText": [
+      "The current guideline recommends using the difference between the bilirubin concentration and the phototherapy threshold at the time of measurement to determine the interval between discharge and follow-up and the need for additional TSB or TcB measurements (Fig 7).",
+      "The timing of postdischarge follow-up (Fig 7) should also take into consideration the presence of other hyperbilirubinemia risk factors (Table 1).",
+      "These follow-up guidelines are based only on the management of hyperbilirubinemia. Other considerations that may influence the timing of follow-up include gestational age, postnatal age, assessment of breastfeeding, weight loss from birth weight, and assessment of the well-being of the infant and parents.",
+      "Once a spontaneous decline in TcB or TSB (ie, not associated with phototherapy) over at least 6 hours has been documented, the risk of subsequent hyperbilirubinemia is low and it is not necessary to obtain additional bilirubin measurements unless there are other worrisome signs, such as worsening jaundice or acute illness."
+    ],
+    "supersedesBhutaniNomogram": "Those follow-up recommendations used a previous risk nomogram (Fig 2 in the 2004 guideline, based on the 1999 study of Bhutani et al) that did not take gestational age and hyperbilirubinemia neurotoxicity risk factors into account and was created from a study population that excluded DAT positive infants."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "tinyhumanmd-calculators",
+  "version": "1.0.0",
+  "description": "Open-source pediatric clinical calculators from TinyHumanMD. Static HTML, CSS and vanilla JavaScript.",
+  "license": "Apache-2.0",
+  "private": true,
+  "scripts": {
+    "serve": "node scripts/serve.mjs 8788",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run --reporter=default",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "vitest": "^4.1.5"
+  }
+}

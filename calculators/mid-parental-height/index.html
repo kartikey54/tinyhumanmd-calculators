@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Mid-Parental Target Height Calculator | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/mid-parental-height/" />
+  <meta name="description" content="Estimate a child's target adult height from both parents' heights with the Tanner 1970 method and its plus or minus 8.5 cm range. Free, works offline." />
+  <meta name="keywords" content="mid-parental height calculator, target height calculator, predicted adult height, Tanner formula, mid parental height, genetic height potential, short stature workup, CDC stature percentile, height prediction children" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/mid-parental-height/" />
+  <meta property="og:title" content="Mid-Parental Target Height Calculator | TinyHumanMD" />
+  <meta property="og:description" content="Target adult height from parental heights (Tanner 1970) with the ±8.5 cm expected range and the CDC stature percentile at 20 years." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mid-Parental Target Height Calculator | TinyHumanMD" />
+  <meta name="twitter:description" content="Target adult height from parental heights (Tanner 1970) with the ±8.5 cm expected range." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/design.css" />
+  <link rel="stylesheet" href="mid-parental-height.css" />
+  <link rel="manifest" href="../../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-blue">Tanner 1970</span>
+        <h1 class="tool-title">Mid-Parental Target Height Calculator</h1>
+        <p class="tool-subtitle">Target adult height from the biological parents' heights, with the ±8.5&nbsp;cm expected range and the CDC stature percentile of the target at 20 years.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="tool-card">
+        <h2>Parental Heights</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="heightUnit">Height unit</label>
+            <select id="heightUnit">
+              <option value="cm" selected>Centimetres (cm)</option>
+              <option value="in">Inches (in)</option>
+            </select>
+            <span class="helper">Switching converts what you have already typed.</span>
+          </div>
+          <div class="form-group">
+            <label for="childSex">Child's sex</label>
+            <select id="childSex">
+              <option value="">Select...</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+            <span class="helper">Adds 13&nbsp;cm for boys, subtracts 13&nbsp;cm for girls.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="motherHeight" id="motherHeightLabel">Mother's height (cm)</label>
+            <input type="number" id="motherHeight" inputmode="decimal" step="0.1" placeholder="e.g. 165" min="120" max="220" />
+            <span class="helper" id="motherHeightHelp">120–220 cm</span>
+          </div>
+          <div class="form-group">
+            <label for="fatherHeight" id="fatherHeightLabel">Father's height (cm)</label>
+            <input type="number" id="fatherHeight" inputmode="decimal" step="0.1" placeholder="e.g. 178" min="120" max="220" />
+            <span class="helper" id="fatherHeightHelp">120–220 cm</span>
+          </div>
+        </div>
+
+        <p class="input-note">Use measured biological-parent heights where possible. Self-reported heights are typically over-reported, which shifts the target upward.</p>
+
+        <div id="calcError" class="error-message" role="alert" aria-live="polite" style="display:none;margin-top:var(--s-4)"></div>
+
+        <div class="form-row" style="margin-top:var(--s-6)">
+          <button class="btn btn-primary" id="calcBtn">Calculate</button>
+          <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="tool-card" id="resultsCard" style="display:none" role="status" aria-live="polite">
+        <div id="staleNotice" class="stale-notice" hidden>Inputs changed. Recalculate to update these results.</div>
+        <h2>Results</h2>
+        <div id="targetBanner" class="risk-banner"></div>
+        <div class="result-grid" id="resultsGrid"></div>
+        <p class="result-footnote" id="rangeFootnote"></p>
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-secondary" id="downloadPdfBtn" hidden>Download PDF</button>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data never leaves this device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions About Mid-Parental (Target) Height</h2>
+
+      <div class="faq-item"><button class="faq-question">How is mid-parental target height calculated?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>Tanner, Goldstein and Whitehouse (1970) average the two biological parents' heights and correct for the child's sex: <code>boys = (father + mother + 13) / 2</code> and <code>girls = (father + mother − 13) / 2</code>, in centimetres. The equivalent form is the parents' average <strong>plus</strong> 6.5&nbsp;cm for a boy or <strong>minus</strong> 6.5&nbsp;cm for a girl, which is the wording used by references such as StatPearls.</p><p>The 13&nbsp;cm constant approximates the average adult height difference between men and women at the same percentile (reported as about 13.2&nbsp;cm in a 2025 <em>BMC Pediatrics</em> review of the formula).</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What does the ±8.5 cm range mean, and why do other tools show ±8 cm?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>Tanner's method reports the target height with a range of about <strong>±8.5&nbsp;cm</strong>, roughly two standard deviations of the <em>within-family</em> spread of adult height, and that is the value this calculator uses. Published widths for the same formula differ: StatPearls states that expected adult height usually falls within <strong>8&nbsp;cm</strong> of the mid-parental height, and a population-specific alternative (Ogata 1990, Japan) reports ±9&nbsp;cm for boys and ±8&nbsp;cm for girls.</p><p>The band is a range for adult height <em>given these parents' heights</em>, not a percentile band on the growth chart. It should not be quoted alongside a chart percentile as if the two were the same scale.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What does the CDC percentile of the target height at 20 years tell me?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>It places the single target-height number on the CDC 2000 stature-for-age chart at 240 months (20 years, the oldest age on the 2–20&nbsp;year chart), using the same LMS transform the growth calculator uses: <code>z = ((X / M)<sup>L</sup> − 1) / (L × S)</code>. It answers "how tall is this family's target compared with all 20-year-olds of that sex", which is useful when the child's own height percentile sits far from the family's.</p><p>It is a population percentile, so it is not interchangeable with the ±8.5&nbsp;cm range. Target height is also not a prediction for an individual child: a child tracking well below the target range warrants a growth assessment rather than reassurance from this number alone.</p></div></div>
+    </div>
+  </section>
+
+  <div id="related-tools-placeholder"></div>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p>Based on <a href="https://pubmed.ncbi.nlm.nih.gov/5491878/" target="_blank" rel="noopener">Tanner JM, Goldstein H, Whitehouse RH. Standards for children's height at ages 2-9 years allowing for heights of parents. Arch Dis Child 1970;45(244):755-762.</a> Percentile add-on uses CDC 2000 stature-for-age LMS at 240 months.</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols.</p>
+      <p class="footer-legal-links"><a href="/guides/">Clinical Guides</a> <span aria-hidden="true">|</span> <a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+      <p class="footer-disclaimer-short">Not medical advice. Always consult a qualified healthcare provider.</p>
+    </div>
+  </footer>
+
+  <!-- Structured Data: MedicalWebPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MedicalWebPage","name":"Mid-Parental Height Calculator. Target Adult Height (Tanner 1970)","description":"Free mid-parental (target) height calculator. Target adult height from the biological parents' heights using Tanner 1970, with the ±8.5 cm expected range and the CDC stature percentile of the target at 20 years.","url":"https://tinyhumanmd.com/calculators/mid-parental-height/","inLanguage":"en-US","isAccessibleForFree":true,"about":[{"@type":"MedicalCondition","name":"Short Stature","dateModified":"2026-09-03"},{"@type":"MedicalCondition","name":"Growth Disorders"}],"specialty":{"@type":"MedicalSpecialty","name":"Endocrine"}}
+  </script>
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"Mid-Parental Height Calculator","item":"https://tinyhumanmd.com/calculators/mid-parental-height/"}]}
+  </script>
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is mid-parental target height calculated?","acceptedAnswer":{"@type":"Answer","text":"Tanner, Goldstein and Whitehouse (1970) average the biological parents' heights and correct for sex: boys = (father + mother + 13) / 2 and girls = (father + mother - 13) / 2, in centimetres. Equivalently, the parents' average plus 6.5 cm for a boy or minus 6.5 cm for a girl. The 13 cm constant approximates the average adult height difference between men and women at the same percentile."}},{"@type":"Question","name":"What does the ±8.5 cm range mean, and why do other tools show ±8 cm?","acceptedAnswer":{"@type":"Answer","text":"Tanner's method reports the target height with a range of about ±8.5 cm, roughly two standard deviations of the within-family spread of adult height, and that is the value this calculator uses. StatPearls states expected adult height usually falls within 8 cm of the mid-parental height, and a population-specific alternative (Ogata 1990, Japan) reports ±9 cm for boys and ±8 cm for girls. The band is a range for adult height given these parents' heights, not a percentile band on the growth chart."}},{"@type":"Question","name":"What does the CDC percentile of the target height at 20 years tell me?","acceptedAnswer":{"@type":"Answer","text":"It places the target-height number on the CDC 2000 stature-for-age chart at 240 months (20 years) via the LMS transform z = ((X/M)^L - 1)/(L*S), showing how the family's target compares with all 20-year-olds of that sex. It is a population percentile, so it is not interchangeable with the ±8.5 cm range, and target height is not a prediction for an individual child."}}]}
+  </script>
+
+  <script src="../../shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../../shared/nav.js"></script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../../shared/analytics-config.js"></script>
+  <script src="../../shared/analytics.js"></script>
+  <script src="../../shared/seo.js"></script>
+  <script src="../../shared/lms.js"></script>
+  <script src="../../shared/pdf.js"></script>
+  <script src="mid-parental-height.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

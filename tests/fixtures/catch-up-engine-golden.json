@@ -1,0 +1,6784 @@
+{
+ "newborn": {
+  "ageDays": 7,
+  "ageBand": {
+   "id": "infant",
+   "label": "Routine infant schedule (under 4 months)",
+   "other": "The CDC catch-up tables begin at age 4 months. Below that age the routine 2-month and 4-month schedule applies; minimum ages and intervals are still enforced below."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 0,
+      "minInterval": 0,
+      "recAge": 0,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 0d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 28,
+      "minInterval": 28,
+      "recAge": 30,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 3,
+      "minAge": 168,
+      "minInterval": 56,
+      "recAge": 180,
+      "earliestDateISO": "2027-05-07",
+      "limitedBy": "minimum age 5mo",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "hepb",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [
+   {
+    "vaccine": "rv",
+    "earliestDateISO": "2027-01-01",
+    "minAge": 42
+   },
+   {
+    "vaccine": "dtap",
+    "earliestDateISO": "2027-01-01",
+    "minAge": 42
+   },
+   {
+    "vaccine": "hib",
+    "earliestDateISO": "2027-01-01",
+    "minAge": 42
+   },
+   {
+    "vaccine": "pcv",
+    "earliestDateISO": "2027-01-01",
+    "minAge": 42
+   },
+   {
+    "vaccine": "ipv",
+    "earliestDateISO": "2027-01-01",
+    "minAge": 42
+   },
+   {
+    "vaccine": "mmr",
+    "earliestDateISO": "2027-11-20",
+    "minAge": 365
+   },
+   {
+    "vaccine": "var",
+    "earliestDateISO": "2027-11-20",
+    "minAge": 365
+   },
+   {
+    "vaccine": "hepa",
+    "earliestDateISO": "2027-11-20",
+    "minAge": 365
+   },
+   {
+    "vaccine": "menacwy",
+    "earliestDateISO": "2036-11-20",
+    "minAge": 3653
+   },
+   {
+    "vaccine": "tdap",
+    "earliestDateISO": "2033-11-20",
+    "minAge": 2557
+   },
+   {
+    "vaccine": "hpv",
+    "earliestDateISO": "2035-11-20",
+    "minAge": 3287
+   }
+  ],
+  "todayVisit": [
+   {
+    "vaccineId": "hepb",
+    "name": "Hepatitis B",
+    "abbr": "HepB",
+    "brands": "Engerix-B, Recombivax HB, Heplisav-B (>=18 yr); combination: Pediarix, Vaxelis, Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": false,
+    "isLive": false
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "RV",
+    "name": "Rotavirus",
+    "doseNum": 1,
+    "earliestDateISO": "2027-01-01",
+    "limitedBy": "minimum age 42d"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 1,
+    "earliestDateISO": "2027-01-01",
+    "limitedBy": "minimum age 42d"
+   },
+   {
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 1,
+    "earliestDateISO": "2027-01-01",
+    "limitedBy": "minimum age 42d"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 1,
+    "earliestDateISO": "2027-01-01",
+    "limitedBy": "minimum age 42d"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 1,
+    "earliestDateISO": "2027-01-01",
+    "limitedBy": "minimum age 42d"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 3,
+    "earliestDateISO": "2027-05-07",
+    "limitedBy": "minimum age 5mo"
+   },
+   {
+    "abbr": "MMR",
+    "name": "MMR",
+    "doseNum": 1,
+    "earliestDateISO": "2027-11-20",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "VAR",
+    "name": "Varicella",
+    "doseNum": 1,
+    "earliestDateISO": "2027-11-20",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "HepA",
+    "name": "Hepatitis A",
+    "doseNum": 1,
+    "earliestDateISO": "2027-11-20",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 1,
+    "earliestDateISO": "2033-11-20",
+    "limitedBy": "minimum age 7y"
+   },
+   {
+    "abbr": "HPV",
+    "name": "HPV",
+    "doseNum": 1,
+    "earliestDateISO": "2035-11-20",
+    "limitedBy": "minimum age 8y 11mo"
+   },
+   {
+    "abbr": "MenACWY",
+    "name": "Meningococcal ACWY",
+    "doseNum": 1,
+    "earliestDateISO": "2036-11-20",
+    "limitedBy": "minimum age 10y"
+   }
+  ],
+  "notes": [
+   {
+    "level": "info",
+    "title": "RSV monoclonal antibody (not a catch-up series)",
+    "text": "Under 8 months and so age-eligible for RSV monoclonal antibody in the first RSV season, if the pregnant parent did not have RSV vaccine (Abrysvo) at least 14 days before delivery, their status is unknown, or the infant was born within 14 days of it. Either the maternal vaccine or the infant antibody, not routinely both. Products: nirsevimab (Beyfortus) 50 mg under 5 kg or 100 mg at 5 kg and over, dosed on weight AT the time of dosing; or clesrovimab (Enflonsia) 105 mg regardless of weight. Give October through March in most of the continental US: born during the season, 1 dose within a week of birth and ideally during the birth hospitalisation; born outside it, 1 dose shortly before the season."
+   }
+  ],
+  "unresolved": [],
+  "invalidDoses": [],
+  "dateErrors": [],
+  "totalDue": 3,
+  "totalComplete": 0,
+  "dueSeriesCount": 1
+ },
+ "2-month-old, nothing given": {
+  "ageDays": 61,
+  "ageBand": {
+   "id": "infant",
+   "label": "Routine infant schedule (under 4 months)",
+   "other": "The CDC catch-up tables begin at age 4 months. Below that age the routine 2-month and 4-month schedule applies; minimum ages and intervals are still enforced below."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 0,
+      "minInterval": 0,
+      "recAge": 0,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 0d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 28,
+      "minInterval": 28,
+      "recAge": 30,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 168,
+      "minInterval": 56,
+      "recAge": 180,
+      "earliestDateISO": "2027-03-19",
+      "limitedBy": "16-week interval from dose 1",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepb",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 5,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 180,
+      "recAge": 455,
+      "earliestDateISO": "2027-09-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 5,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2030-09-27",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 5,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "dtap",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 56,
+      "recAge": 395,
+      "earliestDateISO": "2027-09-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "hib",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 56,
+      "recAge": 395,
+      "earliestDateISO": "2027-09-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "pcv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 365,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 4,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2030-09-27",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "ipv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "rv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [
+   {
+    "vaccine": "mmr",
+    "earliestDateISO": "2027-09-27",
+    "minAge": 365
+   },
+   {
+    "vaccine": "var",
+    "earliestDateISO": "2027-09-27",
+    "minAge": 365
+   },
+   {
+    "vaccine": "hepa",
+    "earliestDateISO": "2027-09-27",
+    "minAge": 365
+   },
+   {
+    "vaccine": "menacwy",
+    "earliestDateISO": "2036-09-27",
+    "minAge": 3653
+   },
+   {
+    "vaccine": "tdap",
+    "earliestDateISO": "2033-09-27",
+    "minAge": 2557
+   },
+   {
+    "vaccine": "hpv",
+    "earliestDateISO": "2035-09-27",
+    "minAge": 3287
+   }
+  ],
+  "todayVisit": [
+   {
+    "vaccineId": "hepb",
+    "name": "Hepatitis B",
+    "abbr": "HepB",
+    "brands": "Engerix-B, Recombivax HB, Heplisav-B (>=18 yr); combination: Pediarix, Vaxelis, Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "dtap",
+    "name": "DTaP",
+    "abbr": "DTaP",
+    "brands": "Daptacel, Infanrix; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 5,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hib",
+    "name": "Hib",
+    "abbr": "Hib",
+    "brands": "ActHIB, Hiberix (PRP-T, 3-dose primary); PedvaxHIB (PRP-OMP, 2-dose primary); combination: Pentacel, Vaxelis",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "pcv",
+    "name": "Pneumococcal (PCV)",
+    "abbr": "PCV",
+    "brands": "Vaxneuvance (PCV15) and Prevnar 20 (PCV20), both from 6 weeks. Capvaxive (PCV21) is an adult product and is NOT part of the child and adolescent schedule: do not substitute it for PCV20 or PPSV23 in a child. No routine combination product contains PCV.",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "ipv",
+    "name": "Polio (IPV)",
+    "abbr": "IPV",
+    "brands": "IPOL; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "rv",
+    "name": "Rotavirus",
+    "abbr": "RV",
+    "brands": "RotaTeq (RV5, 3-dose series at 2/4/6 months); Rotarix (RV1, 2-dose series at 2/4 months). Both are live oral vaccines.",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": false,
+    "isLive": false
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "RV",
+    "name": "Rotavirus",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "RV",
+    "name": "Rotavirus",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 3,
+    "earliestDateISO": "2027-03-19",
+    "limitedBy": "16-week interval from dose 1"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 4,
+    "earliestDateISO": "2027-09-27",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 4,
+    "earliestDateISO": "2027-09-27",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 4,
+    "earliestDateISO": "2027-09-27",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "MMR",
+    "name": "MMR",
+    "doseNum": 1,
+    "earliestDateISO": "2027-09-27",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "VAR",
+    "name": "Varicella",
+    "doseNum": 1,
+    "earliestDateISO": "2027-09-27",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "HepA",
+    "name": "Hepatitis A",
+    "doseNum": 1,
+    "earliestDateISO": "2027-09-27",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 5,
+    "earliestDateISO": "2030-09-27",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 4,
+    "earliestDateISO": "2030-09-27",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 1,
+    "earliestDateISO": "2033-09-27",
+    "limitedBy": "minimum age 7y"
+   },
+   {
+    "abbr": "HPV",
+    "name": "HPV",
+    "doseNum": 1,
+    "earliestDateISO": "2035-09-27",
+    "limitedBy": "minimum age 8y 11mo"
+   },
+   {
+    "abbr": "MenACWY",
+    "name": "Meningococcal ACWY",
+    "doseNum": 1,
+    "earliestDateISO": "2036-09-27",
+    "limitedBy": "minimum age 10y"
+   }
+  ],
+  "notes": [
+   {
+    "level": "info",
+    "title": "RSV monoclonal antibody (not a catch-up series)",
+    "text": "Under 8 months and so age-eligible for RSV monoclonal antibody in the first RSV season, if the pregnant parent did not have RSV vaccine (Abrysvo) at least 14 days before delivery, their status is unknown, or the infant was born within 14 days of it. Either the maternal vaccine or the infant antibody, not routinely both. Products: nirsevimab (Beyfortus) 50 mg under 5 kg or 100 mg at 5 kg and over, dosed on weight AT the time of dosing; or clesrovimab (Enflonsia) 105 mg regardless of weight. Give October through March in most of the continental US: born during the season, 1 dose within a week of birth and ideally during the birth hospitalisation; born outside it, 1 dose shortly before the season."
+   }
+  ],
+  "unresolved": [],
+  "invalidDoses": [],
+  "dateErrors": [],
+  "totalDue": 23,
+  "totalComplete": 0,
+  "dueSeriesCount": 6
+ },
+ "7-month-old, nothing given": {
+  "ageDays": 214,
+  "ageBand": {
+   "id": "young",
+   "label": "Table 1: age 4 months through 6 years",
+   "other": "Table 2 (7 through 18 years) does not apply yet. At the 7th birthday the tetanus series switches from DTaP to Tdap/Td and Hib/PCV/rotavirus catch-up ends."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 5,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 180,
+      "recAge": 455,
+      "earliestDateISO": "2027-07-21",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 5,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2030-04-27",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 5,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "dtap",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 56,
+      "recAge": 395,
+      "earliestDateISO": "2027-04-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hib",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 56,
+      "recAge": 395,
+      "earliestDateISO": "2027-04-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "pcv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 365,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 4,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2030-04-27",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "ipv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 0,
+      "minInterval": 0,
+      "recAge": 0,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 0d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 28,
+      "minInterval": 28,
+      "recAge": 30,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 168,
+      "minInterval": 56,
+      "recAge": 180,
+      "earliestDateISO": "2027-03-19",
+      "limitedBy": "16-week interval from dose 1",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepb",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Do not initiate the first dose of rotavirus vaccine at >=15 weeks of age due to increased risk of intussusception (max first dose age is 14 weeks 6 days).",
+    "vaccine": "rv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [
+   {
+    "vaccine": "mmr",
+    "earliestDateISO": "2027-04-27",
+    "minAge": 365
+   },
+   {
+    "vaccine": "var",
+    "earliestDateISO": "2027-04-27",
+    "minAge": 365
+   },
+   {
+    "vaccine": "hepa",
+    "earliestDateISO": "2027-04-27",
+    "minAge": 365
+   },
+   {
+    "vaccine": "menacwy",
+    "earliestDateISO": "2036-04-27",
+    "minAge": 3653
+   },
+   {
+    "vaccine": "tdap",
+    "earliestDateISO": "2033-04-27",
+    "minAge": 2557
+   },
+   {
+    "vaccine": "hpv",
+    "earliestDateISO": "2035-04-27",
+    "minAge": 3287
+   }
+  ],
+  "todayVisit": [
+   {
+    "vaccineId": "dtap",
+    "name": "DTaP",
+    "abbr": "DTaP",
+    "brands": "Daptacel, Infanrix; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 5,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hib",
+    "name": "Hib",
+    "abbr": "Hib",
+    "brands": "ActHIB, Hiberix (PRP-T, 3-dose primary); PedvaxHIB (PRP-OMP, 2-dose primary); combination: Pentacel, Vaxelis",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "pcv",
+    "name": "Pneumococcal (PCV)",
+    "abbr": "PCV",
+    "brands": "Vaxneuvance (PCV15) and Prevnar 20 (PCV20), both from 6 weeks. Capvaxive (PCV21) is an adult product and is NOT part of the child and adolescent schedule: do not substitute it for PCV20 or PPSV23 in a child. No routine combination product contains PCV.",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "ipv",
+    "name": "Polio (IPV)",
+    "abbr": "IPV",
+    "brands": "IPOL; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hepb",
+    "name": "Hepatitis B",
+    "abbr": "HepB",
+    "brands": "Engerix-B, Recombivax HB, Heplisav-B (>=18 yr); combination: Pediarix, Vaxelis, Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": false,
+    "isLive": false
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 3,
+    "earliestDateISO": "2027-03-19",
+    "limitedBy": "16-week interval from dose 1"
+   },
+   {
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 4,
+    "earliestDateISO": "2027-04-27",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 4,
+    "earliestDateISO": "2027-04-27",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "MMR",
+    "name": "MMR",
+    "doseNum": 1,
+    "earliestDateISO": "2027-04-27",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "VAR",
+    "name": "Varicella",
+    "doseNum": 1,
+    "earliestDateISO": "2027-04-27",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "HepA",
+    "name": "Hepatitis A",
+    "doseNum": 1,
+    "earliestDateISO": "2027-04-27",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 4,
+    "earliestDateISO": "2027-07-21",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 5,
+    "earliestDateISO": "2030-04-27",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 4,
+    "earliestDateISO": "2030-04-27",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 1,
+    "earliestDateISO": "2033-04-27",
+    "limitedBy": "minimum age 7y"
+   },
+   {
+    "abbr": "HPV",
+    "name": "HPV",
+    "doseNum": 1,
+    "earliestDateISO": "2035-04-27",
+    "limitedBy": "minimum age 8y 11mo"
+   },
+   {
+    "abbr": "MenACWY",
+    "name": "Meningococcal ACWY",
+    "doseNum": 1,
+    "earliestDateISO": "2036-04-27",
+    "limitedBy": "minimum age 10y"
+   }
+  ],
+  "notes": [
+   {
+    "level": "info",
+    "title": "RSV monoclonal antibody (not a catch-up series)",
+    "text": "Under 8 months and so age-eligible for RSV monoclonal antibody in the first RSV season, if the pregnant parent did not have RSV vaccine (Abrysvo) at least 14 days before delivery, their status is unknown, or the infant was born within 14 days of it. Either the maternal vaccine or the infant antibody, not routinely both. Products: nirsevimab (Beyfortus) 50 mg under 5 kg or 100 mg at 5 kg and over, dosed on weight AT the time of dosing; or clesrovimab (Enflonsia) 105 mg regardless of weight. Give October through March in most of the continental US: born during the season, 1 dose within a week of birth and ideally during the birth hospitalisation; born outside it, 1 dose shortly before the season."
+   }
+  ],
+  "unresolved": [],
+  "invalidDoses": [],
+  "dateErrors": [],
+  "totalDue": 20,
+  "totalComplete": 0,
+  "dueSeriesCount": 5
+ },
+ "15-month-old, nothing given": {
+  "ageDays": 464,
+  "ageBand": {
+   "id": "young",
+   "label": "Table 1: age 4 months through 6 years",
+   "other": "Table 2 (7 through 18 years) does not apply yet. At the 7th birthday the tetanus series switches from DTaP to Tdap/Td and Hib/PCV/rotavirus catch-up ends."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 5,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 180,
+      "recAge": 455,
+      "earliestDateISO": "2027-07-21",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 5,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2029-08-20",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 5,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "dtap",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 365,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2029-08-20",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "ipv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 0,
+      "minInterval": 0,
+      "recAge": 0,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 0d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 28,
+      "minInterval": 28,
+      "recAge": 30,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 168,
+      "minInterval": 56,
+      "recAge": 180,
+      "earliestDateISO": "2027-03-19",
+      "limitedBy": "16-week interval from dose 1",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepb",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 365,
+      "minInterval": 56,
+      "recAge": 120,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "56-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "PCV started at 12-23 months, so the series is 2 doses at least 8 weeks apart.",
+    "isOverdue": true,
+    "vaccine": "pcv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 395,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 393,
+      "minInterval": 28,
+      "recAge": 1461,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "mmr",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 395,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 456,
+      "minInterval": 90,
+      "recAge": 1461,
+      "earliestDateISO": "2027-02-25",
+      "limitedBy": "90-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "var",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 365,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 547,
+      "minInterval": 180,
+      "recAge": 547,
+      "earliestDateISO": "2027-05-26",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepa",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 1,
+    "ruleNote": "At age 15 months or older with no prior Hib doses, one dose completes the series in a healthy child.",
+    "isOverdue": true,
+    "vaccine": "hib",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Do not initiate the first dose of rotavirus vaccine at >=15 weeks of age due to increased risk of intussusception (max first dose age is 14 weeks 6 days).",
+    "vaccine": "rv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [
+   {
+    "vaccine": "menacwy",
+    "earliestDateISO": "2035-08-21",
+    "minAge": 3653
+   },
+   {
+    "vaccine": "tdap",
+    "earliestDateISO": "2032-08-20",
+    "minAge": 2557
+   },
+   {
+    "vaccine": "hpv",
+    "earliestDateISO": "2034-08-20",
+    "minAge": 3287
+   }
+  ],
+  "todayVisit": [
+   {
+    "vaccineId": "dtap",
+    "name": "DTaP",
+    "abbr": "DTaP",
+    "brands": "Daptacel, Infanrix; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 5,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "ipv",
+    "name": "Polio (IPV)",
+    "abbr": "IPV",
+    "brands": "IPOL; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hepb",
+    "name": "Hepatitis B",
+    "abbr": "HepB",
+    "brands": "Engerix-B, Recombivax HB, Heplisav-B (>=18 yr); combination: Pediarix, Vaxelis, Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "pcv",
+    "name": "Pneumococcal (PCV)",
+    "abbr": "PCV",
+    "brands": "Vaxneuvance (PCV15) and Prevnar 20 (PCV20), both from 6 weeks. Capvaxive (PCV21) is an adult product and is NOT part of the child and adolescent schedule: do not substitute it for PCV20 or PPSV23 in a child. No routine combination product contains PCV.",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "mmr",
+    "name": "MMR",
+    "abbr": "MMR",
+    "brands": "M-M-R II or Priorix; combination: ProQuad (MMRV, 12 months through 12 years)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": true
+   },
+   {
+    "vaccineId": "var",
+    "name": "Varicella",
+    "abbr": "VAR",
+    "brands": "Varivax; combination: ProQuad (MMRV)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": true
+   },
+   {
+    "vaccineId": "hepa",
+    "name": "Hepatitis A",
+    "abbr": "HepA",
+    "brands": "Havrix, Vaqta; combination: Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hib",
+    "name": "Hib",
+    "abbr": "Hib",
+    "brands": "ActHIB, Hiberix (PRP-T, 3-dose primary); PedvaxHIB (PRP-OMP, 2-dose primary); combination: Pentacel, Vaxelis",
+    "doseNum": 1,
+    "ofTotal": 1,
+    "isOverdue": true,
+    "isLive": false
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "MMR",
+    "name": "MMR",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 2,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "56-day interval from the previous dose"
+   },
+   {
+    "abbr": "VAR",
+    "name": "Varicella",
+    "doseNum": 2,
+    "earliestDateISO": "2027-02-25",
+    "limitedBy": "90-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 3,
+    "earliestDateISO": "2027-03-19",
+    "limitedBy": "16-week interval from dose 1"
+   },
+   {
+    "abbr": "HepA",
+    "name": "Hepatitis A",
+    "doseNum": 2,
+    "earliestDateISO": "2027-05-26",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 4,
+    "earliestDateISO": "2027-07-21",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 5,
+    "earliestDateISO": "2029-08-20",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 4,
+    "earliestDateISO": "2029-08-20",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 1,
+    "earliestDateISO": "2032-08-20",
+    "limitedBy": "minimum age 7y"
+   },
+   {
+    "abbr": "HPV",
+    "name": "HPV",
+    "doseNum": 1,
+    "earliestDateISO": "2034-08-20",
+    "limitedBy": "minimum age 8y 11mo"
+   },
+   {
+    "abbr": "MenACWY",
+    "name": "Meningococcal ACWY",
+    "doseNum": 1,
+    "earliestDateISO": "2035-08-21",
+    "limitedBy": "minimum age 10y"
+   }
+  ],
+  "notes": [
+   {
+    "level": "warn",
+    "title": "Live vaccine spacing",
+    "text": "MMR and VAR are both live vaccines and are both due. Give them on the SAME DAY, or separate them by at least 4 weeks. If they are given 1 to 27 days apart the second dose does not count and must be repeated. The 4-day grace period does not apply to this interval."
+   },
+   {
+    "level": "info",
+    "title": "RSV monoclonal antibody (second season, high risk only)",
+    "text": "Aged 8-19 months, so a second-season dose applies only to high-risk children: chronic lung disease of prematurity needing medical support in the 6 months before the season, severe immunocompromise, cystic fibrosis with disease, or American Indian or Alaska Native heritage. Nirsevimab 200 mg as two 100 mg injections, shortly before the season. Clesrovimab has no second-season indication. This applies regardless of any first-season dose."
+   }
+  ],
+  "unresolved": [],
+  "invalidDoses": [],
+  "dateErrors": [],
+  "totalDue": 21,
+  "totalComplete": 0,
+  "dueSeriesCount": 8
+ },
+ "4-year-old, partial dated history": {
+  "ageDays": 1626,
+  "ageBand": {
+   "id": "young",
+   "label": "Table 1: age 4 months through 6 years",
+   "other": "Table 2 (7 through 18 years) does not apply yet. At the 7th birthday the tetanus series switches from DTaP to Tdap/Td and Hib/PCV/rotavirus catch-up ends."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 180,
+      "recAge": 455,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 5,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2027-05-26",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 5,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "dtap",
+    "dosesGiven": 3,
+    "validDated": [
+     {
+      "dateISO": "2022-08-15",
+      "ageDays": 61
+     },
+     {
+      "dateISO": "2022-10-15",
+      "ageDays": 122
+     },
+     {
+      "dateISO": "2022-12-15",
+      "ageDays": 183
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 365,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2027-05-26",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "ipv",
+    "dosesGiven": 2,
+    "validDated": [
+     {
+      "dateISO": "2022-08-15",
+      "ageDays": 61
+     },
+     {
+      "dateISO": "2022-10-15",
+      "ageDays": 122
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 2,
+      "minAge": 393,
+      "minInterval": 28,
+      "recAge": 1461,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": true,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "mmr",
+    "dosesGiven": 1,
+    "validDated": [
+     {
+      "dateISO": "2023-06-20",
+      "ageDays": 370
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 2,
+      "minAge": 456,
+      "minInterval": 90,
+      "recAge": 1461,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "90-day interval from the previous dose",
+      "canGiveToday": true,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "var",
+    "dosesGiven": 1,
+    "validDated": [
+     {
+      "dateISO": "2023-06-20",
+      "ageDays": 370
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "complete",
+    "dosesNeeded": 0,
+    "targetDoses": 3,
+    "ruleNote": "",
+    "vaccine": "hepb",
+    "dosesGiven": 3,
+    "validDated": [
+     {
+      "dateISO": "2022-06-15",
+      "ageDays": 0
+     },
+     {
+      "dateISO": "2022-08-15",
+      "ageDays": 61
+     },
+     {
+      "dateISO": "2022-12-15",
+      "ageDays": 183
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "complete",
+    "dosesNeeded": 0,
+    "targetDoses": 4,
+    "ruleNote": "A Hib dose was given at or after 12 months following an earlier primary dose, which completes the series in a healthy child.",
+    "vaccine": "hib",
+    "dosesGiven": 4,
+    "validDated": [
+     {
+      "dateISO": "2022-08-15",
+      "ageDays": 61
+     },
+     {
+      "dateISO": "2022-10-15",
+      "ageDays": 122
+     },
+     {
+      "dateISO": "2022-12-15",
+      "ageDays": 183
+     },
+     {
+      "dateISO": "2023-07-15",
+      "ageDays": 395
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "complete",
+    "dosesNeeded": 0,
+    "targetDoses": 4,
+    "ruleNote": "A PCV dose was given at or after 12 months following an earlier primary dose, which generally completes the series in a healthy child.",
+    "vaccine": "pcv",
+    "dosesGiven": 4,
+    "validDated": [
+     {
+      "dateISO": "2022-08-15",
+      "ageDays": 61
+     },
+     {
+      "dateISO": "2022-10-15",
+      "ageDays": 122
+     },
+     {
+      "dateISO": "2022-12-15",
+      "ageDays": 183
+     },
+     {
+      "dateISO": "2023-07-15",
+      "ageDays": 395
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "complete",
+    "dosesNeeded": 0,
+    "targetDoses": 2,
+    "ruleNote": "",
+    "vaccine": "hepa",
+    "dosesGiven": 2,
+    "validDated": [
+     {
+      "dateISO": "2023-06-20",
+      "ageDays": 370
+     },
+     {
+      "dateISO": "2024-01-20",
+      "ageDays": 584
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Do not initiate the first dose of rotavirus vaccine at >=15 weeks of age due to increased risk of intussusception (max first dose age is 14 weeks 6 days).",
+    "vaccine": "rv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [
+   {
+    "vaccine": "menacwy",
+    "earliestDateISO": "2032-06-15",
+    "minAge": 3653
+   },
+   {
+    "vaccine": "tdap",
+    "earliestDateISO": "2029-06-15",
+    "minAge": 2557
+   },
+   {
+    "vaccine": "hpv",
+    "earliestDateISO": "2031-06-15",
+    "minAge": 3287
+   }
+  ],
+  "todayVisit": [
+   {
+    "vaccineId": "dtap",
+    "name": "DTaP",
+    "abbr": "DTaP",
+    "brands": "Daptacel, Infanrix; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 4,
+    "ofTotal": 5,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "ipv",
+    "name": "Polio (IPV)",
+    "abbr": "IPV",
+    "brands": "IPOL; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 3,
+    "ofTotal": 4,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "mmr",
+    "name": "MMR",
+    "abbr": "MMR",
+    "brands": "M-M-R II or Priorix; combination: ProQuad (MMRV, 12 months through 12 years)",
+    "doseNum": 2,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": true
+   },
+   {
+    "vaccineId": "var",
+    "name": "Varicella",
+    "abbr": "VAR",
+    "brands": "Varivax; combination: ProQuad (MMRV)",
+    "doseNum": 2,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": true
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 5,
+    "earliestDateISO": "2027-05-26",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 4,
+    "earliestDateISO": "2027-05-26",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 1,
+    "earliestDateISO": "2029-06-15",
+    "limitedBy": "minimum age 7y"
+   },
+   {
+    "abbr": "HPV",
+    "name": "HPV",
+    "doseNum": 1,
+    "earliestDateISO": "2031-06-15",
+    "limitedBy": "minimum age 8y 11mo"
+   },
+   {
+    "abbr": "MenACWY",
+    "name": "Meningococcal ACWY",
+    "doseNum": 1,
+    "earliestDateISO": "2032-06-15",
+    "limitedBy": "minimum age 10y"
+   }
+  ],
+  "notes": [
+   {
+    "level": "warn",
+    "title": "Live vaccine spacing",
+    "text": "MMR and VAR are both live vaccines and are both due. Give them on the SAME DAY, or separate them by at least 4 weeks. If they are given 1 to 27 days apart the second dose does not count and must be repeated. The 4-day grace period does not apply to this interval."
+   }
+  ],
+  "unresolved": [],
+  "invalidDoses": [],
+  "dateErrors": [],
+  "totalDue": 6,
+  "totalComplete": 4,
+  "dueSeriesCount": 4
+ },
+ "5-year-old, DTaP x4 IPV x3": {
+  "ageDays": 2005,
+  "ageBand": {
+   "id": "young",
+   "label": "Table 1: age 4 months through 6 years",
+   "other": "Table 2 (7 through 18 years) does not apply yet. At the 7th birthday the tetanus series switches from DTaP to Tdap/Td and Hib/PCV/rotavirus catch-up ends."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 5,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": true,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 5,
+    "ruleNote": "Dose 4 was given at 1y 3mo, so it does not satisfy the final-dose rule (4 years or older and at least 6 months after dose 3). Dose 5 is still needed.",
+    "isOverdue": true,
+    "vaccine": "dtap",
+    "dosesGiven": 4,
+    "validDated": [
+     {
+      "dateISO": "2021-08-01",
+      "ageDays": 61
+     },
+     {
+      "dateISO": "2021-10-01",
+      "ageDays": 122
+     },
+     {
+      "dateISO": "2021-12-01",
+      "ageDays": 183
+     },
+     {
+      "dateISO": "2022-09-01",
+      "ageDays": 457
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 4,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": true,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "Dose 3 was given at 6mo, so it does not satisfy the final-dose rule (4 years or older and at least 6 months after dose 2). Dose 4 is still needed.",
+    "isOverdue": true,
+    "vaccine": "ipv",
+    "dosesGiven": 3,
+    "validDated": [
+     {
+      "dateISO": "2021-08-01",
+      "ageDays": 61
+     },
+     {
+      "dateISO": "2021-10-01",
+      "ageDays": 122
+     },
+     {
+      "dateISO": "2021-12-01",
+      "ageDays": 183
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "complete",
+    "dosesNeeded": 0,
+    "targetDoses": 3,
+    "ruleNote": "",
+    "vaccine": "hepb",
+    "dosesGiven": 3,
+    "validDated": [
+     {
+      "dateISO": "2021-06-01",
+      "ageDays": 0
+     },
+     {
+      "dateISO": "2021-08-01",
+      "ageDays": 61
+     },
+     {
+      "dateISO": "2021-12-01",
+      "ageDays": 183
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "complete",
+    "dosesNeeded": 0,
+    "targetDoses": 4,
+    "ruleNote": "A Hib dose was given at 15 months or older, which completes the series in a healthy child.",
+    "vaccine": "hib",
+    "dosesGiven": 4,
+    "validDated": [
+     {
+      "dateISO": "2021-08-01",
+      "ageDays": 61
+     },
+     {
+      "dateISO": "2021-10-01",
+      "ageDays": 122
+     },
+     {
+      "dateISO": "2021-12-01",
+      "ageDays": 183
+     },
+     {
+      "dateISO": "2022-09-01",
+      "ageDays": 457
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "complete",
+    "dosesNeeded": 0,
+    "targetDoses": 4,
+    "ruleNote": "A PCV dose was given at or after 12 months following an earlier primary dose, which generally completes the series in a healthy child.",
+    "vaccine": "pcv",
+    "dosesGiven": 4,
+    "validDated": [
+     {
+      "dateISO": "2021-08-01",
+      "ageDays": 61
+     },
+     {
+      "dateISO": "2021-10-01",
+      "ageDays": 122
+     },
+     {
+      "dateISO": "2021-12-01",
+      "ageDays": 183
+     },
+     {
+      "dateISO": "2022-09-01",
+      "ageDays": 457
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "complete",
+    "dosesNeeded": 0,
+    "targetDoses": 2,
+    "ruleNote": "",
+    "vaccine": "mmr",
+    "dosesGiven": 2,
+    "validDated": [
+     {
+      "dateISO": "2022-06-05",
+      "ageDays": 369
+     },
+     {
+      "dateISO": "2025-06-05",
+      "ageDays": 1465
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "complete",
+    "dosesNeeded": 0,
+    "targetDoses": 2,
+    "ruleNote": "",
+    "vaccine": "var",
+    "dosesGiven": 2,
+    "validDated": [
+     {
+      "dateISO": "2022-06-05",
+      "ageDays": 369
+     },
+     {
+      "dateISO": "2025-06-05",
+      "ageDays": 1465
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "complete",
+    "dosesNeeded": 0,
+    "targetDoses": 2,
+    "ruleNote": "",
+    "vaccine": "hepa",
+    "dosesGiven": 2,
+    "validDated": [
+     {
+      "dateISO": "2022-06-05",
+      "ageDays": 369
+     },
+     {
+      "dateISO": "2023-01-05",
+      "ageDays": 583
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Do not initiate the first dose of rotavirus vaccine at >=15 weeks of age due to increased risk of intussusception (max first dose age is 14 weeks 6 days).",
+    "vaccine": "rv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [
+   {
+    "vaccine": "menacwy",
+    "earliestDateISO": "2031-06-02",
+    "minAge": 3653
+   },
+   {
+    "vaccine": "tdap",
+    "earliestDateISO": "2028-06-01",
+    "minAge": 2557
+   },
+   {
+    "vaccine": "hpv",
+    "earliestDateISO": "2030-06-01",
+    "minAge": 3287
+   }
+  ],
+  "todayVisit": [
+   {
+    "vaccineId": "dtap",
+    "name": "DTaP",
+    "abbr": "DTaP",
+    "brands": "Daptacel, Infanrix; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 5,
+    "ofTotal": 5,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "ipv",
+    "name": "Polio (IPV)",
+    "abbr": "IPV",
+    "brands": "IPOL; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 4,
+    "ofTotal": 4,
+    "isOverdue": true,
+    "isLive": false
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 1,
+    "earliestDateISO": "2028-06-01",
+    "limitedBy": "minimum age 7y"
+   },
+   {
+    "abbr": "HPV",
+    "name": "HPV",
+    "doseNum": 1,
+    "earliestDateISO": "2030-06-01",
+    "limitedBy": "minimum age 8y 11mo"
+   },
+   {
+    "abbr": "MenACWY",
+    "name": "Meningococcal ACWY",
+    "doseNum": 1,
+    "earliestDateISO": "2031-06-02",
+    "limitedBy": "minimum age 10y"
+   }
+  ],
+  "notes": [],
+  "unresolved": [],
+  "invalidDoses": [],
+  "dateErrors": [],
+  "totalDue": 2,
+  "totalComplete": 6,
+  "dueSeriesCount": 2
+ },
+ "8-year-old, no tetanus doses": {
+  "ageDays": 3132,
+  "ageBand": {
+   "id": "older",
+   "label": "Table 2: age 7 through 18 years",
+   "other": "Table 1 (4 months through 6 years) no longer applies. DTaP is replaced by Tdap/Td, and routine Hib, PCV and rotavirus catch-up have ended."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 0,
+      "minInterval": 0,
+      "recAge": 0,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 0d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 28,
+      "minInterval": 28,
+      "recAge": 30,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 168,
+      "minInterval": 56,
+      "recAge": 180,
+      "earliestDateISO": "2027-03-19",
+      "limitedBy": "16-week interval from dose 1",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepb",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 1461,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 1461,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 365,
+      "earliestDateISO": "2027-06-23",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "With a first IPV dose at 4 years or older, the total series is 3 doses.",
+    "isOverdue": true,
+    "vaccine": "ipv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 395,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 393,
+      "minInterval": 28,
+      "recAge": 1461,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "mmr",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 395,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 456,
+      "minInterval": 90,
+      "recAge": 1461,
+      "earliestDateISO": "2027-02-25",
+      "limitedBy": "90-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "var",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 365,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 547,
+      "minInterval": 180,
+      "recAge": 547,
+      "earliestDateISO": "2027-05-26",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepa",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 2557,
+      "minInterval": 0,
+      "recAge": 4018,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 7y",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 2557,
+      "minInterval": 28,
+      "recAge": 0,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 3,
+      "minAge": 2557,
+      "minInterval": 180,
+      "recAge": 0,
+      "earliestDateISO": "2027-06-23",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "At age 7 years or older with no prior tetanus doses, a 3-dose Tdap/Td catch-up series is typical.",
+    "isOverdue": false,
+    "vaccine": "tdap",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Do not initiate the first dose of rotavirus vaccine at >=15 weeks of age due to increased risk of intussusception (max first dose age is 14 weeks 6 days).",
+    "vaccine": "rv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Use Tdap/Td catch-up (not DTaP) at age 7 years or older.",
+    "ruleNote": "",
+    "vaccine": "dtap",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Routine Hib catch-up is not recommended at age 5 years or older unless high-risk.",
+    "vaccine": "hib",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Routine PCV catch-up is generally not recommended at age 5 years or older unless high-risk.",
+    "vaccine": "pcv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [
+   {
+    "vaccine": "menacwy",
+    "earliestDateISO": "2028-05-01",
+    "minAge": 3653
+   },
+   {
+    "vaccine": "hpv",
+    "earliestDateISO": "2027-05-01",
+    "minAge": 3287
+   }
+  ],
+  "todayVisit": [
+   {
+    "vaccineId": "hepb",
+    "name": "Hepatitis B",
+    "abbr": "HepB",
+    "brands": "Engerix-B, Recombivax HB, Heplisav-B (>=18 yr); combination: Pediarix, Vaxelis, Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "ipv",
+    "name": "Polio (IPV)",
+    "abbr": "IPV",
+    "brands": "IPOL; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "mmr",
+    "name": "MMR",
+    "abbr": "MMR",
+    "brands": "M-M-R II or Priorix; combination: ProQuad (MMRV, 12 months through 12 years)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": true
+   },
+   {
+    "vaccineId": "var",
+    "name": "Varicella",
+    "abbr": "VAR",
+    "brands": "Varivax; combination: ProQuad (MMRV)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": true
+   },
+   {
+    "vaccineId": "hepa",
+    "name": "Hepatitis A",
+    "abbr": "HepA",
+    "brands": "Havrix, Vaqta; combination: Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "tdap",
+    "name": "Tdap",
+    "abbr": "Tdap",
+    "brands": "Adacel, Boostrix (Tdap); Tenivac, TDVAX (Td)",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": false,
+    "isLive": false
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "MMR",
+    "name": "MMR",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "VAR",
+    "name": "Varicella",
+    "doseNum": 2,
+    "earliestDateISO": "2027-02-25",
+    "limitedBy": "90-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 3,
+    "earliestDateISO": "2027-03-19",
+    "limitedBy": "16-week interval from dose 1"
+   },
+   {
+    "abbr": "HPV",
+    "name": "HPV",
+    "doseNum": 1,
+    "earliestDateISO": "2027-05-01",
+    "limitedBy": "minimum age 8y 11mo"
+   },
+   {
+    "abbr": "HepA",
+    "name": "Hepatitis A",
+    "doseNum": 2,
+    "earliestDateISO": "2027-05-26",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-06-23",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 3,
+    "earliestDateISO": "2027-06-23",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "MenACWY",
+    "name": "Meningococcal ACWY",
+    "doseNum": 1,
+    "earliestDateISO": "2028-05-01",
+    "limitedBy": "minimum age 10y"
+   }
+  ],
+  "notes": [
+   {
+    "level": "warn",
+    "title": "Live vaccine spacing",
+    "text": "MMR and VAR are both live vaccines and are both due. Give them on the SAME DAY, or separate them by at least 4 weeks. If they are given 1 to 27 days apart the second dose does not count and must be repeated. The 4-day grace period does not apply to this interval."
+   }
+  ],
+  "unresolved": [],
+  "invalidDoses": [],
+  "dateErrors": [],
+  "totalDue": 15,
+  "totalComplete": 0,
+  "dueSeriesCount": 6
+ },
+ "16-year-old, MenACWY dose 1 at 11": {
+  "ageDays": 6174,
+  "ageBand": {
+   "id": "older",
+   "label": "Table 2: age 7 through 18 years",
+   "other": "Table 1 (4 months through 6 years) no longer applies. DTaP is replaced by Tdap/Td, and routine Hib, PCV and rotavirus catch-up have ended."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 0,
+      "minInterval": 0,
+      "recAge": 0,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 0d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 28,
+      "minInterval": 28,
+      "recAge": 30,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 168,
+      "minInterval": 56,
+      "recAge": 180,
+      "earliestDateISO": "2027-03-19",
+      "limitedBy": "16-week interval from dose 1",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepb",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 1461,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 1461,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 365,
+      "earliestDateISO": "2027-06-23",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "With a first IPV dose at 4 years or older, the total series is 3 doses.",
+    "isOverdue": true,
+    "vaccine": "ipv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 395,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 393,
+      "minInterval": 28,
+      "recAge": 1461,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "mmr",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 395,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 456,
+      "minInterval": 28,
+      "recAge": 1461,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "At age 13 years or older, varicella doses use a minimum 4-week interval.",
+    "isOverdue": true,
+    "vaccine": "var",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 365,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 547,
+      "minInterval": 180,
+      "recAge": 547,
+      "earliestDateISO": "2027-05-26",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepa",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 2,
+      "minAge": 5844,
+      "minInterval": 56,
+      "recAge": 5844,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 16y",
+      "canGiveToday": true,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "menacwy",
+    "dosesGiven": 1,
+    "validDated": [
+     {
+      "dateISO": "2021-09-01",
+      "ageDays": 4261
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 2,
+      "minAge": 2557,
+      "minInterval": 180,
+      "recAge": 0,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": true,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "At age 7 years or older with one prior tetanus dose, 2 additional Tdap/Td doses are typically needed.",
+    "isOverdue": false,
+    "vaccine": "tdap",
+    "dosesGiven": 1,
+    "validDated": [
+     {
+      "dateISO": "2021-09-01",
+      "ageDays": 4261
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "complete",
+    "dosesNeeded": 0,
+    "targetDoses": 2,
+    "ruleNote": "Dose 1 was given before the 15th birthday, so this is a 2-dose series with a minimum 5-month interval.",
+    "vaccine": "hpv",
+    "dosesGiven": 2,
+    "validDated": [
+     {
+      "dateISO": "2021-09-01",
+      "ageDays": 4261
+     },
+     {
+      "dateISO": "2022-03-01",
+      "ageDays": 4442
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Do not initiate the first dose of rotavirus vaccine at >=15 weeks of age due to increased risk of intussusception (max first dose age is 14 weeks 6 days).",
+    "vaccine": "rv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Use Tdap/Td catch-up (not DTaP) at age 7 years or older.",
+    "ruleNote": "",
+    "vaccine": "dtap",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Routine Hib catch-up is not recommended at age 5 years or older unless high-risk.",
+    "vaccine": "hib",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Routine PCV catch-up is generally not recommended at age 5 years or older unless high-risk.",
+    "vaccine": "pcv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [],
+  "todayVisit": [
+   {
+    "vaccineId": "hepb",
+    "name": "Hepatitis B",
+    "abbr": "HepB",
+    "brands": "Engerix-B, Recombivax HB, Heplisav-B (>=18 yr); combination: Pediarix, Vaxelis, Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "ipv",
+    "name": "Polio (IPV)",
+    "abbr": "IPV",
+    "brands": "IPOL; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "mmr",
+    "name": "MMR",
+    "abbr": "MMR",
+    "brands": "M-M-R II or Priorix; combination: ProQuad (MMRV, 12 months through 12 years)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": true
+   },
+   {
+    "vaccineId": "var",
+    "name": "Varicella",
+    "abbr": "VAR",
+    "brands": "Varivax; combination: ProQuad (MMRV)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": true
+   },
+   {
+    "vaccineId": "hepa",
+    "name": "Hepatitis A",
+    "abbr": "HepA",
+    "brands": "Havrix, Vaqta; combination: Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "menacwy",
+    "name": "Meningococcal ACWY",
+    "abbr": "MenACWY",
+    "brands": "MenQuadfi (MenACWY-TT) and Menveo (MenACWY-CRM); Penbraya and Penmenvy (MenABCWY) from age 10 years. Menactra is no longer distributed.",
+    "doseNum": 2,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "tdap",
+    "name": "Tdap",
+    "abbr": "Tdap",
+    "brands": "Adacel, Boostrix (Tdap); Tenivac, TDVAX (Td)",
+    "doseNum": 2,
+    "ofTotal": 2,
+    "isOverdue": false,
+    "isLive": false
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "MMR",
+    "name": "MMR",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "VAR",
+    "name": "Varicella",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 3,
+    "earliestDateISO": "2027-03-19",
+    "limitedBy": "16-week interval from dose 1"
+   },
+   {
+    "abbr": "HepA",
+    "name": "Hepatitis A",
+    "doseNum": 2,
+    "earliestDateISO": "2027-05-26",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-06-23",
+    "limitedBy": "180-day interval from the previous dose"
+   }
+  ],
+  "notes": [
+   {
+    "level": "warn",
+    "title": "Live vaccine spacing",
+    "text": "MMR and VAR are both live vaccines and are both due. Give them on the SAME DAY, or separate them by at least 4 weeks. If they are given 1 to 27 days apart the second dose does not count and must be repeated. The 4-day grace period does not apply to this interval."
+   }
+  ],
+  "unresolved": [],
+  "invalidDoses": [],
+  "dateErrors": [],
+  "totalDue": 14,
+  "totalComplete": 1,
+  "dueSeriesCount": 7
+ },
+ "count-only legacy input": {
+  "ageDays": 1052,
+  "ageBand": {
+   "id": "young",
+   "label": "Table 1: age 4 months through 6 years",
+   "other": "Table 2 (7 through 18 years) does not apply yet. At the 7th birthday the tetanus series switches from DTaP to Tdap/Td and Hib/PCV/rotavirus catch-up ends."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 180,
+      "recAge": 455,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 5,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2028-01-10",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 5,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "dtap",
+    "dosesGiven": 3,
+    "validDated": [],
+    "undatedCount": 3,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 395,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 456,
+      "minInterval": 90,
+      "recAge": 1461,
+      "earliestDateISO": "2027-02-25",
+      "limitedBy": "90-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "var",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 365,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 547,
+      "minInterval": 180,
+      "recAge": 547,
+      "earliestDateISO": "2027-05-26",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepa",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 3,
+      "minAge": 168,
+      "minInterval": 56,
+      "recAge": 180,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 5mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepb",
+    "dosesGiven": 2,
+    "validDated": [],
+    "undatedCount": 2,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 3,
+      "minAge": 365,
+      "minInterval": 56,
+      "recAge": 180,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "At age 15 months or older with no prior Hib doses, one dose completes the series in a healthy child.",
+    "isOverdue": true,
+    "vaccine": "hib",
+    "dosesGiven": 2,
+    "validDated": [],
+    "undatedCount": 2,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 3,
+      "minAge": 365,
+      "minInterval": 56,
+      "recAge": 180,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "At age 24 months or older in a healthy child with no prior PCV, one dose generally completes the series.",
+    "isOverdue": true,
+    "vaccine": "pcv",
+    "dosesGiven": 2,
+    "validDated": [],
+    "undatedCount": 2,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 4,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2028-01-10",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "ipv",
+    "dosesGiven": 3,
+    "validDated": [],
+    "undatedCount": 3,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 2,
+      "minAge": 393,
+      "minInterval": 28,
+      "recAge": 1461,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 1y",
+      "canGiveToday": true,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "mmr",
+    "dosesGiven": 1,
+    "validDated": [],
+    "undatedCount": 1,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Do not initiate the first dose of rotavirus vaccine at >=15 weeks of age due to increased risk of intussusception (max first dose age is 14 weeks 6 days).",
+    "vaccine": "rv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [
+   {
+    "vaccine": "menacwy",
+    "earliestDateISO": "2034-01-10",
+    "minAge": 3653
+   },
+   {
+    "vaccine": "tdap",
+    "earliestDateISO": "2031-01-10",
+    "minAge": 2557
+   },
+   {
+    "vaccine": "hpv",
+    "earliestDateISO": "2033-01-09",
+    "minAge": 3287
+   }
+  ],
+  "todayVisit": [
+   {
+    "vaccineId": "dtap",
+    "name": "DTaP",
+    "abbr": "DTaP",
+    "brands": "Daptacel, Infanrix; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 4,
+    "ofTotal": 5,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "var",
+    "name": "Varicella",
+    "abbr": "VAR",
+    "brands": "Varivax; combination: ProQuad (MMRV)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": true
+   },
+   {
+    "vaccineId": "hepa",
+    "name": "Hepatitis A",
+    "abbr": "HepA",
+    "brands": "Havrix, Vaqta; combination: Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hepb",
+    "name": "Hepatitis B",
+    "abbr": "HepB",
+    "brands": "Engerix-B, Recombivax HB, Heplisav-B (>=18 yr); combination: Pediarix, Vaxelis, Twinrix (>=18 yr)",
+    "doseNum": 3,
+    "ofTotal": 3,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hib",
+    "name": "Hib",
+    "abbr": "Hib",
+    "brands": "ActHIB, Hiberix (PRP-T, 3-dose primary); PedvaxHIB (PRP-OMP, 2-dose primary); combination: Pentacel, Vaxelis",
+    "doseNum": 3,
+    "ofTotal": 3,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "pcv",
+    "name": "Pneumococcal (PCV)",
+    "abbr": "PCV",
+    "brands": "Vaxneuvance (PCV15) and Prevnar 20 (PCV20), both from 6 weeks. Capvaxive (PCV21) is an adult product and is NOT part of the child and adolescent schedule: do not substitute it for PCV20 or PPSV23 in a child. No routine combination product contains PCV.",
+    "doseNum": 3,
+    "ofTotal": 3,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "mmr",
+    "name": "MMR",
+    "abbr": "MMR",
+    "brands": "M-M-R II or Priorix; combination: ProQuad (MMRV, 12 months through 12 years)",
+    "doseNum": 2,
+    "ofTotal": 2,
+    "isOverdue": false,
+    "isLive": true
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "VAR",
+    "name": "Varicella",
+    "doseNum": 2,
+    "earliestDateISO": "2027-02-25",
+    "limitedBy": "90-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepA",
+    "name": "Hepatitis A",
+    "doseNum": 2,
+    "earliestDateISO": "2027-05-26",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 5,
+    "earliestDateISO": "2028-01-10",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 4,
+    "earliestDateISO": "2028-01-10",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 1,
+    "earliestDateISO": "2031-01-10",
+    "limitedBy": "minimum age 7y"
+   },
+   {
+    "abbr": "HPV",
+    "name": "HPV",
+    "doseNum": 1,
+    "earliestDateISO": "2033-01-09",
+    "limitedBy": "minimum age 8y 11mo"
+   },
+   {
+    "abbr": "MenACWY",
+    "name": "Meningococcal ACWY",
+    "doseNum": 1,
+    "earliestDateISO": "2034-01-10",
+    "limitedBy": "minimum age 10y"
+   }
+  ],
+  "notes": [
+   {
+    "level": "warn",
+    "title": "Live vaccine spacing",
+    "text": "VAR and MMR are both live vaccines and are both due. Give them on the SAME DAY, or separate them by at least 4 weeks. If they are given 1 to 27 days apart the second dose does not count and must be repeated. The 4-day grace period does not apply to this interval."
+   },
+   {
+    "level": "warn",
+    "title": "Dose dates needed to finish these decisions",
+    "text": "Hib: The Hib dose count depends on how many prior doses were given before the 1st birthday and whether any was given at 15 months or older. Add the dose dates to resolve this. PCV: The PCV dose count depends on how many prior doses were given before the 1st birthday and whether any was given at 24 months or older. Add the dose dates to resolve this."
+   }
+  ],
+  "unresolved": [
+   {
+    "vaccineId": "hib",
+    "abbr": "Hib",
+    "name": "Hib",
+    "message": "The Hib dose count depends on how many prior doses were given before the 1st birthday and whether any was given at 15 months or older. Add the dose dates to resolve this."
+   },
+   {
+    "vaccineId": "pcv",
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "message": "The PCV dose count depends on how many prior doses were given before the 1st birthday and whether any was given at 24 months or older. Add the dose dates to resolve this."
+   }
+  ],
+  "invalidDoses": [],
+  "dateErrors": [],
+  "totalDue": 11,
+  "totalComplete": 0,
+  "dueSeriesCount": 8
+ },
+ "rotavirus near the 8-month limit": {
+  "ageDays": 216,
+  "ageBand": {
+   "id": "young",
+   "label": "Table 1: age 4 months through 6 years",
+   "other": "Table 2 (7 through 18 years) does not apply yet. At the 7th birthday the tetanus series switches from DTaP to Tdap/Td and Hib/PCV/rotavirus catch-up ends."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 5,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2027-02-01",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2027-03-01",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-03-29",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 180,
+      "recAge": 455,
+      "earliestDateISO": "2027-09-25",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 5,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2030-06-30",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 5,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "dtap",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2027-02-01",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2027-03-01",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-03-29",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 56,
+      "recAge": 395,
+      "earliestDateISO": "2027-06-30",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hib",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2027-02-01",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2027-03-01",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-03-29",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 56,
+      "recAge": 395,
+      "earliestDateISO": "2027-06-30",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "pcv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2027-02-01",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2027-03-01",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 365,
+      "earliestDateISO": "2027-03-29",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 4,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2030-06-30",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "ipv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 0,
+      "minInterval": 0,
+      "recAge": 0,
+      "earliestDateISO": "2027-02-01",
+      "limitedBy": "minimum age 0d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 28,
+      "minInterval": 28,
+      "recAge": 30,
+      "earliestDateISO": "2027-03-01",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 168,
+      "minInterval": 56,
+      "recAge": 180,
+      "earliestDateISO": "2027-05-24",
+      "limitedBy": "16-week interval from dose 1",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepb",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-03-01",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "rv",
+    "dosesGiven": 2,
+    "validDated": [
+     {
+      "dateISO": "2026-10-10",
+      "ageDays": 102
+     },
+     {
+      "dateISO": "2027-02-01",
+      "ageDays": 216
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [
+   {
+    "vaccine": "mmr",
+    "earliestDateISO": "2027-06-30",
+    "minAge": 365
+   },
+   {
+    "vaccine": "var",
+    "earliestDateISO": "2027-06-30",
+    "minAge": 365
+   },
+   {
+    "vaccine": "hepa",
+    "earliestDateISO": "2027-06-30",
+    "minAge": 365
+   },
+   {
+    "vaccine": "menacwy",
+    "earliestDateISO": "2036-06-30",
+    "minAge": 3653
+   },
+   {
+    "vaccine": "tdap",
+    "earliestDateISO": "2033-06-30",
+    "minAge": 2557
+   },
+   {
+    "vaccine": "hpv",
+    "earliestDateISO": "2035-06-30",
+    "minAge": 3287
+   }
+  ],
+  "todayVisit": [
+   {
+    "vaccineId": "dtap",
+    "name": "DTaP",
+    "abbr": "DTaP",
+    "brands": "Daptacel, Infanrix; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 5,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hib",
+    "name": "Hib",
+    "abbr": "Hib",
+    "brands": "ActHIB, Hiberix (PRP-T, 3-dose primary); PedvaxHIB (PRP-OMP, 2-dose primary); combination: Pentacel, Vaxelis",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "pcv",
+    "name": "Pneumococcal (PCV)",
+    "abbr": "PCV",
+    "brands": "Vaxneuvance (PCV15) and Prevnar 20 (PCV20), both from 6 weeks. Capvaxive (PCV21) is an adult product and is NOT part of the child and adolescent schedule: do not substitute it for PCV20 or PPSV23 in a child. No routine combination product contains PCV.",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "ipv",
+    "name": "Polio (IPV)",
+    "abbr": "IPV",
+    "brands": "IPOL; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hepb",
+    "name": "Hepatitis B",
+    "abbr": "HepB",
+    "brands": "Engerix-B, Recombivax HB, Heplisav-B (>=18 yr); combination: Pediarix, Vaxelis, Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": false,
+    "isLive": false
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 2,
+    "earliestDateISO": "2027-03-01",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 2,
+    "earliestDateISO": "2027-03-01",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 2,
+    "earliestDateISO": "2027-03-01",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 2,
+    "earliestDateISO": "2027-03-01",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 2,
+    "earliestDateISO": "2027-03-01",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "RV",
+    "name": "Rotavirus",
+    "doseNum": 3,
+    "earliestDateISO": "2027-03-01",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 3,
+    "earliestDateISO": "2027-03-29",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 3,
+    "earliestDateISO": "2027-03-29",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-03-29",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-03-29",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 3,
+    "earliestDateISO": "2027-05-24",
+    "limitedBy": "16-week interval from dose 1"
+   },
+   {
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 4,
+    "earliestDateISO": "2027-06-30",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 4,
+    "earliestDateISO": "2027-06-30",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "MMR",
+    "name": "MMR",
+    "doseNum": 1,
+    "earliestDateISO": "2027-06-30",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "VAR",
+    "name": "Varicella",
+    "doseNum": 1,
+    "earliestDateISO": "2027-06-30",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "HepA",
+    "name": "Hepatitis A",
+    "doseNum": 1,
+    "earliestDateISO": "2027-06-30",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 4,
+    "earliestDateISO": "2027-09-25",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 5,
+    "earliestDateISO": "2030-06-30",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 4,
+    "earliestDateISO": "2030-06-30",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 1,
+    "earliestDateISO": "2033-06-30",
+    "limitedBy": "minimum age 7y"
+   },
+   {
+    "abbr": "HPV",
+    "name": "HPV",
+    "doseNum": 1,
+    "earliestDateISO": "2035-06-30",
+    "limitedBy": "minimum age 8y 11mo"
+   },
+   {
+    "abbr": "MenACWY",
+    "name": "Meningococcal ACWY",
+    "doseNum": 1,
+    "earliestDateISO": "2036-06-30",
+    "limitedBy": "minimum age 10y"
+   }
+  ],
+  "notes": [
+   {
+    "level": "info",
+    "title": "RSV monoclonal antibody (not a catch-up series)",
+    "text": "Under 8 months and so age-eligible for RSV monoclonal antibody in the first RSV season, if the pregnant parent did not have RSV vaccine (Abrysvo) at least 14 days before delivery, their status is unknown, or the infant was born within 14 days of it. Either the maternal vaccine or the infant antibody, not routinely both. Products: nirsevimab (Beyfortus) 50 mg under 5 kg or 100 mg at 5 kg and over, dosed on weight AT the time of dosing; or clesrovimab (Enflonsia) 105 mg regardless of weight. Give October through March in most of the continental US: born during the season, 1 dose within a week of birth and ideally during the birth hospitalisation; born outside it, 1 dose shortly before the season."
+   }
+  ],
+  "unresolved": [],
+  "invalidDoses": [],
+  "dateErrors": [],
+  "totalDue": 21,
+  "totalComplete": 0,
+  "dueSeriesCount": 6
+ },
+ "preterm LBW, HBsAg unknown": {
+  "ageDays": 87,
+  "ageBand": {
+   "id": "infant",
+   "label": "Routine infant schedule (under 4 months)",
+   "other": "The CDC catch-up tables begin at age 4 months. Below that age the routine 2-month and 4-month schedule applies; minimum ages and intervals are still enforced below."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 2,
+      "minAge": 28,
+      "minInterval": 28,
+      "recAge": 30,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 28d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 56,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 4,
+      "minAge": 168,
+      "minInterval": 56,
+      "recAge": 0,
+      "earliestDateISO": "2027-02-19",
+      "limitedBy": "56-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "Birth weight under 2000 g with an HBsAg-unknown mother: the birth dose does not count toward the series. Give 3 further doses starting at chronological age 1 month, for 4 doses in total, with the final dose at age 6 months (minimum age 24 weeks). Test for HBsAg and anti-HBs at age 9-12 months.",
+    "isOverdue": true,
+    "vaccine": "hepb",
+    "dosesGiven": 1,
+    "validDated": [
+     {
+      "dateISO": "2026-09-01",
+      "ageDays": 0
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 5,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 180,
+      "recAge": 455,
+      "earliestDateISO": "2027-09-01",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 5,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2030-09-01",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 5,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "dtap",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 56,
+      "recAge": 395,
+      "earliestDateISO": "2027-09-01",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "hib",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 56,
+      "recAge": 395,
+      "earliestDateISO": "2027-09-01",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "pcv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 365,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 4,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2030-09-01",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "ipv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "rv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [
+   {
+    "vaccine": "mmr",
+    "earliestDateISO": "2027-09-01",
+    "minAge": 365
+   },
+   {
+    "vaccine": "var",
+    "earliestDateISO": "2027-09-01",
+    "minAge": 365
+   },
+   {
+    "vaccine": "hepa",
+    "earliestDateISO": "2027-09-01",
+    "minAge": 365
+   },
+   {
+    "vaccine": "menacwy",
+    "earliestDateISO": "2036-09-01",
+    "minAge": 3653
+   },
+   {
+    "vaccine": "tdap",
+    "earliestDateISO": "2033-09-01",
+    "minAge": 2557
+   },
+   {
+    "vaccine": "hpv",
+    "earliestDateISO": "2035-09-01",
+    "minAge": 3287
+   }
+  ],
+  "todayVisit": [
+   {
+    "vaccineId": "hepb",
+    "name": "Hepatitis B",
+    "abbr": "HepB",
+    "brands": "Engerix-B, Recombivax HB, Heplisav-B (>=18 yr); combination: Pediarix, Vaxelis, Twinrix (>=18 yr)",
+    "doseNum": 2,
+    "ofTotal": 4,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "dtap",
+    "name": "DTaP",
+    "abbr": "DTaP",
+    "brands": "Daptacel, Infanrix; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 5,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hib",
+    "name": "Hib",
+    "abbr": "Hib",
+    "brands": "ActHIB, Hiberix (PRP-T, 3-dose primary); PedvaxHIB (PRP-OMP, 2-dose primary); combination: Pentacel, Vaxelis",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "pcv",
+    "name": "Pneumococcal (PCV)",
+    "abbr": "PCV",
+    "brands": "Vaxneuvance (PCV15) and Prevnar 20 (PCV20), both from 6 weeks. Capvaxive (PCV21) is an adult product and is NOT part of the child and adolescent schedule: do not substitute it for PCV20 or PPSV23 in a child. No routine combination product contains PCV.",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "ipv",
+    "name": "Polio (IPV)",
+    "abbr": "IPV",
+    "brands": "IPOL; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "rv",
+    "name": "Rotavirus",
+    "abbr": "RV",
+    "brands": "RotaTeq (RV5, 3-dose series at 2/4/6 months); Rotarix (RV1, 2-dose series at 2/4 months). Both are live oral vaccines.",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": false,
+    "isLive": false
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 3,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "RV",
+    "name": "Rotavirus",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "RV",
+    "name": "Rotavirus",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 4,
+    "earliestDateISO": "2027-02-19",
+    "limitedBy": "56-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 4,
+    "earliestDateISO": "2027-09-01",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 4,
+    "earliestDateISO": "2027-09-01",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 4,
+    "earliestDateISO": "2027-09-01",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "MMR",
+    "name": "MMR",
+    "doseNum": 1,
+    "earliestDateISO": "2027-09-01",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "VAR",
+    "name": "Varicella",
+    "doseNum": 1,
+    "earliestDateISO": "2027-09-01",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "HepA",
+    "name": "Hepatitis A",
+    "doseNum": 1,
+    "earliestDateISO": "2027-09-01",
+    "limitedBy": "minimum age 12mo"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 5,
+    "earliestDateISO": "2030-09-01",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 4,
+    "earliestDateISO": "2030-09-01",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 1,
+    "earliestDateISO": "2033-09-01",
+    "limitedBy": "minimum age 7y"
+   },
+   {
+    "abbr": "HPV",
+    "name": "HPV",
+    "doseNum": 1,
+    "earliestDateISO": "2035-09-01",
+    "limitedBy": "minimum age 8y 11mo"
+   },
+   {
+    "abbr": "MenACWY",
+    "name": "Meningococcal ACWY",
+    "doseNum": 1,
+    "earliestDateISO": "2036-09-01",
+    "limitedBy": "minimum age 10y"
+   }
+  ],
+  "notes": [
+   {
+    "level": "info",
+    "title": "RSV monoclonal antibody (not a catch-up series)",
+    "text": "Under 8 months and so age-eligible for RSV monoclonal antibody in the first RSV season, if the pregnant parent did not have RSV vaccine (Abrysvo) at least 14 days before delivery, their status is unknown, or the infant was born within 14 days of it. Either the maternal vaccine or the infant antibody, not routinely both. Products: nirsevimab (Beyfortus) 50 mg under 5 kg or 100 mg at 5 kg and over, dosed on weight AT the time of dosing; or clesrovimab (Enflonsia) 105 mg regardless of weight. Give October through March in most of the continental US: born during the season, 1 dose within a week of birth and ideally during the birth hospitalisation; born outside it, 1 dose shortly before the season. Prematurity does not change this. There is no gestational-age threshold and no gestational-age tiering, unlike the older palivizumab criteria: an infant born under 34 weeks uses the same criteria as a term infant and is dosed at chronological age."
+   },
+   {
+    "level": "info",
+    "title": "Preterm or low birth weight",
+    "text": "Vaccinate by CHRONOLOGICAL age, not corrected age. Preterm infants follow the same chronological-age schedule as term infants, at full dose, with no dose reduction. Birth weight under 2000 g with an HBsAg-positive or unknown mother: give HepB vaccine AND HBIG within 12 hours of birth regardless of weight. The birth dose does not count toward the 3-dose series, so 3 further doses are needed."
+   }
+  ],
+  "unresolved": [],
+  "invalidDoses": [],
+  "dateErrors": [],
+  "totalDue": 23,
+  "totalComplete": 0,
+  "dueSeriesCount": 6
+ },
+ "high-risk conditions flagged": {
+  "ageDays": 1365,
+  "ageBand": {
+   "id": "young",
+   "label": "Table 1: age 4 months through 6 years",
+   "other": "Table 2 (7 through 18 years) does not apply yet. At the 7th birthday the tetanus series switches from DTaP to Tdap/Td and Hib/PCV/rotavirus catch-up ends."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 5,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 180,
+      "recAge": 455,
+      "earliestDateISO": "2027-07-21",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 5,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2028-01-17",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 5,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "dtap",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 365,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2027-07-21",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "ipv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 0,
+      "minInterval": 0,
+      "recAge": 0,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 0d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 28,
+      "minInterval": 28,
+      "recAge": 30,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 168,
+      "minInterval": 56,
+      "recAge": 180,
+      "earliestDateISO": "2027-03-19",
+      "limitedBy": "16-week interval from dose 1",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepb",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 395,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 393,
+      "minInterval": 28,
+      "recAge": 1461,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "mmr",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 395,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 456,
+      "minInterval": 90,
+      "recAge": 1461,
+      "earliestDateISO": "2027-02-25",
+      "limitedBy": "90-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "var",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 365,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 547,
+      "minInterval": 180,
+      "recAge": 547,
+      "earliestDateISO": "2027-05-26",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepa",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 1,
+    "ruleNote": "At age 15 months or older with no prior Hib doses, one dose completes the series in a healthy child.",
+    "isOverdue": true,
+    "vaccine": "hib",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 1,
+    "ruleNote": "At age 24 months or older in a healthy child with no prior PCV, one dose generally completes the series.",
+    "isOverdue": true,
+    "vaccine": "pcv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Do not initiate the first dose of rotavirus vaccine at >=15 weeks of age due to increased risk of intussusception (max first dose age is 14 weeks 6 days).",
+    "vaccine": "rv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [
+   {
+    "vaccine": "menacwy",
+    "earliestDateISO": "2033-03-03",
+    "minAge": 3653
+   },
+   {
+    "vaccine": "tdap",
+    "earliestDateISO": "2030-03-03",
+    "minAge": 2557
+   },
+   {
+    "vaccine": "hpv",
+    "earliestDateISO": "2032-03-02",
+    "minAge": 3287
+   }
+  ],
+  "todayVisit": [
+   {
+    "vaccineId": "dtap",
+    "name": "DTaP",
+    "abbr": "DTaP",
+    "brands": "Daptacel, Infanrix; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 5,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "ipv",
+    "name": "Polio (IPV)",
+    "abbr": "IPV",
+    "brands": "IPOL; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hepb",
+    "name": "Hepatitis B",
+    "abbr": "HepB",
+    "brands": "Engerix-B, Recombivax HB, Heplisav-B (>=18 yr); combination: Pediarix, Vaxelis, Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "mmr",
+    "name": "MMR",
+    "abbr": "MMR",
+    "brands": "M-M-R II or Priorix; combination: ProQuad (MMRV, 12 months through 12 years)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": true
+   },
+   {
+    "vaccineId": "var",
+    "name": "Varicella",
+    "abbr": "VAR",
+    "brands": "Varivax; combination: ProQuad (MMRV)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": true
+   },
+   {
+    "vaccineId": "hepa",
+    "name": "Hepatitis A",
+    "abbr": "HepA",
+    "brands": "Havrix, Vaqta; combination: Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hib",
+    "name": "Hib",
+    "abbr": "Hib",
+    "brands": "ActHIB, Hiberix (PRP-T, 3-dose primary); PedvaxHIB (PRP-OMP, 2-dose primary); combination: Pentacel, Vaxelis",
+    "doseNum": 1,
+    "ofTotal": 1,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "pcv",
+    "name": "Pneumococcal (PCV)",
+    "abbr": "PCV",
+    "brands": "Vaxneuvance (PCV15) and Prevnar 20 (PCV20), both from 6 weeks. Capvaxive (PCV21) is an adult product and is NOT part of the child and adolescent schedule: do not substitute it for PCV20 or PPSV23 in a child. No routine combination product contains PCV.",
+    "doseNum": 1,
+    "ofTotal": 1,
+    "isOverdue": true,
+    "isLive": false
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "MMR",
+    "name": "MMR",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "VAR",
+    "name": "Varicella",
+    "doseNum": 2,
+    "earliestDateISO": "2027-02-25",
+    "limitedBy": "90-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 3,
+    "earliestDateISO": "2027-03-19",
+    "limitedBy": "16-week interval from dose 1"
+   },
+   {
+    "abbr": "HepA",
+    "name": "Hepatitis A",
+    "doseNum": 2,
+    "earliestDateISO": "2027-05-26",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 4,
+    "earliestDateISO": "2027-07-21",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 4,
+    "earliestDateISO": "2027-07-21",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 5,
+    "earliestDateISO": "2028-01-17",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 1,
+    "earliestDateISO": "2030-03-03",
+    "limitedBy": "minimum age 7y"
+   },
+   {
+    "abbr": "HPV",
+    "name": "HPV",
+    "doseNum": 1,
+    "earliestDateISO": "2032-03-02",
+    "limitedBy": "minimum age 8y 11mo"
+   },
+   {
+    "abbr": "MenACWY",
+    "name": "Meningococcal ACWY",
+    "doseNum": 1,
+    "earliestDateISO": "2033-03-03",
+    "limitedBy": "minimum age 10y"
+   }
+  ],
+  "notes": [
+   {
+    "level": "warn",
+    "title": "Live vaccine spacing",
+    "text": "MMR and VAR are both live vaccines and are both due. Give them on the SAME DAY, or separate them by at least 4 weeks. If they are given 1 to 27 days apart the second dose does not count and must be repeated. The 4-day grace period does not apply to this interval."
+   },
+   {
+    "level": "critical",
+    "title": "High-risk condition selected: this plan is NOT the right schedule",
+    "text": "The dose counts below are the general healthy-child schedule and are NOT adjusted for this condition. Pneumococcal sequencing in particular must not be computed from a general tool: the branch depends on the risk group, prior product, age at prior doses and a 5-year polysaccharide interval. Sickle cell disease — Counts as functional asplenia. Extra PCV doses plus a polysaccharide-class dose from age 2 years, with a second polysaccharide dose 5 years later. Extra Hib doses at 12-59 months, and 1 dose for an unvaccinated child at 5 years or older. MenACWY from age 2 months (Menveo) with a booster 3 years after the primary series then every 5 years. MenB from age 10 years only, boosted 1 year after the series then every 2-3 years. Not a contraindication to MMR, MMRV, varicella or rotavirus; only live attenuated influenza (LAIV) is barred. HIV infection — Extra PCV doses plus the polysaccharide-class doses. MenACWY from age 2 months with boosters. Extra Hib doses at 12-59 months, and 1 dose for an unvaccinated child aged 5-18 years. HPV is a 3-dose series regardless of the age at dose 1. MMR and varicella depend on CD4 count and are contraindicated in severe immunosuppression. HIV alone is NOT a MenB indication. LAIV is contraindicated. Verify against the CDC table of vaccines by medical indication before administering."
+   }
+  ],
+  "unresolved": [],
+  "invalidDoses": [],
+  "dateErrors": [],
+  "totalDue": 20,
+  "totalComplete": 0,
+  "dueSeriesCount": 8
+ },
+ "invalid and impossible dates": {
+  "ageDays": 695,
+  "ageBand": {
+   "id": "young",
+   "label": "Table 1: age 4 months through 6 years",
+   "other": "Table 2 (7 through 18 years) does not apply yet. At the 7th birthday the tetanus series switches from DTaP to Tdap/Td and Hib/PCV/rotavirus catch-up ends."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 5,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 180,
+      "recAge": 455,
+      "earliestDateISO": "2027-07-21",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 5,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2029-01-01",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 5,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "dtap",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 365,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2029-01-01",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "ipv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 0,
+      "minInterval": 0,
+      "recAge": 0,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 0d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 28,
+      "minInterval": 28,
+      "recAge": 30,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 168,
+      "minInterval": 56,
+      "recAge": 180,
+      "earliestDateISO": "2027-03-19",
+      "limitedBy": "16-week interval from dose 1",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepb",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 365,
+      "minInterval": 56,
+      "recAge": 120,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "56-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "PCV started at 12-23 months, so the series is 2 doses at least 8 weeks apart.",
+    "isOverdue": true,
+    "vaccine": "pcv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 365,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 547,
+      "minInterval": 180,
+      "recAge": 547,
+      "earliestDateISO": "2027-05-26",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepa",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 1,
+    "ruleNote": "At age 15 months or older with no prior Hib doses, one dose completes the series in a healthy child.",
+    "isOverdue": true,
+    "vaccine": "hib",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": [
+     {
+      "doseNum": 1,
+      "dateISO": "2025-02-01",
+      "ageDays": 31,
+      "reason": "Given at 31d, earlier than the minimum age of 42d for dose 1 (beyond the 4-day grace period). This dose does not count and must be repeated."
+     }
+    ]
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 2,
+      "minAge": 393,
+      "minInterval": 28,
+      "recAge": 1461,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": true,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "mmr",
+    "dosesGiven": 1,
+    "validDated": [
+     {
+      "dateISO": "2026-02-01",
+      "ageDays": 396
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": [
+     {
+      "doseNum": 1,
+      "dateISO": "2025-10-01",
+      "ageDays": 273,
+      "reason": "Given at 8mo, before the 1st birthday. A dose of MMR before 12 months does not count toward the routine series and must be repeated."
+     }
+    ]
+   },
+   {
+    "status": "complete",
+    "dosesNeeded": 0,
+    "targetDoses": 2,
+    "ruleNote": "",
+    "vaccine": "var",
+    "dosesGiven": 2,
+    "validDated": [],
+    "undatedCount": 2,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Do not initiate the first dose of rotavirus vaccine at >=15 weeks of age due to increased risk of intussusception (max first dose age is 14 weeks 6 days).",
+    "vaccine": "rv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [
+   {
+    "vaccine": "menacwy",
+    "earliestDateISO": "2035-01-02",
+    "minAge": 3653
+   },
+   {
+    "vaccine": "tdap",
+    "earliestDateISO": "2032-01-02",
+    "minAge": 2557
+   },
+   {
+    "vaccine": "hpv",
+    "earliestDateISO": "2034-01-01",
+    "minAge": 3287
+   }
+  ],
+  "todayVisit": [
+   {
+    "vaccineId": "dtap",
+    "name": "DTaP",
+    "abbr": "DTaP",
+    "brands": "Daptacel, Infanrix; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 5,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "ipv",
+    "name": "Polio (IPV)",
+    "abbr": "IPV",
+    "brands": "IPOL; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hepb",
+    "name": "Hepatitis B",
+    "abbr": "HepB",
+    "brands": "Engerix-B, Recombivax HB, Heplisav-B (>=18 yr); combination: Pediarix, Vaxelis, Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "pcv",
+    "name": "Pneumococcal (PCV)",
+    "abbr": "PCV",
+    "brands": "Vaxneuvance (PCV15) and Prevnar 20 (PCV20), both from 6 weeks. Capvaxive (PCV21) is an adult product and is NOT part of the child and adolescent schedule: do not substitute it for PCV20 or PPSV23 in a child. No routine combination product contains PCV.",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hepa",
+    "name": "Hepatitis A",
+    "abbr": "HepA",
+    "brands": "Havrix, Vaqta; combination: Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hib",
+    "name": "Hib",
+    "abbr": "Hib",
+    "brands": "ActHIB, Hiberix (PRP-T, 3-dose primary); PedvaxHIB (PRP-OMP, 2-dose primary); combination: Pentacel, Vaxelis",
+    "doseNum": 1,
+    "ofTotal": 1,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "mmr",
+    "name": "MMR",
+    "abbr": "MMR",
+    "brands": "M-M-R II or Priorix; combination: ProQuad (MMRV, 12 months through 12 years)",
+    "doseNum": 2,
+    "ofTotal": 2,
+    "isOverdue": false,
+    "isLive": true
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 2,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "56-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 3,
+    "earliestDateISO": "2027-03-19",
+    "limitedBy": "16-week interval from dose 1"
+   },
+   {
+    "abbr": "HepA",
+    "name": "Hepatitis A",
+    "doseNum": 2,
+    "earliestDateISO": "2027-05-26",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 4,
+    "earliestDateISO": "2027-07-21",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 5,
+    "earliestDateISO": "2029-01-01",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 4,
+    "earliestDateISO": "2029-01-01",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 1,
+    "earliestDateISO": "2032-01-02",
+    "limitedBy": "minimum age 7y"
+   },
+   {
+    "abbr": "HPV",
+    "name": "HPV",
+    "doseNum": 1,
+    "earliestDateISO": "2034-01-01",
+    "limitedBy": "minimum age 8y 11mo"
+   },
+   {
+    "abbr": "MenACWY",
+    "name": "Meningococcal ACWY",
+    "doseNum": 1,
+    "earliestDateISO": "2035-01-02",
+    "limitedBy": "minimum age 10y"
+   }
+  ],
+  "notes": [
+   {
+    "level": "critical",
+    "title": "Check 2 dose dates",
+    "text": "VAR dose dated 2024-12-01 is before the date of birth, so it was ignored. The dose is still counted but its age-at-dose rules could not be applied. VAR dose dated 2027-01-01 is in the future, so it was ignored. The dose is still counted but its age-at-dose rules could not be applied."
+   },
+   {
+    "level": "critical",
+    "title": "2 recorded doses do not count",
+    "text": "Hib dose 1 (2025-02-01): Given at 31d, earlier than the minimum age of 42d for dose 1 (beyond the 4-day grace period). This dose does not count and must be repeated. MMR dose 1 (2025-10-01): Given at 8mo, before the 1st birthday. A dose of MMR before 12 months does not count toward the routine series and must be repeated."
+   }
+  ],
+  "unresolved": [],
+  "invalidDoses": [
+   {
+    "vaccineId": "hib",
+    "abbr": "Hib",
+    "name": "Hib",
+    "doseNum": 1,
+    "dateISO": "2025-02-01",
+    "reason": "Given at 31d, earlier than the minimum age of 42d for dose 1 (beyond the 4-day grace period). This dose does not count and must be repeated."
+   },
+   {
+    "vaccineId": "mmr",
+    "abbr": "MMR",
+    "name": "MMR",
+    "doseNum": 1,
+    "dateISO": "2025-10-01",
+    "reason": "Given at 8mo, before the 1st birthday. A dose of MMR before 12 months does not count toward the routine series and must be repeated."
+   }
+  ],
+  "dateErrors": [
+   {
+    "vaccineId": "var",
+    "abbr": "VAR",
+    "dateISO": "2024-12-01",
+    "reason": "is before the date of birth"
+   },
+   {
+    "vaccineId": "var",
+    "abbr": "VAR",
+    "dateISO": "2027-01-01",
+    "reason": "is in the future"
+   }
+  ],
+  "totalDue": 18,
+  "totalComplete": 1,
+  "dueSeriesCount": 7
+ },
+ "live spacing from a recent MMR": {
+  "ageDays": 575,
+  "ageBand": {
+   "id": "young",
+   "label": "Table 1: age 4 months through 6 years",
+   "other": "Table 2 (7 through 18 years) does not apply yet. At the 7th birthday the tetanus series switches from DTaP to Tdap/Td and Hib/PCV/rotavirus catch-up ends."
+  },
+  "plan": [
+   {
+    "status": "due",
+    "dosesNeeded": 5,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 180,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 365,
+      "minInterval": 180,
+      "recAge": 455,
+      "earliestDateISO": "2027-07-21",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 5,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2029-05-01",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 5,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "dtap",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 4,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 42,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 42d",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 70,
+      "minInterval": 28,
+      "recAge": 120,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 98,
+      "minInterval": 28,
+      "recAge": 365,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 4,
+      "minAge": 1461,
+      "minInterval": 180,
+      "recAge": 1461,
+      "earliestDateISO": "2029-05-01",
+      "limitedBy": "minimum age 4y",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 4,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "ipv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 3,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 0,
+      "minInterval": 0,
+      "recAge": 0,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 0d",
+      "canGiveToday": true,
+      "isOverdue": false
+     },
+     {
+      "doseNum": 2,
+      "minAge": 28,
+      "minInterval": 28,
+      "recAge": 30,
+      "earliestDateISO": "2026-12-25",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 3,
+      "minAge": 168,
+      "minInterval": 56,
+      "recAge": 180,
+      "earliestDateISO": "2027-03-19",
+      "limitedBy": "16-week interval from dose 1",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 3,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepb",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 365,
+      "minInterval": 56,
+      "recAge": 120,
+      "earliestDateISO": "2027-01-22",
+      "limitedBy": "56-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "PCV started at 12-23 months, so the series is 2 doses at least 8 weeks apart.",
+    "isOverdue": true,
+    "vaccine": "pcv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 395,
+      "earliestDateISO": "2026-12-13",
+      "limitedBy": "28-day spacing from the MMR dose on 2026-11-15",
+      "canGiveToday": false,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 456,
+      "minInterval": 90,
+      "recAge": 1461,
+      "earliestDateISO": "2027-03-13",
+      "limitedBy": "90-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "var",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 2,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 365,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     },
+     {
+      "doseNum": 2,
+      "minAge": 547,
+      "minInterval": 180,
+      "recAge": 547,
+      "earliestDateISO": "2027-05-26",
+      "limitedBy": "180-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": true,
+    "vaccine": "hepa",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 1,
+      "minAge": 365,
+      "minInterval": 0,
+      "recAge": 60,
+      "earliestDateISO": "2026-11-27",
+      "limitedBy": "minimum age 12mo",
+      "canGiveToday": true,
+      "isOverdue": true
+     }
+    ],
+    "targetDoses": 1,
+    "ruleNote": "At age 15 months or older with no prior Hib doses, one dose completes the series in a healthy child.",
+    "isOverdue": true,
+    "vaccine": "hib",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "due",
+    "dosesNeeded": 1,
+    "nextDoses": [
+     {
+      "doseNum": 2,
+      "minAge": 393,
+      "minInterval": 28,
+      "recAge": 1461,
+      "earliestDateISO": "2026-12-13",
+      "limitedBy": "28-day interval from the previous dose",
+      "canGiveToday": false,
+      "isOverdue": false
+     }
+    ],
+    "targetDoses": 2,
+    "ruleNote": "",
+    "isOverdue": false,
+    "vaccine": "mmr",
+    "dosesGiven": 1,
+    "validDated": [
+     {
+      "dateISO": "2026-11-15",
+      "ageDays": 563
+     }
+    ],
+    "undatedCount": 0,
+    "invalid": []
+   },
+   {
+    "status": "aged-out",
+    "dosesNeeded": 0,
+    "message": "Do not initiate the first dose of rotavirus vaccine at >=15 weeks of age due to increased risk of intussusception (max first dose age is 14 weeks 6 days).",
+    "vaccine": "rv",
+    "dosesGiven": 0,
+    "validDated": [],
+    "undatedCount": 0,
+    "invalid": []
+   }
+  ],
+  "notYet": [
+   {
+    "vaccine": "menacwy",
+    "earliestDateISO": "2035-05-02",
+    "minAge": 3653
+   },
+   {
+    "vaccine": "tdap",
+    "earliestDateISO": "2032-05-01",
+    "minAge": 2557
+   },
+   {
+    "vaccine": "hpv",
+    "earliestDateISO": "2034-05-01",
+    "minAge": 3287
+   }
+  ],
+  "todayVisit": [
+   {
+    "vaccineId": "dtap",
+    "name": "DTaP",
+    "abbr": "DTaP",
+    "brands": "Daptacel, Infanrix; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 5,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "ipv",
+    "name": "Polio (IPV)",
+    "abbr": "IPV",
+    "brands": "IPOL; combination: Pediarix, Pentacel, Vaxelis, Kinrix, Quadracel",
+    "doseNum": 1,
+    "ofTotal": 4,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hepb",
+    "name": "Hepatitis B",
+    "abbr": "HepB",
+    "brands": "Engerix-B, Recombivax HB, Heplisav-B (>=18 yr); combination: Pediarix, Vaxelis, Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 3,
+    "isOverdue": false,
+    "isLive": false
+   },
+   {
+    "vaccineId": "pcv",
+    "name": "Pneumococcal (PCV)",
+    "abbr": "PCV",
+    "brands": "Vaxneuvance (PCV15) and Prevnar 20 (PCV20), both from 6 weeks. Capvaxive (PCV21) is an adult product and is NOT part of the child and adolescent schedule: do not substitute it for PCV20 or PPSV23 in a child. No routine combination product contains PCV.",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hepa",
+    "name": "Hepatitis A",
+    "abbr": "HepA",
+    "brands": "Havrix, Vaqta; combination: Twinrix (>=18 yr)",
+    "doseNum": 1,
+    "ofTotal": 2,
+    "isOverdue": true,
+    "isLive": false
+   },
+   {
+    "vaccineId": "hib",
+    "name": "Hib",
+    "abbr": "Hib",
+    "brands": "ActHIB, Hiberix (PRP-T, 3-dose primary); PedvaxHIB (PRP-OMP, 2-dose primary); combination: Pentacel, Vaxelis",
+    "doseNum": 1,
+    "ofTotal": 1,
+    "isOverdue": true,
+    "isLive": false
+   }
+  ],
+  "upcoming": [
+   {
+    "abbr": "VAR",
+    "name": "Varicella",
+    "doseNum": 1,
+    "earliestDateISO": "2026-12-13",
+    "limitedBy": "28-day spacing from the MMR dose on 2026-11-15"
+   },
+   {
+    "abbr": "MMR",
+    "name": "MMR",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-13",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 2,
+    "earliestDateISO": "2026-12-25",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 3,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "28-day interval from the previous dose"
+   },
+   {
+    "abbr": "PCV",
+    "name": "Pneumococcal (PCV)",
+    "doseNum": 2,
+    "earliestDateISO": "2027-01-22",
+    "limitedBy": "56-day interval from the previous dose"
+   },
+   {
+    "abbr": "VAR",
+    "name": "Varicella",
+    "doseNum": 2,
+    "earliestDateISO": "2027-03-13",
+    "limitedBy": "90-day interval from the previous dose"
+   },
+   {
+    "abbr": "HepB",
+    "name": "Hepatitis B",
+    "doseNum": 3,
+    "earliestDateISO": "2027-03-19",
+    "limitedBy": "16-week interval from dose 1"
+   },
+   {
+    "abbr": "HepA",
+    "name": "Hepatitis A",
+    "doseNum": 2,
+    "earliestDateISO": "2027-05-26",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 4,
+    "earliestDateISO": "2027-07-21",
+    "limitedBy": "180-day interval from the previous dose"
+   },
+   {
+    "abbr": "DTaP",
+    "name": "DTaP",
+    "doseNum": 5,
+    "earliestDateISO": "2029-05-01",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "IPV",
+    "name": "Polio (IPV)",
+    "doseNum": 4,
+    "earliestDateISO": "2029-05-01",
+    "limitedBy": "minimum age 4y"
+   },
+   {
+    "abbr": "Tdap",
+    "name": "Tdap",
+    "doseNum": 1,
+    "earliestDateISO": "2032-05-01",
+    "limitedBy": "minimum age 7y"
+   },
+   {
+    "abbr": "HPV",
+    "name": "HPV",
+    "doseNum": 1,
+    "earliestDateISO": "2034-05-01",
+    "limitedBy": "minimum age 8y 11mo"
+   },
+   {
+    "abbr": "MenACWY",
+    "name": "Meningococcal ACWY",
+    "doseNum": 1,
+    "earliestDateISO": "2035-05-02",
+    "limitedBy": "minimum age 10y"
+   }
+  ],
+  "notes": [
+   {
+    "level": "critical",
+    "title": "Do not give VAR today",
+    "text": "VAR is a live vaccine and is held by the 28-day spacing from the MMR dose on 2026-11-15. Earliest acceptable date: 2026-12-13. A dose given sooner would not count and would have to be repeated. The 4-day grace period does not apply to this interval."
+   },
+   {
+    "level": "info",
+    "title": "RSV monoclonal antibody (second season, high risk only)",
+    "text": "Aged 8-19 months, so a second-season dose applies only to high-risk children: chronic lung disease of prematurity needing medical support in the 6 months before the season, severe immunocompromise, cystic fibrosis with disease, or American Indian or Alaska Native heritage. Nirsevimab 200 mg as two 100 mg injections, shortly before the season. Clesrovimab has no second-season indication. This applies regardless of any first-season dose."
+   }
+  ],
+  "unresolved": [],
+  "invalidDoses": [],
+  "dateErrors": [],
+  "totalDue": 20,
+  "totalComplete": 0,
+  "dueSeriesCount": 8
+ }
+}

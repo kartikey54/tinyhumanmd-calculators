@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>PECARN Pediatric Head Injury Rule Calculator | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/pecarn/" />
+  <meta name="description" content="Apply the PECARN head injury decision rule to children under 2 and 2-18 years to weigh CT after head trauma, per Kuppermann 2009. Free, works offline." />
+  <meta name="keywords" content="PECARN, pediatric head injury, CT scan children, pediatric head CT, ciTBI, traumatic brain injury children, head trauma pediatric, pediatric CT decision rule, Kuppermann, head injury risk, skull fracture child, altered mental status child, PECARN calculator, pediatric trauma, emergency pediatrics" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/pecarn/" />
+  <meta property="og:title" content="PECARN Pediatric Head Injury Rule Calculator | TinyHumanMD" />
+  <meta property="og:description" content="Age-stratified PECARN decision tool for pediatric head injury. Identify children at very low risk of clinically important traumatic brain injury." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PECARN Pediatric Head Injury Rule Calculator | TinyHumanMD" />
+  <meta name="twitter:description" content="Evidence-based CT decision support for pediatric head trauma. Age-stratified risk stratification. Works offline." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/design.css" />
+  <link rel="stylesheet" href="pecarn.css" />
+  <link rel="manifest" href="../../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-blue">PECARN 2009</span>
+        <h1 class="tool-title">PECARN Pediatric Head Injury Rule Calculator</h1>
+        <p class="tool-subtitle">Age-stratified decision support for CT imaging after pediatric head trauma. Identifies children at very low risk of clinically important traumatic brain injury (ciTBI).</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="tool-card">
+        <!-- Age stratum toggle -->
+        <h2>Patient Age</h2>
+        <p class="helper" style="margin-bottom:var(--s-3)">Select the age group to load the appropriate PECARN rule.</p>
+        <div class="age-toggle" role="group" aria-label="Age stratum">
+          <label class="age-toggle-option">
+            <input type="radio" name="ageStratum" value="lt2" id="ageUnder2" checked />
+            <span class="age-toggle-label">
+              <span class="age-toggle-main">&lt; 2 years</span>
+              <span class="age-toggle-sub">Under 24 months</span>
+            </span>
+          </label>
+          <label class="age-toggle-option">
+            <input type="radio" name="ageStratum" value="gte2" id="age2to18" />
+            <span class="age-toggle-label">
+              <span class="age-toggle-main">2 – 18 years</span>
+              <span class="age-toggle-sub">24 months and older</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Age <2 form -->
+        <div id="formLt2" class="stratum-form">
+          <div class="predictor-section">
+            <div class="predictor-section-header step-1-header">
+              <span class="step-badge">Step 1</span>
+              <span class="step-label">High-Risk Predictors. <em>any present → CT recommended</em></span>
+            </div>
+            <p class="step-hint">If any of these are checked, CT is recommended regardless of Step 2.</p>
+            <div class="predictor-list">
+              <label class="predictor-check">
+                <input type="checkbox" name="lt2_step1" value="gcs" id="lt2_gcs" />
+                <span class="predictor-text">
+                  GCS &le;14 <em>or</em> signs of altered mental status
+                  <span class="predictor-detail">Agitation, somnolence, repetitive questioning, slow response</span>
+                </span>
+              </label>
+              <label class="predictor-check">
+                <input type="checkbox" name="lt2_step1" value="skull_fx" id="lt2_skull_fx" />
+                <span class="predictor-text">
+                  Palpable skull fracture
+                  <span class="predictor-detail">Detected on physical examination</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="predictor-section">
+            <div class="predictor-section-header step-2-header">
+              <span class="step-badge step-badge-amber">Step 2</span>
+              <span class="step-label">Intermediate Predictors. <em>any present (Step 1 negative) → observation vs CT</em></span>
+            </div>
+            <p class="step-hint">Applies only when all Step 1 predictors are absent.</p>
+            <div class="predictor-list">
+              <label class="predictor-check">
+                <input type="checkbox" name="lt2_step2" value="scalp_hematoma" id="lt2_scalp_hematoma" />
+                <span class="predictor-text">
+                  Occipital, parietal, or temporal scalp hematoma
+                  <span class="predictor-detail">Location of hematoma matters. Frontal hematoma alone is lower risk</span>
+                </span>
+              </label>
+              <label class="predictor-check">
+                <input type="checkbox" name="lt2_step2" value="loc" id="lt2_loc" />
+                <span class="predictor-text">
+                  Loss of consciousness &ge;5 seconds
+                  <span class="predictor-detail">History of LOC lasting 5 seconds or longer</span>
+                </span>
+              </label>
+              <label class="predictor-check">
+                <input type="checkbox" name="lt2_step2" value="severe_mech" id="lt2_severe_mech" />
+                <span class="predictor-text">
+                  Severe mechanism of injury
+                  <span class="predictor-detail">MVC with ejection / death of another passenger / rollover; pedestrian or bicyclist without helmet struck by motor vehicle; fall &gt;3 ft (0.9 m); head struck by high-impact object</span>
+                </span>
+              </label>
+              <label class="predictor-check">
+                <input type="checkbox" name="lt2_step2" value="not_normal" id="lt2_not_normal" />
+                <span class="predictor-text">
+                  Not acting normally per parent
+                  <span class="predictor-detail">Parental concern about altered behavior or responsiveness</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Age 2–18 form -->
+        <div id="formGte2" class="stratum-form" style="display:none">
+          <div class="predictor-section">
+            <div class="predictor-section-header step-1-header">
+              <span class="step-badge">Step 1</span>
+              <span class="step-label">High-Risk Predictors. <em>any present → CT recommended</em></span>
+            </div>
+            <p class="step-hint">If any of these are checked, CT is recommended regardless of Step 2.</p>
+            <div class="predictor-list">
+              <label class="predictor-check">
+                <input type="checkbox" name="gte2_step1" value="gcs" id="gte2_gcs" />
+                <span class="predictor-text">
+                  GCS &le;14 <em>or</em> signs of altered mental status
+                  <span class="predictor-detail">Agitation, somnolence, repetitive questioning, slow response</span>
+                </span>
+              </label>
+              <label class="predictor-check">
+                <input type="checkbox" name="gte2_step1" value="basilar_fx" id="gte2_basilar_fx" />
+                <span class="predictor-text">
+                  Signs of basilar skull fracture
+                  <span class="predictor-detail">Hemotympanum, raccoon eyes (periorbital ecchymosis), Battle's sign, CSF otorrhea or rhinorrhea</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="predictor-section">
+            <div class="predictor-section-header step-2-header">
+              <span class="step-badge step-badge-amber">Step 2</span>
+              <span class="step-label">Intermediate Predictors. <em>any present (Step 1 negative) → observation vs CT</em></span>
+            </div>
+            <p class="step-hint">Applies only when all Step 1 predictors are absent.</p>
+            <div class="predictor-list">
+              <label class="predictor-check">
+                <input type="checkbox" name="gte2_step2" value="loc" id="gte2_loc" />
+                <span class="predictor-text">
+                  History of loss of consciousness
+                  <span class="predictor-detail">Any duration of LOC reported by patient, parent, or witness</span>
+                </span>
+              </label>
+              <label class="predictor-check">
+                <input type="checkbox" name="gte2_step2" value="vomiting" id="gte2_vomiting" />
+                <span class="predictor-text">
+                  History of vomiting
+                  <span class="predictor-detail">Any vomiting since the injury</span>
+                </span>
+              </label>
+              <label class="predictor-check">
+                <input type="checkbox" name="gte2_step2" value="severe_mech" id="gte2_severe_mech" />
+                <span class="predictor-text">
+                  Severe mechanism of injury
+                  <span class="predictor-detail">MVC with ejection / death of another passenger / rollover; pedestrian or bicyclist without helmet struck by motor vehicle; fall &gt;5 ft (1.5 m); head struck by high-impact object</span>
+                </span>
+              </label>
+              <label class="predictor-check">
+                <input type="checkbox" name="gte2_step2" value="severe_ha" id="gte2_severe_ha" />
+                <span class="predictor-text">
+                  Severe headache
+                  <span class="predictor-detail">Patient or parent reports severe or worsening headache since injury</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- P1: an empty form used to return "NO CT RECOMMENDED. Very low
+             risk" with no way to tell an assessment from an accidental
+             click. Tier 3 now requires an explicit attestation. -->
+        <label class="predictor-check all-absent-check">
+          <input type="checkbox" id="allAbsent" />
+          <span class="predictor-text">
+            I assessed every predictor above and all are absent
+            <span class="predictor-detail">Required to return the Tier 3 &ldquo;no CT&rdquo; result when nothing is checked</span>
+          </span>
+        </label>
+
+        <!-- Validation errors (inline, per AGENTS.md. Never alert()) -->
+        <div id="formErrors" class="field-error" role="alert" aria-live="polite" style="display:none"></div>
+
+        <div class="form-row" style="margin-top:var(--s-6)">
+          <button class="btn btn-primary" id="calcBtn">Calculate</button>
+          <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="tool-card" id="resultsCard" style="display:none" role="status" aria-live="polite">
+        <div id="staleNotice" class="stale-notice" hidden>Inputs changed. Recalculate to update these results.</div>
+        <h2>Risk Assessment</h2>
+        <div id="riskBanner" class="risk-banner"></div>
+        <div id="resultsBody"></div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-secondary" id="downloadPdfBtn" hidden>Download PDF</button>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data never leaves this device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions About PECARN &amp; Pediatric Head Injury</h2>
+
+      <div class="faq-item"><button class="faq-question">What is the PECARN head injury rule and who does it apply to?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The <strong>PECARN (Pediatric Emergency Care Applied Research Network) head injury rule</strong> is an evidence-based clinical decision tool published by Kuppermann et al. in <em>The Lancet</em> (2009) to identify children at very low risk of clinically important traumatic brain injury (ciTBI) after blunt head trauma.</p><p>The rule applies to children <strong>under 18 years of age</strong> who present within 24 hours of blunt head trauma with a GCS of 14–15. It uses two separate decision rules stratified by age: one for <strong>children under 2 years</strong> and one for <strong>children aged 2–18 years</strong>. It was derived from a prospective cohort of over 42,000 children across 25 emergency departments in the PECARN network.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What is ciTBI and why does it matter for CT decisions in children?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>ciTBI (clinically important traumatic brain injury)</strong> is defined in the PECARN study as death from TBI, neurosurgical intervention, intubation &gt;24 hours for TBI, or hospital admission &ge;2 nights for TBI on CT. This composite outcome captures injuries that actually require intervention, as opposed to incidental CT findings that may be managed conservatively.</p><p>ciTBI matters because CT scanning delivers ionizing radiation that is particularly harmful in children (lifetime cancer risk is higher). The PECARN rule identifies children with a ciTBI risk <strong>below 0.02% (age &lt;2)</strong> or <strong>below 0.05% (age 2–18)</strong> in whom CT can be safely avoided, which translates to avoiding thousands of unnecessary scans annually.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">When should I choose observation vs CT for Tier 2 (intermediate-risk) children?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>For <strong>Tier 2 (intermediate-risk)</strong> patients with a ciTBI risk of approximately <strong>0.9%</strong>, the PECARN authors recommend individualized decision-making based on clinical judgment. Factors favoring <strong>CT</strong> include: multiple intermediate-risk predictors present, worsening symptoms over the observation period, prior CT imaging (radiation budget already spent), or parental preference after informed discussion of risks and benefits.</p><p>Factors favoring <strong>observation</strong> include: isolated single intermediate-risk predictor, symptoms stable or improving, young age (radiation risk is higher), and parental willingness to monitor. Observation typically means 4–6 hours of serial neurological assessments in the ED before discharge or admission decision. If symptoms worsen during observation, CT is indicated.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What counts as a "severe mechanism of injury" in the PECARN rule?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The PECARN study defined <strong>severe mechanism of injury</strong> as: motor vehicle crash (MVC) with patient ejection, death of another passenger, or rollover; pedestrian or bicyclist <em>without helmet</em> struck by a motorized vehicle; fall from a height greater than <strong>3 feet (0.9 m) for children under 2</strong> or <strong>5 feet (1.5 m) for children aged 2–18</strong>; or the head being struck by a high-impact object.</p><p>Note that for children under 2, the fall height threshold is lower (3 ft) reflecting their greater vulnerability. Low-impact falls such as falling from a standing position or falling from furniture at normal seat height typically do not qualify as severe mechanisms, though the full clinical context should always be considered.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">Can the PECARN rule be used for all children presenting with head injury?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The PECARN rule was validated for children with blunt head trauma and a GCS of <strong>14 or 15</strong> presenting within 24 hours of injury. It should <strong>not</strong> be applied to children with: penetrating trauma, known brain tumors, pre-existing neurological conditions that make assessment unreliable, coagulopathy or bleeding disorders, or cases requiring immediate CT for hemodynamic instability.</p><p>Children with a GCS of 13 or below already meet the high-risk criterion (GCS &le;14) and CT is recommended regardless of other predictors. The rule is also not intended to replace clinical judgment. It is a decision <em>support</em> tool. A child who appears clinically unwell or whose trajectory is worrying may warrant CT even if the rule score suggests low risk.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What is the sensitivity and negative predictive value of the PECARN rule?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>In the original Kuppermann 2009 derivation/validation cohort, the PECARN rule demonstrated <strong>sensitivity of 100% for age &lt;2 years</strong> and <strong>96.8% for age 2–18 years</strong> for ciTBI. The <strong>negative predictive value (NPV) exceeds 99%</strong> in both age groups when all predictors are absent (Tier 3).</p><p>For the intermediate-risk group (Tier 2), the ciTBI risk is approximately <strong>0.9%</strong>, meaning that even in this group the large majority of children do not have ciTBI. The very high NPV in the no-predictor group provides strong evidence for safely forgoing CT in Tier 3 patients, which represents approximately 25% of all children presenting with head trauma.</p></div></div>
+    </div>
+  </section>
+
+  <div id="related-tools-placeholder"></div>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p>Based on <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(09)61558-0/abstract" target="_blank" rel="noopener">Kuppermann N et al. <em>Lancet</em> 2009;374(9696):1160–1170</a>.</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols. Clinician must also weigh radiation exposure, observation time, and parental preference. Negative predictive value extremely high (&gt;99%) when all predictors absent.</p>
+      <p class="footer-legal-links"><a href="/guides/">Clinical Guides</a> <span aria-hidden="true">|</span> <a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+      <p class="footer-disclaimer-short">Not medical advice. Always consult a qualified healthcare provider.</p>
+    </div>
+  </footer>
+
+  <!-- Structured Data: MedicalWebPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MedicalWebPage","name":"PECARN Head Injury Rule. Pediatric CT Decision Tool","description":"Age-stratified PECARN decision tool for pediatric head injury. Evidence-based CT recommendation to identify children at very low risk of clinically important traumatic brain injury (ciTBI).","url":"https://tinyhumanmd.com/calculators/pecarn/","inLanguage":"en-US","isAccessibleForFree":true,"about":[{"@type":"MedicalCondition","name":"Traumatic Brain Injury","dateModified":"2026-06-15"},{"@type":"MedicalCondition","name":"Pediatric Head Trauma"},{"@type":"MedicalCondition","name":"Skull Fracture"}],"specialty":{"@type":"MedicalSpecialty","name":"Pediatric Emergency Medicine"}}
+  </script>
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://tinyhumanmd.com/calculators/"},{"@type":"ListItem","position":3,"name":"PECARN Head Injury Rule","item":"https://tinyhumanmd.com/calculators/pecarn/"}]}
+  </script>
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the PECARN head injury rule and who does it apply to?","acceptedAnswer":{"@type":"Answer","text":"The PECARN head injury rule is an evidence-based clinical decision tool to identify children under 18 at very low risk of ciTBI after blunt head trauma. It uses two age-stratified rules: one for children under 2 years and one for children aged 2–18 years. Derived from 42,000+ children across 25 EDs."}},{"@type":"Question","name":"What is ciTBI and why does it matter for CT decisions in children?","acceptedAnswer":{"@type":"Answer","text":"ciTBI (clinically important traumatic brain injury) includes death from TBI, neurosurgical intervention, intubation >24 hours, or hospital admission ≥2 nights for TBI on CT. The PECARN rule identifies children with ciTBI risk below 0.02% (age <2) or 0.05% (age 2–18) where CT can be safely avoided."}},{"@type":"Question","name":"When should I choose observation vs CT for Tier 2 intermediate-risk children?","acceptedAnswer":{"@type":"Answer","text":"For Tier 2 patients (ciTBI ~0.9%), factors favoring CT include multiple predictors, worsening symptoms, or prior imaging. Factors favoring observation include isolated single predictor, stable or improving symptoms, and parental preference. Observation means 4–6 hours of serial neurological assessments."}},{"@type":"Question","name":"What counts as a severe mechanism of injury in the PECARN rule?","acceptedAnswer":{"@type":"Answer","text":"Severe mechanism includes: MVC with ejection/death of another passenger/rollover; pedestrian or unhelmeted bicyclist struck by motor vehicle; fall >3 ft (age <2) or >5 ft (age 2–18); head struck by high-impact object."}},{"@type":"Question","name":"Can the PECARN rule be used for all children presenting with head injury?","acceptedAnswer":{"@type":"Answer","text":"PECARN applies to blunt head trauma with GCS 14–15 presenting within 24 hours. It should not be applied to penetrating trauma, known brain tumors, pre-existing neurological conditions, coagulopathy, or hemodynamically unstable patients."}},{"@type":"Question","name":"What is the sensitivity and negative predictive value of the PECARN rule?","acceptedAnswer":{"@type":"Answer","text":"Sensitivity is 100% for age <2 and 96.8% for age 2–18. Negative predictive value exceeds 99% when all predictors are absent. The intermediate-risk (Tier 2) ciTBI rate is approximately 0.9%."}}]}
+  </script>
+
+  <script src="../../shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../../shared/nav.js"></script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../../shared/analytics-config.js"></script>
+  <script src="../../shared/analytics.js"></script>
+  <script src="../../shared/seo.js"></script>
+  <script src="../../shared/pdf.js"></script>
+  <script src="pecarn.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+/* Dosing Calculator - Page-specific styles */
+
+.weight-display {
+  margin-top: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-primary-soft);
+  border-radius: var(--r-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--c-primary);
+}
+
+.med-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  margin-bottom: var(--s-4);
+  overflow: hidden;
+}
+.med-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--c-border-light);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease);
+}
+.med-header:hover { background: var(--c-border-light); }
+.med-name { font-weight: 700; font-size: var(--text-base); }
+.med-dose-summary {
+  font-size: var(--text-sm); font-weight: 600;
+  color: var(--c-primary);
+}
+
+.med-body { padding: var(--s-4) var(--s-5); }
+
+.dose-result-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--c-border-light);
+  font-size: var(--text-sm);
+}
+.dose-result-row:last-child { border-bottom: none; }
+.dose-result-label { color: var(--c-text-secondary); }
+.dose-result-value { font-weight: 700; color: var(--c-text); }
+.dose-result-value.is-capped { color: var(--c-amber); }
+
+.volume-table {
+  margin-top: var(--s-3);
+  width: 100%;
+  border-collapse: collapse;
+}
+.volume-table th {
+  text-align: left; font-size: var(--text-xs); font-weight: 600;
+  color: var(--c-text-secondary); padding: var(--s-2) var(--s-3);
+  background: var(--c-bg); border-bottom: 1px solid var(--c-border);
+}
+.volume-table td {
+  font-size: var(--text-sm); padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--c-border-light);
+}
+.volume-table td:last-child { font-weight: 700; color: var(--c-primary); }
+
+.med-notes {
+  margin-top: var(--s-3); padding-top: var(--s-3);
+  border-top: 1px solid var(--c-border-light);
+  font-size: var(--text-xs); color: var(--c-text-muted);
+  line-height: var(--leading-relaxed);
+}
+
+.med-freq {
+  display: inline-block; padding: 2px 8px;
+  border-radius: var(--r-full);
+  background: var(--c-green-soft); color: #15803d;
+  font-size: var(--text-xs); font-weight: 600;
+  margin-left: var(--s-2);
+}
+
+.disclaimer-card {
+  border-left: 4px solid var(--c-red);
+}
+
+@media (max-width: 768px) {
+  .med-header { flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+  .med-body { padding: var(--s-3) var(--s-4); }
+}
+
+/* Highlight a medication card deep-linked from the Rx tab (?med=). */
+.med-card.med-highlight {
+  outline: 3px solid var(--c-primary);
+  outline-offset: 2px;
+  animation: med-highlight-pulse 2s var(--ease, ease) 1;
+}
+@keyframes med-highlight-pulse {
+  0% { background: var(--c-primary-soft, #eff4ff); }
+  100% { background: transparent; }
+}
+
+/* ── Inline validation + stale results ───────────────────────────
+   AGENTS.md: "Errors must be inline (role=alert + aria-live=polite div),
+   never alert()." Mirrors catch-up/catch-up.css .calc-error so all five
+   legacy calculators report validation the same way. */
+.calc-error {
+  margin: var(--s-4) 0 0; padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-red-soft); color: #991b1b;
+  border-left: 4px solid var(--c-red);
+  font-size: var(--text-sm); font-weight: 600;
+}
+
+/* An input changed after a result was rendered. The old answer stays
+   readable but is unmistakably marked as not matching the form. */
+.stale-notice {
+  margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-amber-soft); color: #92400e;
+  border-left: 4px solid var(--c-amber);
+  font-size: var(--text-sm); font-weight: 600;
+}
+.is-stale .result-grid,
+.is-stale .result-actions,
+.is-stale #extraInfo,
+.is-stale .risk-banner,
+.is-stale .chart-standard-label,
+.is-stale .med-card,
+.is-stale.weight-display,
+.is-stale.med-container {
+  opacity: .45;
+  filter: grayscale(.6);
+}
+
+/* Chart.js is loaded from a CDN. When it is blocked (ad-blocker, corporate
+   proxy, offline) the results grid and the PDF button must still work, so
+   the chart failure is reported here instead of throwing. */
+.chart-unavailable {
+  margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-border-light); color: var(--c-text-secondary);
+  font-size: var(--text-sm);
+}

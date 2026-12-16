@@ -1,0 +1,487 @@
+/* Catch-Up Calculator - Page-specific styles */
+
+.age-display {
+  margin-top: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-primary-soft);
+  border-radius: var(--r-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--c-primary);
+}
+
+.vaccine-group {
+  margin-bottom: var(--s-6);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--c-border-light);
+}
+.vaccine-group:last-child { border-bottom: none; margin-bottom: 0; }
+.vaccine-group-header {
+  display: flex; align-items: center; gap: var(--s-3);
+  margin-bottom: var(--s-3);
+}
+.vaccine-group-name {
+  font-size: var(--text-base); font-weight: 700; color: var(--c-text);
+}
+.vaccine-group-abbr {
+  font-size: var(--text-xs); font-weight: 600;
+  padding: 2px 8px; border-radius: var(--r-full);
+  background: var(--c-primary-soft); color: var(--c-primary);
+}
+.dose-row {
+  display: flex; align-items: center; gap: var(--s-3);
+  padding: var(--s-2) 0;
+}
+.dose-check {
+  display: flex; align-items: center; gap: var(--s-2);
+  font-size: var(--text-sm); cursor: pointer;
+}
+.dose-check input { width: auto; height: auto; accent-color: var(--c-primary); }
+.dose-validity-note {
+  margin-top: var(--s-2);
+  font-size: var(--text-xs);
+  color: var(--c-text-secondary);
+}
+.dose-validity-rule {
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  color: var(--c-text-secondary);
+}
+
+.plan-summary {
+  padding: var(--s-4); border-radius: var(--r-md);
+  margin-bottom: var(--s-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+.plan-summary.all-caught-up {
+  background: var(--c-green-soft); color: #15803d;
+  font-weight: 600; text-align: center;
+  font-size: var(--text-base);
+}
+.plan-summary.needs-catchup {
+  background: var(--c-amber-soft); color: #92400e;
+}
+
+.plan-vaccine {
+  background: var(--c-surface); border: 1px solid var(--c-border);
+  border-radius: var(--r-md); padding: var(--s-4);
+  margin-bottom: var(--s-3);
+}
+.plan-vaccine-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: var(--s-2);
+}
+.plan-vaccine-name { font-weight: 700; font-size: var(--text-base); }
+.plan-vaccine-status {
+  font-size: var(--text-xs); font-weight: 600;
+  padding: 3px 10px; border-radius: var(--r-full);
+}
+.status-due { background: var(--c-red-soft); color: #991b1b; }
+.status-on-track { background: var(--c-green-soft); color: #15803d; }
+.status-complete { background: var(--c-green-soft); color: #15803d; }
+
+.plan-dose-list {
+  margin: 0; padding: 0;
+}
+.plan-dose-item {
+  display: flex; gap: var(--s-3); padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--c-border-light);
+  font-size: var(--text-sm);
+}
+.plan-dose-item:last-child { border-bottom: none; }
+.plan-dose-num { font-weight: 700; color: var(--c-primary); min-width: 60px; }
+.plan-dose-info { color: var(--c-text-secondary); }
+.plan-dose-info strong { color: var(--c-text); }
+.plan-rule-note {
+  margin-bottom: var(--s-2);
+  font-size: var(--text-xs);
+  color: var(--c-text-secondary);
+  background: var(--c-primary-soft);
+  border-radius: var(--r-sm);
+  padding: 4px 8px;
+}
+.plan-caveats {
+  margin-top: var(--s-3);
+  padding-top: var(--s-2);
+  border-top: 1px dashed var(--c-border);
+}
+.plan-caveats summary {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--c-primary);
+  cursor: pointer;
+}
+.plan-caveats ul {
+  margin: var(--s-2) 0 0 var(--s-4);
+  padding: 0;
+  color: var(--c-text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+.plan-caveats li { margin-bottom: 4px; }
+
+@media (max-width: 768px) {
+  .plan-vaccine-header { flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+}
+
+/* ── Interval calculator (bedside utility above Step 1) ──── */
+.interval-calc-card {
+  border: 1px solid var(--c-border, #e5e7eb);
+  background: var(--c-bg, #f9fafb);
+}
+.interval-calc-card details > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3, 12px);
+  padding: 4px 0;
+  flex-wrap: wrap;
+}
+.interval-calc-card details > summary::-webkit-details-marker { display: none; }
+.interval-calc-card details > summary::after {
+  content: '▾';
+  margin-left: auto;
+  color: var(--c-text-secondary, #6b7280);
+  font-size: 12px;
+  transition: transform 200ms ease;
+}
+.interval-calc-card details[open] > summary::after { transform: rotate(180deg); }
+.interval-calc-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--c-text, #111827);
+}
+.interval-calc-hint {
+  font-size: 13px;
+  color: var(--c-text-secondary, #6b7280);
+  margin-left: var(--s-2, 8px);
+}
+.interval-calc-row {
+  margin-top: var(--s-3, 12px);
+}
+.interval-calc-output {
+  margin-top: var(--s-3, 12px);
+  padding: 10px 14px;
+  background: white;
+  border-radius: var(--r-md, 8px);
+  border: 1px solid var(--c-border, #e5e7eb);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text, #111827);
+}
+.interval-calc-output.is-positive { color: #047857; border-color: #a7f3d0; background: #ecfdf5; }
+.interval-calc-output.is-negative { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+
+/* ── Quick-fill bulk-dose input on each vaccine row ──────── */
+.dose-bulk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--c-text-secondary, #6b7280);
+  font-weight: 500;
+}
+.dose-bulk input[type="number"] {
+  width: 56px;
+  height: 32px;
+  padding: 4px 6px;
+  border: 1px solid var(--c-border, #d1d5db);
+  border-radius: var(--r-sm, 6px);
+  font: inherit;
+  font-size: 13px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  background: white;
+  color: var(--c-text, #111827);
+}
+.dose-bulk input[type="number"]:focus {
+  outline: none;
+  border-color: var(--c-primary, #2563eb);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+.dose-bulk-hint {
+  font-variant-numeric: tabular-nums;
+  color: var(--c-text-secondary);
+}
+.vaccine-group-header { gap: var(--s-2, 8px); flex-wrap: wrap; align-items: center; }
+
+@media (max-width: 480px) {
+  .dose-bulk { font-size: 12px; }
+  .dose-bulk input[type="number"] { width: 52px; height: 36px; }
+  .interval-calc-hint { display: none; } /* tight on phones; title alone is fine */
+}
+
+
+/* ================================================================
+   Reviewer batch (#39 #41 #43): dose dates, today's-visit view,
+   parent handout, preterm + high-risk blocks, IIS lookup.
+   ================================================================ */
+
+/* Which of the two CDC catch-up tables applies. Reviewers could not
+   tell there were two, so the band is stated explicitly. */
+.age-band-banner {
+  margin-top: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  border-left: 4px solid var(--c-primary);
+  background: var(--c-surface);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+.age-band-banner .age-band-name { font-weight: 700; color: var(--c-primary); }
+.age-band-banner.band-older { border-left-color: var(--c-purple); }
+.age-band-banner.band-older .age-band-name { color: var(--c-purple); }
+.age-band-banner .age-band-other {
+  display: block; margin-top: 4px;
+  font-size: var(--text-xs); color: var(--c-text-secondary);
+}
+
+/* Collapsible optional inputs: preterm, high-risk conditions, combos. */
+.opt-block {
+  margin-top: var(--s-4);
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--r-md);
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-surface);
+}
+.opt-block > summary {
+  cursor: pointer; list-style: none;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.opt-block > summary::-webkit-details-marker { display: none; }
+.opt-block > summary::after {
+  content: '⌄'; position: absolute; right: var(--s-4);
+  transition: transform .15s ease;
+}
+.opt-block { position: relative; }
+.opt-block[open] > summary::after { transform: rotate(180deg); }
+.opt-block-title { font-weight: 700; font-size: var(--text-sm); color: var(--c-text); }
+.opt-block-hint { font-size: var(--text-xs); color: var(--c-text-secondary); }
+.opt-block-note {
+  margin-top: var(--s-3);
+  font-size: var(--text-xs);
+  color: var(--c-text-secondary);
+  line-height: var(--leading-relaxed);
+}
+.opt-block .form-row { margin-top: var(--s-3); }
+
+.conditions-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s-2); margin-top: var(--s-3);
+}
+.condition-check {
+  display: flex; align-items: flex-start; gap: var(--s-2);
+  font-size: var(--text-sm); cursor: pointer;
+}
+.condition-check input { width: auto; height: auto; margin-top: 3px; accent-color: var(--c-primary); }
+
+/* Per-dose date inputs inside each vaccine row. */
+.dose-row { flex-wrap: wrap; }
+.dose-date-wrap {
+  display: flex; align-items: center; gap: var(--s-2);
+  font-size: var(--text-xs); color: var(--c-text-secondary);
+}
+.dose-date-wrap input[type="date"] {
+  width: auto; height: 34px; padding: 2px 6px;
+  font-size: var(--text-xs);
+}
+.dose-age-badge {
+  font-size: var(--text-xs); font-weight: 600;
+  padding: 2px 8px; border-radius: var(--r-full);
+  background: var(--c-primary-soft); color: var(--c-primary);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.dose-age-badge.is-invalid { background: var(--c-red-soft); color: #991b1b; }
+.dose-row.is-disabled .dose-date-wrap { opacity: .45; }
+
+/* Combination-product recorder. */
+.combo-row { align-items: flex-end; }
+.combo-add-group { display: flex; align-items: flex-end; }
+.combo-product-info {
+  margin-top: var(--s-2); font-size: var(--text-xs);
+  color: var(--c-text-secondary); line-height: var(--leading-relaxed);
+}
+.combo-log { list-style: none; margin: var(--s-3) 0 0; padding: 0; }
+.combo-log li {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s-3); padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--c-border-light);
+  font-size: var(--text-sm);
+}
+.combo-log li:last-child { border-bottom: none; }
+.combo-log .combo-log-meta { font-size: var(--text-xs); color: var(--c-text-secondary); }
+.combo-log button {
+  background: none; border: none; cursor: pointer; padding: 2px 6px;
+  color: var(--c-red); font-size: var(--text-xs); font-weight: 600;
+}
+
+/* An input changed after a plan was generated. The old plan stays readable
+   but is unmistakably marked as not matching the form. */
+.stale-notice {
+  margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-amber-soft); color: #92400e;
+  border-left: 4px solid var(--c-amber);
+  font-size: var(--text-sm); font-weight: 600;
+}
+.is-stale .plan-summary,
+.is-stale .view-toggle,
+.is-stale #planNotes,
+.is-stale .plan-view,
+.is-stale .result-actions {
+  opacity: .45;
+  filter: grayscale(.6);
+}
+
+/* Inline error. Replaces the old alert() calls per repo convention. */
+.calc-error {
+  margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-red-soft); color: #991b1b;
+  border-left: 4px solid var(--c-red);
+  font-size: var(--text-sm); font-weight: 600;
+}
+
+/* Today's visit / Full plan / Parent handout switch. */
+.view-toggle {
+  display: flex; gap: 4px; margin-bottom: var(--s-4);
+  border: 1px solid var(--c-border); border-radius: var(--r-md);
+  padding: 4px; background: var(--c-surface);
+}
+.view-toggle-btn {
+  flex: 1; padding: 8px 10px; border: none; border-radius: calc(var(--r-md) - 4px);
+  background: none; cursor: pointer;
+  font-size: var(--text-sm); font-weight: 600; color: var(--c-text-secondary);
+}
+.view-toggle-btn.is-active { background: var(--c-primary); color: #fff; }
+.view-toggle-btn:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
+
+/* Plan-level notes: live-vaccine spacing, preterm, high-risk. */
+.plan-note {
+  padding: var(--s-3) var(--s-4); border-radius: var(--r-md);
+  margin-bottom: var(--s-3); font-size: var(--text-sm);
+  line-height: var(--leading-relaxed); border-left: 4px solid;
+}
+.plan-note.level-critical { background: var(--c-red-soft); color: #991b1b; border-left-color: var(--c-red); }
+.plan-note.level-warn { background: var(--c-amber-soft); color: #92400e; border-left-color: var(--c-amber); }
+.plan-note.level-info { background: var(--c-primary-soft); color: var(--c-primary); border-left-color: var(--c-primary); }
+.plan-note-title { display: block; font-weight: 700; margin-bottom: 2px; }
+
+/* "Give today" cards: the one thing a clinician needs mid-visit. */
+.today-empty {
+  padding: var(--s-4); border-radius: var(--r-md);
+  background: var(--c-green-soft); color: #15803d;
+  font-weight: 600; text-align: center;
+}
+.today-list { display: grid; gap: var(--s-2); }
+.today-item {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: var(--s-3); padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-border-light); border-left: 4px solid var(--c-red);
+  border-radius: var(--r-md); background: var(--c-surface);
+}
+.today-item.is-ontime { border-left-color: var(--c-green); }
+.today-item-name { font-weight: 700; font-size: var(--text-base); }
+.today-item-brand { display: block; font-size: var(--text-xs); color: var(--c-text-secondary); font-weight: 400; }
+.today-item-why { font-size: var(--text-xs); color: var(--c-text-secondary); text-align: right; max-width: 45%; }
+.today-count {
+  margin-bottom: var(--s-3); font-size: var(--text-sm); font-weight: 700;
+}
+.today-later {
+  margin-top: var(--s-4); padding-top: var(--s-3);
+  border-top: 1px solid var(--c-border-light);
+  font-size: var(--text-sm);
+}
+.today-later h3 { font-size: var(--text-sm); margin: 0 0 var(--s-2); }
+.today-later ul { margin: 0; padding-left: var(--s-4); color: var(--c-text-secondary); font-size: var(--text-xs); }
+
+/* Needed-first ordering: settled series collapse to the bottom. */
+.plan-settled { margin-top: var(--s-4); }
+.plan-settled > summary {
+  cursor: pointer; font-size: var(--text-sm); font-weight: 600;
+  color: var(--c-text-secondary); padding: var(--s-2) 0;
+}
+.plan-vaccine.is-settled {
+  background: var(--c-surface);
+  border-left: 3px solid var(--c-border);
+}
+.plan-vaccine.is-settled .plan-vaccine-name { font-weight: 600; }
+
+/* Parent handout. Plain language, prints clean. */
+.handout { font-size: var(--text-sm); line-height: var(--leading-relaxed); }
+.handout h3 { font-size: var(--text-base); margin: var(--s-4) 0 var(--s-2); }
+.handout-header {
+  padding-bottom: var(--s-3); margin-bottom: var(--s-3);
+  border-bottom: 2px solid var(--c-border);
+}
+.handout-header .handout-title { font-size: var(--text-lg); font-weight: 800; margin: 0; }
+.handout-meta { font-size: var(--text-xs); color: var(--c-text-secondary); margin-top: 4px; }
+.handout table { width: 100%; border-collapse: collapse; margin-top: var(--s-2); }
+.handout th, .handout td {
+  text-align: left; padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--c-border-light); font-size: var(--text-sm);
+}
+.handout th { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--c-text-secondary); }
+.handout-footnote { margin-top: var(--s-4); font-size: var(--text-xs); color: var(--c-text-secondary); }
+
+/* State registry lookup. */
+.iis-result { margin-top: var(--s-3); font-size: var(--text-sm); }
+.iis-result a { font-weight: 600; }
+.iis-result .iis-registry-name { font-weight: 700; }
+.iis-note { margin-top: var(--s-2); font-size: var(--text-xs); color: var(--c-text-secondary); }
+
+@media (max-width: 640px) {
+  .today-item { flex-direction: column; }
+  .today-item-why { text-align: left; max-width: 100%; }
+  .view-toggle-btn { font-size: var(--text-xs); padding: 8px 6px; }
+  .dose-date-wrap input[type="date"] { width: 100%; }
+}
+
+/* Print: whichever view is on screen prints; chrome drops out. */
+@media print {
+  .view-toggle, .result-actions, .opt-block, .interval-calc-card,
+  .iis-card, .privacy-banner, .faq-section, #tool-nav-placeholder,
+  #related-tools-placeholder, .tool-hero { display: none !important; }
+  .tool-card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  .plan-vaccine, .today-item, .plan-note { break-inside: avoid; }
+  .plan-settled[open] > summary { list-style: none; }
+}
+
+/* Screen-reader-only label for the per-dose date inputs. */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Small print must not rely on --c-text-muted: at 11-12px it fails AA. */
+.plan-note, .today-item-why, .iis-note, .handout-footnote,
+.opt-block-hint, .opt-block-note, .combo-log-meta, .combo-product-info,
+.dose-validity-note, .dose-validity-rule, .today-later ul {
+  color: var(--c-text-secondary);
+}
+
+/* Print: force the handout-bearing card visible and drop the input chrome
+   that design.css would otherwise leave in the flow. */
+@media print {
+  #calcBtn, #calcError, #srAnnounce, .form-row, .age-band-banner,
+  #ageDisplay, .plan-caveats { display: none !important; }
+  #resultsCard { display: block !important; }
+  #resultsCard h2 { font-size: 1rem; }
+  .plan-view[hidden] { display: none !important; }
+  a[href]::after { content: ""; }
+}
+
+/* Clinic shot planner entry point, under the due list. */
+.clinic-plan-cta {
+  margin-top: var(--s-4); padding: var(--s-4);
+  border: 1px solid var(--c-primary-mid); border-radius: var(--r-md);
+  background: var(--c-primary-soft);
+}
+.clinic-plan-cta .btn { width: 100%; max-width: 320px; }
+.clinic-plan-hint { margin: var(--s-2) 0 0; font-size: var(--text-sm); color: var(--c-text-secondary); }
+@media print { .clinic-plan-cta { display: none !important; } }

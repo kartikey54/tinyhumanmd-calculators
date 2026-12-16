@@ -1,0 +1,250 @@
+{
+  "_dataset": "mid-parental (target) height",
+  "_source": "Tanner JM, Goldstein H, Whitehouse RH. Standards for children's height at ages 2-9 years allowing for heights of parents. Arch Dis Child. 1970 Dec;45(244):755-762. PMID 5491878. Source of the mid-parental (target) height formula ((father + mother +/- 13)/2) and the +/-8.5 cm target-height range. Corroborating current reference: StatPearls 'Short Stature' (NCBI Bookshelf NBK556031). Percentile add-on LMS: CDC 2000 Growth Charts, stature-for-age at 240 months, read unmodified from data/cdc-lms.json in this repo.",
+  "_unit": "Heights in cm (inch entries converted at exactly 2.54 cm/in); target range in cm; percentiles in percent; LMS ages in months.",
+  "_derived": true,
+  "_note": "DERIVED CONTENT IS FLAGGED PER FIELD. The formula constants (13 cm, /2), the +/-8.5 cm range, the alternate published range widths and the CDC LMS triplets are transcribed. Everything under a `derived` key was computed for this dataset: the six worked-example percentiles (percentile_addon transform applied to the unmodified repo LMS) and the input_plausibility bounds (a UI data-entry gate, not a clinical threshold).",
+  "_provenance": "The formula constants (+13/-13, /2) and the +/-8.5 cm target range are attributed to the Tanner/Goldstein/Whitehouse 1970 mid-parental-height method as restated in current peer-reviewed and reference literature; the 1970 article is a scanned, non-open-access record, so these values are corroborated by attribution rather than read off the original page images. Two independent restatements were fetched: StatPearls 'Short Stature' (NCBI Bookshelf NBK556031, accessed 2026-09-03), which gives the equivalent 'average of parents' heights +/-6.5 cm by sex' form and a narrower +/-8 cm adult-height band; and Ciancia S, Cajas Santana LM, Cools M. How accurate is Tanner's formula in estimating target height? BMC Pediatr. 2025 (PMID 41350675), which states verbatim 'The so-calculated TH has a range of +/- 8.5 cm' and tabulates Tanner et al. 1970 as '[(FH + MH) +/- 13]/2; range +/- 8.5 cm'. THREE range widths are recorded in this file: 8.5 cm (primary, Tanner 1970, the value implemented), 8 cm (StatPearls) and an asymmetric 9 cm boys / 8 cm girls (Ogata 1990, Japan, as tabulated by Ciancia 2025). The cm/inch conversion (2.54 cm/in) is the exact SI definition, not a clinical value. The 'percentile of the target height on the CDC 20-year chart' figures are NOT a new statistical fit: they apply the standard CDC LMS-to-percentile transform (Z = ((X/M)^L - 1)/(L*S), percentile = Phi(Z)*100) to the already-present, unmodified age=240-months male/female stature-for-age LMS triplets in this repo's data/cdc-lms.json (L=1 for stature, so the transform reduces to a linear z-score). They are computed, not transcribed, and are therefore isolated under a `derived` key in every worked example and declared in _meta.derived_fields. No repo files were modified to produce this dataset.",
+  "_meta": {
+    "dataset_id": "mid-parental-height",
+    "version": "2026-09-03",
+    "primary_citation": "Tanner JM, Goldstein H, Whitehouse RH. Standards for children's height at ages 2-9 years allowing for heights of parents. Arch Dis Child. 1970 Dec;45(244):755-762.",
+    "primary_url": "https://pubmed.ncbi.nlm.nih.gov/5491878/",
+    "citations": "see the top-level `citations` array; every entry carries a url",
+    "derived_fields": [
+      "worked_examples[].derived.percentile_at_20y_cdc",
+      "input_plausibility.derived_bounds"
+    ],
+    "transcribed_fields": [
+      "formula.*",
+      "target_range.primary.value_cm",
+      "target_range.alternate_reported_values[].value_cm",
+      "target_range.alternate_reported_values[].value_cm_by_sex",
+      "unit_conversion.cm_per_inch",
+      "percentile_addon.lms_at_age_240mo"
+    ],
+    "used_by": "calculators/mid-parental-height/mid-parental-height.js",
+    "reviewed_on": "2026-09-03"
+  },
+  "formula": {
+    "male": {
+      "expression": "(father_height_cm + mother_height_cm + 13) / 2",
+      "equivalent_form": "average(father_cm, mother_cm) + 6.5"
+    },
+    "female": {
+      "expression": "(father_height_cm + mother_height_cm - 13) / 2",
+      "equivalent_form": "average(father_cm, mother_cm) - 6.5"
+    },
+    "constant_cm": 13,
+    "constant_rationale": "Approximates the ~13 cm average adult height difference between men and women at the same percentile (Tanner et al. 1970; Ciancia 2025 gives 13.2 cm, 'which is reflected by the correction factor of 13 included in the Tanner's formula').",
+    "_sex_keys": "male/female throughout this file, including worked_examples[].input.sex."
+  },
+  "target_range": {
+    "primary": {
+      "value_cm": 8.5,
+      "applies_to": "both sexes, symmetric around the mid-parental/target height",
+      "interpretation": "~2 SD of the within-family (conditional) distribution of adult height given the parents' heights; commonly cited as covering roughly the 3rd-97th percentile of that conditional distribution.",
+      "reference_frame": "CONDITIONAL, not population. The +/-8.5 cm band is a range on adult height GIVEN parental height (within-family variance, residual SD ~4.25 cm), whereas percentile_addon reports where the point estimate falls on the POPULATION CDC stature distribution (SD = 172.76 * 0.0402 = 6.95 cm for males at 240 months). The two are not commensurable: applying the male 240-month LMS to the boy-basic-cm band (169.5-186.5 cm) gives roughly the 32nd-98th POPULATION percentile, not the 3rd-97th. Never quote the band's '3rd-97th' alongside a chart percentile as if they were the same scale.",
+      "note": "This is the figure most widely reproduced by pediatric calculators (e.g. PediTools-style tools, Pediatric Oncall's mid-parental target height calculator) and cited back to Tanner et al. 1970."
+    },
+    "alternate_reported_values": [
+      {
+        "kind": "symmetric",
+        "value_cm": 8,
+        "value_cm_by_sex": null,
+        "source": "StatPearls 'Short Stature' (NCBI Bookshelf NBK556031): 'The expected adult height typically falls within 8 cm above or below the MPH.'",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK556031/"
+      },
+      {
+        "kind": "by_sex",
+        "value_cm": null,
+        "value_cm_by_sex": {
+          "male": 9,
+          "female": 8
+        },
+        "source": "Ogata et al. 1990 (Japan), as tabulated in Ciancia S, Cajas Santana LM, Cools M. How accurate is Tanner's formula in estimating target height? BMC Pediatr. 2025: 'Ogata et al., 1990, Japan ... boys +/-9 cm, girls +/-8 cm'. A population-specific asymmetric alternative, not a revision of Tanner's band; the symmetric +/-8.5 cm Tanner 1970 value is the one implemented here.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41350675/"
+      }
+    ],
+    "used_in_this_dataset_cm": 8.5,
+    "_removed_2026_09_03": "An earlier draft of this file also listed an asymmetric '9 cm girls / 10 cm boys' band attributed only to 'later revision cited by several secondary sources' with no citation, PMID or URL. It could not be sourced to any peer-reviewed record (the peer-reviewed asymmetric band is Ogata 1990's 9 boys / 8 girls, the opposite pairing), so it was dropped rather than shipped unattributed."
+  },
+  "unit_conversion": {
+    "cm_per_inch": 2.54,
+    "note": "Exact SI definition (1 in = 2.54 cm), not derived from a clinical source."
+  },
+  "input_plausibility": {
+    "derived": true,
+    "purpose": "UI data-entry gate for the two parental-height inputs. NOT a clinical threshold and not from any source: it exists only to reject transposed units and typos (an inch value such as 70 typed into the cm field, or a cm value such as 178 typed into the inch field) before they silently produce a plausible-looking target height.",
+    "derived_bounds": {
+      "parental_height_cm": {
+        "min": 120,
+        "max": 220
+      },
+      "parental_height_in": {
+        "min": 47.2,
+        "max": 86.6
+      }
+    },
+    "rationale": "Starting point: this file's own percentile_addon.lms_at_age_240mo triplets taken as roughly +/-7 SD around adult median stature: male 172.76 +/- 7*0.0402*172.76 = 124.2-221.3 cm; female 162.26 +/- 7*0.04105*162.26 = 115.6-208.9 cm. The shipped gate is a single 120-220 cm span covering both sexes, so it does NOT round outward on every edge: two of the four sex-specific edges move outward (male lower 124.2 -> 120, female upper 208.9 -> 220) and two move inward (female lower 115.6 -> 120, male upper 221.3 -> 220). It is a coarse typo/unit gate, not a statistical bound, and heights outside it can be real. Inch bounds are the same span converted at 2.54 cm/in and truncated to one decimal (120/2.54 = 47.244 -> 47.2 in, ~0.11 cm wider at the bottom; 220/2.54 = 86.614 -> 86.6 in, ~0.04 cm narrower at the top), so the cm and inch windows are not identical: 220.0 cm passes in cm mode while its exact inch equivalent 86.61 in does not. That gap is below measurement resolution for parental height and no clinical value depends on it."
+  },
+  "percentile_addon": {
+    "derived": true,
+    "description": "Several calculators (PediTools-style tools and others) additionally report where the predicted/target height falls as a percentile on the CDC stature-for-age chart at age 20 years (the oldest age on the 2-20y CDC chart, taken as a proxy for adult stature), computed via the standard LMS transform against the CDC 2000 growth chart LMS parameters for stature-for-age at 240 months, split by sex.",
+    "method": "Z = ((X / M)^L - 1) / (L * S); percentile = Phi(Z) * 100, where Phi is the standard normal CDF.",
+    "reference_frame": "POPULATION distribution (CDC 2000, all 20-year-olds of that sex). See target_range.primary.reference_frame: this percentile and the +/-8.5 cm band are on different reference distributions.",
+    "lms_source": "data/cdc-lms.json in this repo (_source: 'CDC 2000 Growth Charts. LMS values at 6-month intervals, 24-240 months.'), statureForAge age=240 months (20 years) entries, unmodified and not refit:",
+    "lms_at_age_240mo": {
+      "male": {
+        "age_months": 240,
+        "L": 1,
+        "M": 172.76,
+        "S": 0.0402
+      },
+      "female": {
+        "age_months": 240,
+        "L": 1,
+        "M": 162.26,
+        "S": 0.04105
+      }
+    }
+  },
+  "citations": [
+    {
+      "citation": "Tanner JM, Goldstein H, Whitehouse RH. Standards for children's height at ages 2-9 years allowing for heights of parents. Arch Dis Child. 1970 Dec;45(244):755-762.",
+      "pmid": "5491878",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/5491878/",
+      "role": "Primary source the mid-parental height formula and the +/-8.5 cm target-height band are attributed to. Attribution verified in current literature (see _provenance); the 1970 full text is not open access."
+    },
+    {
+      "citation": "StatPearls: 'Short Stature' (NCBI Bookshelf, NBK556031).",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK556031/",
+      "role": "Current freely-accessible pediatric reference corroborating the formula (stated as 'average parents' heights +/- 6.5 cm by sex') and reporting an adult-height band of +/-8 cm.",
+      "accessed": "2026-09-03"
+    },
+    {
+      "citation": "Ciancia S, Cajas Santana LM, Cools M. How accurate is Tanner's formula in estimating target height? BMC Pediatr. 2025.",
+      "pmid": "41350675",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41350675/",
+      "role": "Open-access peer-reviewed restatement of Tanner 1970's formula and +/-8.5 cm range, source of the 13.2 cm sex-difference rationale and of the Ogata 1990 asymmetric alternative.",
+      "accessed": "2026-09-03"
+    },
+    {
+      "citation": "CDC 2000 Growth Charts (LMS parameters for stature-for-age, ages 24-240 months).",
+      "url": "https://www.cdc.gov/growthcharts/percentile_data_files.htm",
+      "role": "Source of the age-20y (240 months) male/female stature LMS triplets used for the optional percentile-of-target-height add-on; values read verbatim from this repo's data/cdc-lms.json, not refit."
+    }
+  ],
+  "worked_examples": [
+    {
+      "id": "boy-basic-cm",
+      "input": {
+        "sex": "male",
+        "father_cm": 178,
+        "mother_cm": 165
+      },
+      "expected": {
+        "target_height_cm": 178.0,
+        "range_low_cm": 169.5,
+        "range_high_cm": 186.5
+      },
+      "derived": {
+        "percentile_at_20y_cdc": 77.47,
+        "z_at_20y_cdc": 0.7545,
+        "_derivation": "percentile_addon.method applied to percentile_addon.lms_at_age_240mo"
+      }
+    },
+    {
+      "id": "girl-basic-cm",
+      "input": {
+        "sex": "female",
+        "father_cm": 178,
+        "mother_cm": 165
+      },
+      "expected": {
+        "target_height_cm": 165.0,
+        "range_low_cm": 156.5,
+        "range_high_cm": 173.5
+      },
+      "derived": {
+        "percentile_at_20y_cdc": 65.96,
+        "z_at_20y_cdc": 0.4114,
+        "_derivation": "percentile_addon.method applied to percentile_addon.lms_at_age_240mo"
+      }
+    },
+    {
+      "id": "boy-from-inches",
+      "input": {
+        "sex": "male",
+        "father_in": 70,
+        "mother_in": 64
+      },
+      "note": "father_in*2.54=177.8 cm, mother_in*2.54=162.56 cm",
+      "expected": {
+        "target_height_cm": 176.68,
+        "range_low_cm": 168.18,
+        "range_high_cm": 185.18
+      },
+      "derived": {
+        "percentile_at_20y_cdc": 71.38,
+        "z_at_20y_cdc": 0.5644,
+        "_derivation": "percentile_addon.method applied to percentile_addon.lms_at_age_240mo"
+      }
+    },
+    {
+      "id": "girl-from-inches",
+      "input": {
+        "sex": "female",
+        "father_in": 72,
+        "mother_in": 66
+      },
+      "note": "father_in*2.54=182.88 cm, mother_in*2.54=167.64 cm",
+      "expected": {
+        "target_height_cm": 168.76,
+        "range_low_cm": 160.26,
+        "range_high_cm": 177.26
+      },
+      "derived": {
+        "percentile_at_20y_cdc": 83.54,
+        "z_at_20y_cdc": 0.9759,
+        "_derivation": "percentile_addon.method applied to percentile_addon.lms_at_age_240mo"
+      }
+    },
+    {
+      "id": "boy-short-parents",
+      "input": {
+        "sex": "male",
+        "father_cm": 160,
+        "mother_cm": 150
+      },
+      "expected": {
+        "target_height_cm": 161.5,
+        "range_low_cm": 153.0,
+        "range_high_cm": 170.0
+      },
+      "derived": {
+        "percentile_at_20y_cdc": 5.25,
+        "z_at_20y_cdc": -1.6213,
+        "_derivation": "percentile_addon.method applied to percentile_addon.lms_at_age_240mo"
+      }
+    },
+    {
+      "id": "girl-tall-parents",
+      "input": {
+        "sex": "female",
+        "father_cm": 190,
+        "mother_cm": 178
+      },
+      "expected": {
+        "target_height_cm": 177.5,
+        "range_low_cm": 169.0,
+        "range_high_cm": 186.0
+      },
+      "derived": {
+        "percentile_at_20y_cdc": 98.89,
+        "z_at_20y_cdc": 2.288,
+        "_derivation": "percentile_addon.method applied to percentile_addon.lms_at_age_240mo"
+      }
+    }
+  ]
+}

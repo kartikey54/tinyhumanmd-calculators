@@ -1,0 +1,324 @@
+/* Coma Scales Calculator - Page-specific styles */
+
+/* ══════════════════════════════════════════════════════════════
+   Mode Toggle & Controls
+   ══════════════════════════════════════════════════════════════ */
+
+.mode-toggle-wrap {
+  margin-bottom: var(--s-6);
+}
+
+.mode-toggle {
+  display: flex;
+  gap: var(--s-2);
+  border-radius: var(--r-md);
+  background: var(--c-bg-tertiary);
+  padding: var(--s-1);
+  width: fit-content;
+}
+
+.toggle-btn {
+  padding: var(--s-2) var(--s-4);
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.toggle-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.toggle-btn.active {
+  background: var(--c-primary);
+  color: white;
+}
+
+/* Age group toggle (GCS mode) */
+.age-toggle {
+  display: flex;
+  gap: var(--s-1);
+  margin-top: var(--s-2);
+}
+
+.toggle-btn-sm {
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--r-sm);
+  background: white;
+  color: var(--c-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--dur) var(--ease);
+}
+
+.toggle-btn-sm:hover {
+  border-color: var(--c-border);
+  background: var(--c-bg-secondary);
+}
+
+.toggle-btn-sm.active {
+  background: var(--c-primary);
+  color: white;
+  border-color: var(--c-primary);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Risk Banner Styling
+   ══════════════════════════════════════════════════════════════ */
+
+.risk-banner {
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+  font-size: var(--text-base);
+  font-weight: 600;
+  margin-bottom: var(--s-4);
+  text-align: center;
+  transition: all var(--dur) var(--ease);
+}
+
+.risk-banner.level-ok {
+  background: var(--c-green-soft);
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.risk-banner.level-warn {
+  background: var(--c-amber-soft);
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.risk-banner.level-risk-high {
+  background: var(--c-red-soft);
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* Distinct dark red for FOUR 0-4 critical state */
+.risk-banner.level-critical {
+  background: #7f1d1d;
+  color: #fff;
+  border: 1px solid #7f1d1d;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FAQ Section
+   ══════════════════════════════════════════════════════════════ */
+
+.faq-section {
+  background: var(--c-bg-secondary);
+  padding: var(--s-8) 0;
+  margin-top: var(--s-8);
+}
+
+.faq-section h2 {
+  margin-bottom: var(--s-6);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+.faq-item {
+  margin-bottom: var(--s-4);
+  border-bottom: 1px solid var(--c-border-light);
+  padding-bottom: var(--s-4);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: var(--s-3) 0;
+  background: none;
+  border: none;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--c-text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: color var(--dur) var(--ease);
+}
+
+.faq-question:hover {
+  color: var(--c-primary);
+}
+
+.faq-question svg {
+  flex-shrink: 0;
+  transition: transform var(--dur) var(--ease);
+}
+
+/* Accordion open/closed state is owned by shared/seo.js via
+   `.faq-item.is-open` (see shared/design.css). The old page-local
+   `max-height: 0` override kept answers collapsed even when the shared
+   handler set them to display:block. */
+.faq-item.is-open .faq-question svg {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  color: var(--c-text-secondary);
+  line-height: 1.6;
+}
+
+.faq-answer p {
+  margin-bottom: var(--s-3);
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-answer strong {
+  color: var(--c-text-primary);
+  font-weight: 600;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Result Grid
+   ══════════════════════════════════════════════════════════════ */
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
+}
+
+.result-item {
+  padding: var(--s-4);
+  background: var(--c-bg-secondary);
+  border-radius: var(--r-md);
+  text-align: center;
+  border: 1px solid var(--c-border-light);
+}
+
+.result-value {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--c-primary);
+  margin-bottom: var(--s-2);
+}
+
+.result-label {
+  font-size: var(--text-sm);
+  color: var(--c-text-secondary);
+  font-weight: 500;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Form Styling (shared with design.css, overrides as needed)
+   ══════════════════════════════════════════════════════════════ */
+
+select.gcs-input,
+select.four-input {
+  font-size: var(--text-base);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Mobile Responsive
+   ══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .mode-toggle {
+    width: 100%;
+  }
+
+  /* CEO-6: meet 40px tap-target floor on mobile. */
+  .toggle-btn {
+    flex: 1;
+    padding: var(--s-3) var(--s-2);
+    font-size: var(--text-sm);
+    min-height: var(--tap-min);
+  }
+
+  .age-toggle {
+    flex-direction: column;
+  }
+
+  .toggle-btn-sm {
+    width: 100%;
+    min-height: var(--tap-min);
+  }
+
+  .result-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .risk-banner {
+    font-size: var(--text-sm);
+    padding: var(--s-3) var(--s-4);
+  }
+
+  .faq-section {
+    padding: var(--s-6) 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-value {
+    font-size: var(--text-2xl);
+  }
+
+  .toggle-btn {
+    padding: var(--s-2) var(--s-2);
+    font-size: var(--text-xs);
+    min-height: var(--tap-min);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Print Styles
+   ══════════════════════════════════════════════════════════════ */
+
+@media print {
+  .mode-toggle-wrap,
+  .faq-section,
+  .privacy-banner {
+    display: none;
+  }
+
+  .tool-card {
+    page-break-inside: avoid;
+  }
+
+  .result-grid {
+    break-inside: avoid;
+  }
+}
+
+/* ── Stale-result guard ───────────────────────────────────────────
+   A rendered result must never sit beside inputs that have changed
+   since it was computed (a dose read next to a stale weight is a
+   patient-safety problem). `.is-stale` dims the card body and the
+   #staleNotice banner tells the clinician to recalculate. */
+#resultsCard.is-stale > *:not(.stale-notice) {
+  opacity: 0.3;
+  filter: grayscale(0.7);
+}
+
+.stale-notice {
+  padding: var(--s-3) var(--s-4);
+  margin-bottom: var(--s-4);
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  border-left: 4px solid #d97706;
+  border-radius: var(--r-md, 8px);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: 600;
+}

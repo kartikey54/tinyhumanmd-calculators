@@ -1,0 +1,163 @@
+/* Growth Charts - Page-specific styles */
+
+.chart-standard-label {
+  font-size: var(--text-sm);
+  color: var(--c-text-muted);
+  margin-bottom: var(--s-3);
+  font-weight: 500;
+}
+
+.chart-tabs {
+  display: flex; gap: 2px;
+  background: var(--c-border-light);
+  padding: 3px; border-radius: var(--r-md);
+  margin-bottom: var(--s-4);
+}
+.chart-tab {
+  padding: 8px 20px; border: none; border-radius: var(--r-sm);
+  font-family: var(--font); font-size: var(--text-sm); font-weight: 600;
+  color: var(--c-text-secondary); background: transparent;
+  cursor: pointer;
+  transition: all var(--dur) var(--ease);
+  flex: 1; text-align: center;
+}
+.chart-tab:hover { color: var(--c-text); }
+.chart-tab.is-active {
+  background: var(--c-surface); color: var(--c-text);
+  box-shadow: var(--shadow-xs);
+}
+
+.chart-wrap {
+  min-height: 400px;
+  margin-bottom: var(--s-6);
+}
+
+#isPreterm, #isSerial {
+  width: auto; height: auto;
+  margin-right: var(--s-2);
+  vertical-align: middle;
+}
+
+/* Reference caption under the chart. The Chart.js legend is off in
+   baseChartConfig, so the plotted standard and its citation are named here. */
+.chart-ref-note {
+  margin: calc(-1 * var(--s-4)) 0 var(--s-6);
+  font-size: var(--text-xs);
+  color: var(--c-text-muted);
+}
+
+/* ── Serial (longitudinal) mode ─────────────────────────────── */
+#singleInputs.is-disabled { opacity: .5; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.serial-card {
+  margin: var(--s-4) 0;
+  padding: var(--s-4);
+  border: 1px solid var(--c-border-light);
+  border-radius: var(--r-md);
+}
+.serial-card h3 { margin: 0 0 var(--s-2); font-size: var(--text-base); }
+.serial-help { display: block; margin: 0 0 var(--s-3); }
+/* Horizontal scroll wrapper: a 6-column input table cannot fit a 390px
+   viewport, and the page body must never scroll sideways. */
+.serial-table-wrap {
+  /* Containing block for the absolutely-positioned .visually-hidden <th>
+     label; without it the span escapes the clip and widens the page. */
+  position: relative;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  margin-bottom: var(--s-3);
+}
+.serial-table, .serial-results {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.serial-table th, .serial-results th {
+  text-align: left; font-weight: 600; color: var(--c-text-secondary);
+  padding: 4px 6px; border-bottom: 1px solid var(--c-border-light);
+  white-space: nowrap;
+}
+.serial-table td { padding: 3px 4px; }
+.serial-table td input {
+  width: 100%; min-width: 84px; box-sizing: border-box;
+  padding: 6px 8px; font: inherit; font-size: var(--text-sm);
+  border: 1px solid var(--c-border); border-radius: var(--r-sm);
+}
+.serial-table td input.serial-date { min-width: 140px; }
+.serial-remove {
+  border: none; background: transparent; cursor: pointer;
+  font-size: 18px; line-height: 1; color: var(--c-text-muted);
+  min-width: 32px; min-height: 32px; border-radius: var(--r-sm);
+}
+.serial-remove:hover { color: var(--c-red); background: var(--c-red-soft); }
+.serial-actions { align-items: center; flex-wrap: wrap; }
+.serial-actions .helper { margin-left: auto; }
+.paste-box { margin: var(--s-3) 0; }
+.paste-box label { display: block; font-weight: 600; font-size: var(--text-sm); margin-bottom: 4px; }
+.paste-box textarea {
+  width: 100%; box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--text-sm); padding: 8px 10px; margin-bottom: var(--s-2);
+  border: 1px solid var(--c-border); border-radius: var(--r-sm); resize: vertical;
+}
+.serial-results td { padding: 6px; border-bottom: 1px solid var(--c-border-light); white-space: nowrap; }
+.serial-results td.is-danger { color: var(--c-red); font-weight: 700; }
+.serial-results td.is-warning { color: #b45309; font-weight: 600; }
+.serial-results-wrap { margin-bottom: var(--s-4); }
+
+@media (max-width: 768px) {
+  .chart-tabs { flex-wrap: wrap; }
+  .chart-tab { padding: 6px 12px; font-size: var(--text-xs); }
+  .chart-wrap { min-height: 300px; }
+  /* iOS auto-zooms on focus below 16px (mobile-a11y-shared.spec.mjs floor). */
+  .serial-table td input, .paste-box textarea { font-size: 16px; min-width: 72px; }
+  .serial-actions .helper { margin-left: 0; flex-basis: 100%; }
+}
+
+/* ── Inline validation + stale results ───────────────────────────
+   AGENTS.md: "Errors must be inline (role=alert + aria-live=polite div),
+   never alert()." Mirrors catch-up/catch-up.css .calc-error so all five
+   legacy calculators report validation the same way. */
+.calc-error {
+  margin: var(--s-4) 0 0; padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-red-soft); color: #991b1b;
+  border-left: 4px solid var(--c-red);
+  font-size: var(--text-sm); font-weight: 600;
+}
+
+/* An input changed after a result was rendered. The old answer stays
+   readable but is unmistakably marked as not matching the form. */
+.stale-notice {
+  margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-amber-soft); color: #92400e;
+  border-left: 4px solid var(--c-amber);
+  font-size: var(--text-sm); font-weight: 600;
+}
+.is-stale .result-grid,
+.is-stale .serial-results-wrap,
+.is-stale .result-actions,
+.is-stale #extraInfo,
+.is-stale .risk-banner,
+.is-stale .chart-standard-label,
+.is-stale .med-card,
+.is-stale.weight-display,
+.is-stale.med-container {
+  opacity: .45;
+  filter: grayscale(.6);
+}
+
+/* Chart.js is loaded from a CDN. When it is blocked (ad-blocker, corporate
+   proxy, offline) the results grid and the PDF button must still work, so
+   the chart failure is reported here instead of throwing. */
+.chart-unavailable {
+  margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-border-light); color: var(--c-text-secondary);
+  font-size: var(--text-sm);
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Pediatric Maintenance IV Fluids Calculator | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/fluids/" />
+  <meta name="description" content="Calculate maintenance IV fluids for children with the Holliday-Segar 4-2-1 rule, plus deficit and bolus volumes, per AAP 2018. Free, works offline." />
+  <meta name="keywords" content="IV fluids calculator, Holliday-Segar, 4-2-1 rule, pediatric maintenance fluids, dehydration deficit, IV fluid replacement, bolus, pediatric fluid management, isotonic fluids, AAP 2018, fluid requirements, intravenous therapy, pediatrics" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/fluids/" />
+  <meta property="og:title" content="Pediatric Maintenance IV Fluids Calculator | TinyHumanMD" />
+  <meta property="og:description" content="Free pediatric IV fluids calculator. Holliday-Segar maintenance + deficit replacement. AAP 2018 isotonic fluid guidance." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pediatric Maintenance IV Fluids Calculator | TinyHumanMD" />
+  <meta name="twitter:description" content="Free pediatric IV fluids calculator. 4-2-1 rule, maintenance + deficit. Works offline." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/design.css" />
+  <link rel="stylesheet" href="fluids.css" />
+  <link rel="manifest" href="../../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-blue">Holliday-Segar 1957 + AAP 2018</span>
+        <h1 class="tool-title">Pediatric Maintenance IV Fluids Calculator</h1>
+        <p class="tool-subtitle">Calculate 4-2-1 hourly and daily maintenance, dehydration deficit replacement, and initial bolus for pediatric patients using the Holliday-Segar rule and AAP 2018 isotonic fluid guidance.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="tool-card">
+        <h2>Patient Information</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" id="weight" inputmode="decimal" step="0.1" placeholder="e.g. 20" min="0.5" max="150" />
+            <div id="formErrors" class="error-message" role="alert" aria-live="polite" style="display:none"></div>
+            <span class="helper">0.5–150 kg</span>
+          </div>
+        </div>
+
+        <h2 style="margin-top:var(--s-6)">Dehydration Status</h2>
+        <div class="dehydration-options">
+          <label class="radio-label">
+            <input type="radio" name="dehydration" value="none" checked />
+            <span class="radio-text">None</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="dehydration" value="mild" />
+            <span class="radio-text">Mild (5%)</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="dehydration" value="moderate" />
+            <span class="radio-text">Moderate (10%)</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="dehydration" value="severe" />
+            <span class="radio-text">Severe (15%)</span>
+          </label>
+        </div>
+
+        <h2 style="margin-top:var(--s-6)">Clinical Status</h2>
+        <label class="checkbox-label">
+          <input type="checkbox" id="shock" />
+          <span class="checkbox-text">Shock present (recommend bolus before deficit replacement)</span>
+        </label>
+
+        <div class="form-row" style="margin-top:var(--s-6)">
+          <button class="btn btn-primary" id="calcBtn">Calculate</button>
+          <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="tool-card" id="resultsCard" style="display:none" role="status" aria-live="polite">
+        <div id="staleNotice" class="stale-notice" hidden>Inputs changed. Recalculate to update these results.</div>
+        <h2>Fluid Requirements</h2>
+        <div id="resultsBanner" class="risk-banner"></div>
+        <div class="result-grid" id="resultsGrid"></div>
+        <div id="bolusNote" style="display:none; margin-top:var(--s-4); padding:var(--s-4); background:var(--c-blue-soft); border-radius:var(--r-sm); border-left:4px solid #2563eb; font-size:var(--text-sm)">
+          <strong>Bolus:</strong> <span id="bolusText"></span>
+        </div>
+        <div style="margin-top:var(--s-6); padding:var(--s-4); background:var(--c-border-light); border-radius:var(--r-sm); font-size:var(--text-sm); color:var(--c-text-secondary)">
+          <strong>Fluid type:</strong> Per AAP 2018, use isotonic fluids (normal saline, Ringer's lactate, or Plasmalyte) for maintenance to minimize hyponatremia risk. Hypotonic fluids no longer recommended for routine maintenance.
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-secondary" id="downloadPdfBtn" hidden>Download PDF</button>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data never leaves this device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions About Pediatric IV Fluids</h2>
+
+      <div class="faq-item"><button class="faq-question">What is the Holliday-Segar 4-2-1 rule?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The <strong>4-2-1 rule</strong> (Holliday-Segar, 1957) is a simple method to calculate pediatric maintenance fluid requirements. For hourly rates: first 10 kg at 4 ml/kg/hr, next 10 kg at 2 ml/kg/hr, and >20 kg at 1 ml/kg/hr. The equivalent daily formula (100-50-20 rule) calculates total daily volume: 100 ml/kg for first 10 kg, 50 ml/kg for next 10 kg, and 20 ml/kg above 20 kg. For example, a 25 kg child requires (10×4) + (10×2) + (5×1) = 65 ml/hr or approximately 1560 ml/day.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What fluids should be used for maintenance? Hypotonic vs isotonic?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>Per AAP 2018</strong>, <strong>isotonic fluids</strong> (normal saline [NS], Ringer's lactate [LR], or Plasmalyte) are now preferred for pediatric maintenance over hypotonic solutions. Hypotonic fluids (like 0.45% NS in 5% dextrose) were historically used but increase the risk of <strong>hyponatremia</strong> and symptomatic hyponatremic encephalopathy, especially with prolonged use. Isotonic fluids are safer for routine maintenance and reduce this complication. Dextrose (5%) can be added to the IV fluid solution for nutritional support if needed.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">How is dehydration deficit calculated and replaced?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>Dehydration deficit is calculated based on the percentage of body weight lost. The calculator uses clinical estimates: mild dehydration (~5% loss), moderate (10%), and severe (15%). The deficit volume is calculated as: <strong>deficit (ml) = weight (kg) × percent dehydration × 10</strong>. For example, a 20 kg child with 10% dehydration has a deficit of 2000 ml. <strong>The deficit is replaced over 24 hours: ½ over first 8 hours, ½ over next 16 hours</strong> (after shock is corrected if present). This is added to the maintenance requirement.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What is a fluid bolus and when is it needed?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>A <strong>bolus</strong> is a rapid administration of fluid (typically over 15-30 minutes) given to patients in shock or hypovolemia to restore intravascular volume and tissue perfusion. The standard recommendation is <strong>20 ml/kg of isotonic crystalloid</strong> (NS or LR). For shock from dehydration, this bolus is given BEFORE calculating the deficit replacement portion of ongoing maintenance. For example, a 20 kg child in hypovolemic shock would receive 400 ml NS bolus rapidly, then continue with maintenance + remaining deficit over the subsequent 24 hours.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">How do ongoing losses affect these calculations?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The Holliday-Segar 4-2-1 rule and this calculator provide <strong>baseline maintenance + deficit replacement only</strong>. In clinical practice, you must also account for <strong>ongoing losses</strong>: nasogastric tube output, diarrhea, vomiting, ileostomy, sweat from fever, insensible losses from hyperventilation, or surgical drains. As a rough estimate, <strong>add 10 ml/kg/day for each degree of fever</strong>, or quantify actual losses and replace them separately. The total IV rate = maintenance + deficit + ongoing losses. Always monitor urine output (goal ~1 ml/kg/hr) and adjust as needed.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">Are there any caps or limits on maintenance fluids in adults?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>Yes. In adolescents and adults, <strong>maximum maintenance is approximately 125 ml/hr or 3000 ml/day</strong>, even if the 4-2-1 formula calculates higher. For example, a 150 kg adult would formula-calculate to much higher, but is capped at 3000 ml/day total. This calculator flags with a warning banner if the maintenance exceeds 125 ml/hr, which typically occurs around 50 kg body weight. This cap is a practical limit to avoid fluid overload and hyponatremia in larger patients who do not need the full weight-adjusted volume.</p></div></div>
+    </div>
+  </section>
+
+  <div id="related-tools-placeholder"></div>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p>Based on the <strong>Holliday-Segar 4-2-1 rule</strong> (Holliday MA, Segar WE. <em>Pediatrics</em> 1957;19:823-832) and <strong>AAP 2018 maintenance intravenous fluid therapy guideline</strong> (Feld LG et al. <em>Pediatrics</em> 2018;142(6):e20183083).</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols. Adjust for ongoing losses, fever, sepsis, surgery, and other clinical factors. Monitor urine output and serum sodium. Use isotonic fluids per AAP 2018 to minimize hyponatremia risk.</p>
+      <p class="footer-legal-links"><a href="/guides/">Clinical Guides</a> <span aria-hidden="true">|</span> <a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+      <p class="footer-disclaimer-short">Not medical advice. Always consult a qualified healthcare provider.</p>
+    </div>
+  </footer>
+
+  <!-- Structured Data: FAQ Schema -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Holliday-Segar 4-2-1 rule?","acceptedAnswer":{"@type":"Answer","text":"The 4-2-1 rule calculates pediatric maintenance fluid requirements: first 10 kg at 4 ml/kg/hr, next 10 kg at 2 ml/kg/hr, and >20 kg at 1 ml/kg/hr. The daily equivalent is 100-50-20 rule."}},{"@type":"Question","name":"What fluids should be used for maintenance? Hypotonic vs isotonic?","acceptedAnswer":{"@type":"Answer","text":"Per AAP 2018, isotonic fluids (normal saline, Ringer's lactate, or Plasmalyte) are preferred over hypotonic solutions to minimize hyponatremia risk."}},{"@type":"Question","name":"How is dehydration deficit calculated and replaced?","acceptedAnswer":{"@type":"Answer","text":"Deficit is calculated as weight (kg) × percent dehydration × 10. It is replaced over 24 hours: half over first 8 hours, half over next 16 hours, after shock is corrected."}},{"@type":"Question","name":"What is a fluid bolus and when is it needed?","acceptedAnswer":{"@type":"Answer","text":"A bolus is rapid fluid administration (15-30 minutes) of 20 ml/kg isotonic crystalloid for shock or hypovolemia. It is given before deficit replacement."}},{"@type":"Question","name":"How do ongoing losses affect these calculations?","acceptedAnswer":{"@type":"Answer","text":"The calculator provides baseline maintenance + deficit only. You must account for ongoing losses (vomiting, diarrhea, NG output, fever) and adjust the total rate accordingly."}},{"@type":"Question","name":"Are there any caps or limits on maintenance fluids in adults?","acceptedAnswer":{"@type":"Answer","text":"Yes, maximum maintenance is approximately 125 ml/hr or 3000 ml/day in adolescents and adults, even if the formula calculates higher."}}]}
+  </script>
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"IV Maintenance Fluids Calculator","item":"https://tinyhumanmd.com/calculators/fluids/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MedicalWebPage","name":"IV Maintenance Fluids Calculator. Holliday-Segar 4-2-1 + AAP 2018","description":"Free pediatric IV maintenance fluids calculator implementing the Holliday-Segar 4-2-1 rule and AAP 2018 isotonic fluid guidance. Calculates hourly and daily maintenance, dehydration deficit replacement, and bolus recommendations.","url":"https://tinyhumanmd.com/calculators/fluids/","inLanguage":"en-US","isAccessibleForFree":true,"about":[{"@type":"MedicalCondition","name":"Dehydration","dateModified":"2026-06-15"},{"@type":"MedicalCondition","name":"Hypovolemia"},{"@type":"MedicalCondition","name":"Shock"}],"specialty":{"@type":"MedicalSpecialty","name":"Pediatrics"}}
+  </script>
+
+  <script src="../../shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../../shared/nav.js"></script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../../shared/analytics-config.js"></script>
+  <script src="../../shared/analytics.js"></script>
+  <script src="../../shared/seo.js"></script>
+  <script src="../../shared/pdf.js"></script>
+  <script src="fluids.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

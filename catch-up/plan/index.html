@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Clinic Shot Plan | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/catch-up/plan/" />
+  <meta name="description" content="Fewest-shot plan for a child's due catch-up vaccines using the brands your clinic stocks: today's options, later visits and a parent handout. On-device only." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="stylesheet" href="/shared/design.css" />
+  <link rel="stylesheet" href="/catch-up/catch-up.css" />
+  <link rel="stylesheet" href="/catch-up/shot-planner.css" />
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-blue">Shot planner · step 2 of 2</span>
+        <h1 class="tool-title">Clinic Shot Plan</h1>
+        <p class="tool-subtitle">The fewest injections for the due vaccines, using only the brands your clinic stocks. The catch-up calculator picks the doses; this page picks the products and dates.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="sp-backlinks" aria-label="Shot planner">
+        <a href="/catch-up/">&larr; Back to the catch-up calculator</a>
+        <a href="/catch-up/stock/">Edit clinic stock</a>
+      </nav>
+
+      <div id="planError" class="calc-error" role="alert" aria-live="polite" style="display:none"></div>
+      <div id="noCase" class="tool-card" hidden>
+        <h2>No child loaded</h2>
+        <p>Open the <a href="/catch-up/">catch-up calculator</a>, enter the child's details, press <strong>Generate Catch-Up Plan</strong>, then <strong>Make a plan for my clinic</strong>. The child's details are passed in this browser tab only.</p>
+      </div>
+
+      <div id="planApp" hidden>
+        <div class="tool-card" id="childCard">
+          <h2>Child</h2>
+          <p id="childSummary" class="sp-note"></p>
+          <div id="engineNotes"></div>
+          <div id="plannerNotes"></div>
+        </div>
+
+        <div class="tool-card" id="planOptionsCard">
+          <h2>Clinician choices</h2>
+          <div class="sp-options-grid">
+            <fieldset class="sp-fieldset">
+              <legend>Planning</legend>
+              <label class="sp-check" id="optMmrvWrap"><input type="checkbox" id="optMmrv" /> <span>Parent prefers MMRV (ProQuad) for dose 1 at 12-47 months</span></label>
+              <label class="sp-check"><input type="checkbox" id="optExtra" /> <span>Allow extra antigen doses when it saves shots (extra HepB or IPV via a combination vaccine)</span></label>
+            </fieldset>
+            <fieldset class="sp-fieldset" id="priorBrandSet">
+              <legend>Prior brands (if known)</legend>
+              <div class="form-group" id="priorRvWrap" hidden>
+                <label for="priorRv">Earlier rotavirus doses were</label>
+                <select id="priorRv">
+                  <option value="unknown">RotaTeq, mixed or unknown (3-dose series)</option>
+                  <option value="rotarix">All Rotarix (2-dose series)</option>
+                </select>
+              </div>
+              <div class="form-group" id="priorHibWrap" hidden>
+                <label for="priorHib">Earlier Hib doses were</label>
+                <select id="priorHib">
+                  <option value="unknown">Other, mixed or unknown</option>
+                  <option value="pedvaxhib">All PedvaxHIB (2-dose primary)</option>
+                </select>
+              </div>
+              <p class="sp-note" id="priorNone">No brand-dependent series in the history.</p>
+            </fieldset>
+            <fieldset class="sp-fieldset">
+              <legend>Also due today (not computed by the catch-up calculator)</legend>
+              <div id="extraMenbWrap" hidden>
+                <label class="sp-check"><input type="checkbox" id="extraMenb" /> <span>MenB</span></label>
+                <div class="form-group">
+                  <label for="priorMenb">Earlier MenB doses</label>
+                  <select id="priorMenb">
+                    <option value="">None</option>
+                    <option value="bexsero">Bexsero or Penmenvy</option>
+                    <option value="trumenba">Trumenba or Penbraya</option>
+                  </select>
+                </div>
+              </div>
+              <label class="sp-check" id="extraFluWrap" hidden><input type="checkbox" id="extraFlu" /> <span>Influenza</span></label>
+              <label class="sp-check" id="extraCovidWrap" hidden><input type="checkbox" id="extraCovid" /> <span>COVID-19</span></label>
+              <p class="sp-note">Placed today only. Follow the product schedule for any later doses.</p>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="tool-card" id="todayCard">
+          <h2>Today</h2>
+          <div id="todayOptions" role="radiogroup" aria-label="Options for today"></div>
+        </div>
+
+        <div class="tool-card" id="fullPlanCard">
+          <h2>Full plan</h2>
+          <p class="sp-note" id="fullPlanFor"></p>
+          <div id="fullPlan"></div>
+        </div>
+
+        <div class="tool-card" id="compareCard">
+          <h2>Compare</h2>
+          <div id="compareTable"></div>
+        </div>
+
+        <div class="tool-card" id="handoutCard">
+          <h2>Parent handout</h2>
+          <div id="handout" class="sp-handout"></div>
+          <div class="sp-actions">
+            <button type="button" class="btn btn-secondary" id="printHandoutBtn">Print handout</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Planned in this browser. Nothing leaves the device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p class="sp-plan-footer" id="planFooter">Proposed plan. Confirm with package insert, AAP/CDC guidance and state registry.</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols.</p>
+      <p class="footer-legal-links"><a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"Catch-Up Immunization Calculator","item":"https://tinyhumanmd.com/catch-up/"},{"@type":"ListItem","position":3,"name":"Clinic Shot Plan","item":"https://tinyhumanmd.com/catch-up/plan/"}]}
+  </script>
+
+  <!-- Deliberately no analytics, Sentry or web fonts on the shot-planner
+       pages: they hold patient-entered data and make no third-party requests. -->
+  <script src="/shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="/shared/nav.js"></script>
+  <script src="/catch-up/catch-up-engine.js"></script>
+  <script src="/catch-up/shot-planner.js"></script>
+  <script src="/catch-up/clinic-stock.js"></script>
+  <script src="/catch-up/plan/plan.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

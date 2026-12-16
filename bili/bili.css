@@ -1,0 +1,147 @@
+/* Bilirubin Calculator - Page-specific styles */
+
+.risk-checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+}
+.risk-check {
+  display: flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease);
+}
+.risk-check:hover { background: var(--c-border-light); }
+.risk-check input {
+  width: auto; height: auto;
+  accent-color: var(--c-primary);
+}
+
+.risk-banner {
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+  font-size: var(--text-base);
+  font-weight: 600;
+  margin-bottom: var(--s-4);
+  text-align: center;
+}
+.risk-banner.level-low {
+  background: var(--c-green-soft);
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+.risk-banner.level-approaching {
+  background: var(--c-amber-soft);
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+.risk-banner.level-above-photo {
+  background: var(--c-red-soft);
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+.risk-banner.level-above-exchange {
+  background: #7f1d1d;
+  color: #fff;
+  border: 1px solid #7f1d1d;
+}
+
+.chart-wrap { min-height: 400px; margin-bottom: var(--s-6); }
+
+@media (max-width: 768px) {
+  .risk-checklist { grid-template-columns: 1fr; }
+  .chart-wrap { min-height: 300px; }
+}
+
+/* ── Inline validation + stale results ───────────────────────────
+   AGENTS.md: "Errors must be inline (role=alert + aria-live=polite div),
+   never alert()." Mirrors catch-up/catch-up.css .calc-error so all five
+   legacy calculators report validation the same way. */
+.calc-error {
+  margin: var(--s-4) 0 0; padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-red-soft); color: #991b1b;
+  border-left: 4px solid var(--c-red);
+  font-size: var(--text-sm); font-weight: 600;
+}
+
+/* An input changed after a result was rendered. The old answer stays
+   readable but is unmistakably marked as not matching the form. */
+.stale-notice {
+  margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-amber-soft); color: #92400e;
+  border-left: 4px solid var(--c-amber);
+  font-size: var(--text-sm); font-weight: 600;
+}
+.is-stale .result-grid,
+.is-stale .followup-block,
+.is-stale .result-actions,
+.is-stale #extraInfo,
+.is-stale .risk-banner,
+.is-stale .chart-standard-label,
+.is-stale .med-card,
+.is-stale.weight-display,
+.is-stale.med-container {
+  opacity: .45;
+  filter: grayscale(.6);
+}
+
+/* Chart.js is loaded from a CDN. When it is blocked (ad-blocker, corporate
+   proxy, offline) the results grid and the PDF button must still work, so
+   the chart failure is reported here instead of throwing. */
+.chart-unavailable {
+  margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-border-light); color: var(--c-text-secondary);
+  font-size: var(--text-sm);
+}
+
+/* ── AAP 2022 follow-up + Bhutani zone blocks ────────────────────
+   Informational boxes inside #resultsCard, styled like .chart-unavailable
+   above so they read as reference text rather than as the treatment
+   decision the risk banner carries. Both dim with .is-stale. */
+.followup-block {
+  margin: var(--s-4) 0 0; padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-border-light); color: var(--c-text-secondary);
+  border-left: 4px solid var(--c-primary);
+  font-size: var(--text-sm);
+}
+/* The Bhutani zone is a figure digitization, not a published table. Amber
+   edge marks it as the approximate block. */
+.followup-block-approx { border-left-color: var(--c-amber); }
+.followup-block p { margin: 0 0 var(--s-2); }
+.followup-block p:last-child { margin-bottom: 0; }
+.followup-title {
+  margin: 0 0 var(--s-2);
+  font-size: var(--text-sm); font-weight: 700;
+  color: var(--c-text);
+}
+.followup-lead { font-weight: 600; color: var(--c-text); }
+.followup-list { margin: 0 0 var(--s-2); padding-left: var(--s-5); }
+.followup-list li { margin-bottom: var(--s-1); }
+.followup-list ul { margin: var(--s-1) 0 0; padding-left: var(--s-4); }
+.followup-options { display: block; margin-top: var(--s-1); font-weight: 600; }
+.followup-footnote { font-size: var(--text-xs); }
+.followup-cite { font-size: var(--text-xs); font-style: italic; }
+
+/* Zone tiles hold a word, not a number, so they must not use the 2xl
+   numeric size .result-value sets. */
+.result-value.result-value-text {
+  font-size: var(--text-base); font-weight: 700; line-height: 1.3;
+}
+/* Deliberately NOT the treatment palette (--c-green / --c-amber / --c-red the
+   .risk-banner uses): a Bhutani zone is a screening percentile designation, and
+   a red tile beside a green "continue routine monitoring" banner contradicts
+   the AAP treatment decision the banner carries. This is a violet ramp keyed to
+   the nomogram tracks drawn on the chart, one step per zone.
+   Contrast on the .result-item ground (--c-bg #f8fafc), measured: 4.62 / 5.45 /
+   6.79 / 10.47:1 — all clear WCAG AA 4.5:1 for this 15px/700 text, which the
+   3.15:1 green and 3.04:1 amber did not. */
+.result-value-text.zone-low { color: #6b7280; }
+.result-value-text.zone-low-intermediate { color: #7c3aed; }
+.result-value-text.zone-high-intermediate { color: #6d28d9; }
+.result-value-text.zone-high { color: #4c1d95; }

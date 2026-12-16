@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Centor &amp; McIsaac Strep Score Calculator | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/strep/" />
+  <meta name="description" content="Estimate group A strep pharyngitis pre-test probability with the Centor criteria and the McIsaac age modifier (McIsaac 1998). Free, works offline." />
+  <meta name="keywords" content="strep throat score, Centor score, McIsaac score, pharyngitis calculator, group A streptococcus, GAS, sore throat assessment, RADT recommendation, throat culture, pediatric pharyngitis, strep rapid test, antibiotic indication" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/strep/" />
+  <meta property="og:title" content="Centor &amp; McIsaac Strep Score Calculator | TinyHumanMD" />
+  <meta property="og:description" content="Free strep pharyngitis calculator. Centor/McIsaac scoring with age modification. Rapid assessment of group A streptococcal infection probability." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Centor &amp; McIsaac Strep Score Calculator | TinyHumanMD" />
+  <meta name="twitter:description" content="Free Centor/McIsaac strep pharyngitis calculator. Assess GAS infection probability with clinical criteria. RADT recommendations included." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/design.css" />
+  <link rel="stylesheet" href="strep.css" />
+  <link rel="manifest" href="../../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-blue">McIsaac Modification</span>
+        <h1 class="tool-title">Centor and McIsaac Strep Pharyngitis Score Calculator</h1>
+        <p class="tool-subtitle">Estimate the probability of group A streptococcal pharyngitis using clinical criteria and age adjustment. Guides testing and treatment decisions.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="tool-card">
+        <h2>Clinical Criteria</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tonsillar Exudate</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="tonsillar" value="yes" />
+                Yes
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="tonsillar" value="no" />
+                No
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tender Anterior Cervical Lymphadenopathy</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="lymph" value="yes" />
+                Yes
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="lymph" value="no" />
+                No
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fever &gt; 38°C (100.4°F)</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="fever" value="yes" />
+                Yes
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="fever" value="no" />
+                No
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Absence of Cough</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="nocough" value="yes" />
+                Yes (no cough)
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="nocough" value="no" />
+                No (has cough)
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:var(--s-6)">Age</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="age">Age (years)</label>
+            <input type="number" id="age" inputmode="numeric" step="1" placeholder="e.g. 8" min="3" max="120" />
+            <span class="helper">3 or older</span>
+          </div>
+        </div>
+
+        <div class="idsa-banner">
+          <strong>IDSA 2012 Note:</strong> Do NOT use Centor/McIsaac alone in children. Must confirm with RADT/culture before antibiotics.
+        </div>
+
+        <!-- Validation errors (inline, per AGENTS.md. Never alert()) -->
+        <div id="formErrors" class="field-error" role="alert" aria-live="polite" style="display:none"></div>
+
+        <div class="form-row" style="margin-top:var(--s-6)">
+          <button class="btn btn-primary" id="calcBtn">Calculate</button>
+          <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="tool-card" id="resultsCard" style="display:none" role="status" aria-live="polite">
+        <div id="staleNotice" class="stale-notice" hidden>Inputs changed. Recalculate to update these results.</div>
+        <h2>McIsaac Score</h2>
+        <div id="scoreDisplay" class="score-display"></div>
+        <div id="riskBanner" class="risk-banner"></div>
+        <div class="result-grid" id="resultsGrid"></div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-secondary" id="downloadPdfBtn" hidden>Download PDF</button>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data never leaves this device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions About Strep Throat &amp; Pharyngitis</h2>
+
+      <div class="faq-item"><button class="faq-question">What is the Centor score and how is it used?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The <strong>Centor score</strong> is a clinical prediction rule that estimates the probability of group A streptococcal (GAS) infection in patients with acute pharyngitis. It uses four clinical criteria: presence of tonsillar exudate, tender anterior cervical lymphadenopathy, fever greater than 38°C (100.4°F), and absence of cough. Each criterion is assigned 1 point, for a maximum score of 4. The score helps clinicians decide whether to perform rapid antigen detection testing (RADT) or throat culture, and whether antibiotics are warranted.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What is the McIsaac modification and why is age important?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The <strong>McIsaac modification</strong> adds an age adjustment to the original Centor score. This accounts for the fact that the likelihood of GAS infection varies with age. Children aged 3–14 years have a higher pre-test probability of GAS infection and receive +1 point. Adults aged 15–44 receive no age adjustment. Adults aged 45 and older receive −1 point, as GAS infection becomes much less likely in this group. The modified score ranges from −1 to +5.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">When should I perform RADT or throat culture?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>RADT is recommended</strong> for scores of 2 or higher, as the probability of GAS rises significantly at these thresholds. RADT is rapid (5–10 minutes), sensitive (~90–95%), and specific (~95–99%). For <strong>negative RADT in young children</strong> (age &lt;16 years), follow-up with <strong>throat culture</strong> is recommended per IDSA guidelines, as RADT can miss 5–10% of GAS cases. For scores ≤1, testing is not routinely recommended due to low pre-test probability.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">Can I treat strep throat empirically with antibiotics?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>No. Especially in children.</strong> The IDSA 2012 guideline recommends <strong>confirming GAS with RADT or throat culture before starting antibiotics</strong>, even in children with high symptom scores. Empiric treatment without testing risks unnecessary antibiotic exposure, promotes resistance, and provides no clinical benefit if the cause is viral. For high-risk scores (≥4), RADT is recommended, and if positive, antibiotics are indicated. If RADT is negative in a child &lt;16 years, backup throat culture should be performed before treating.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What antibiotic should I use for group A strep?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>Penicillin V</strong> (oral) or <strong>amoxicillin</strong> are first-line agents for GAS pharyngitis in both children and adults. Standard dosing for children is amoxicillin 12.5 mg/kg twice daily × 10 days (max 500 mg/dose). For penicillin-allergic patients without prior anaphylaxis, a first-generation cephalosporin (e.g., cephalexin) can be used. For true IgE-mediated allergy, macrolides (e.g., azithromycin) are alternatives, though resistance is increasing. Treatment duration is always 10 days to eradicate the organism and prevent acute rheumatic fever (ARF).</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What is acute rheumatic fever (ARF) and why does it matter?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>Acute rheumatic fever (ARF)</strong> is a serious autoimmune sequela of untreated or inadequately treated group A streptococcal infection. It typically occurs 2–4 weeks after pharyngitis and can cause carditis (valvulitis, pericarditis, heart failure), arthritis, chorea, and subcutaneous nodules. ARF can lead to permanent rheumatic heart disease with mitral stenosis, requiring valve replacement. Full 10-day antibiotic courses are essential to prevent ARF. ARF incidence has declined dramatically in developed nations due to prompt antibiotics but remains common in low-income countries.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">How accurate is the McIsaac score?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The McIsaac score has a <strong>negative predictive value (NPV) of 90–99%</strong> when the score is ≤1. Meaning if your score is low, GAS is very unlikely and testing is not recommended. However, it is <strong>not perfect for ruling in GAS</strong> (positive predictive value ~50% at score 4), so testing with RADT/culture is still essential before empiric antibiotics, even with high scores. The score is best used as a <strong>framework for deciding who needs testing</strong>, not as a definitive diagnosis.</p></div></div>
+    </div>
+  </section>
+
+  <div id="related-tools-placeholder"></div>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p>Based on <a href="https://pubmed.ncbi.nlm.nih.gov/10807150/" target="_blank" rel="noopener">McIsaac WJ et al. The validity of a sore throat score in family practice. CMAJ. 2000;163(7):811-815</a> with IDSA 2012 pediatric considerations.</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols.</p>
+      <p class="footer-legal-links"><a href="/guides/">Clinical Guides</a> <span aria-hidden="true">|</span> <a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+      <p class="footer-disclaimer-short">Not medical advice. Always consult a qualified healthcare provider.</p>
+    </div>
+  </footer>
+
+  <!-- Structured Data: FAQ Schema -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Centor score and how is it used?","acceptedAnswer":{"@type":"Answer","text":"The Centor score estimates the probability of group A streptococcal infection in acute pharyngitis using four clinical criteria: tonsillar exudate, tender lymphadenopathy, fever > 38°C, and absence of cough. Each criterion scores 1 point (max 4). It helps decide whether to test for GAS."}},{"@type":"Question","name":"What is the McIsaac modification and why is age important?","acceptedAnswer":{"@type":"Answer","text":"The McIsaac modification adds age adjustment: children 3–14 years get +1, ages 15–44 get 0, and ages ≥45 get −1. This accounts for the varying likelihood of GAS by age, with a final score range of −1 to +5."}},{"@type":"Question","name":"When should I perform RADT or throat culture?","acceptedAnswer":{"@type":"Answer","text":"RADT is recommended for scores ≥2. For negative RADT in children < 16 years, backup throat culture is recommended per IDSA guidelines. Scores ≤1 do not routinely warrant testing."}},{"@type":"Question","name":"Can I treat strep throat empirically with antibiotics?","acceptedAnswer":{"@type":"Answer","text":"No, especially in children. IDSA 2012 recommends confirming GAS with RADT or throat culture before antibiotics, even with high scores. Empiric treatment without testing risks unnecessary antibiotic exposure and resistance."}},{"@type":"Question","name":"What antibiotic should I use for group A strep?","acceptedAnswer":{"@type":"Answer","text":"Penicillin V or amoxicillin are first-line for GAS pharyngitis. For penicillin-allergic patients without anaphylaxis, first-generation cephalosporins are used. Treatment must be 10 days to prevent acute rheumatic fever."}},{"@type":"Question","name":"What is acute rheumatic fever (ARF) and why does it matter?","acceptedAnswer":{"@type":"Answer","text":"ARF is a serious autoimmune sequela of untreated GAS that can cause carditis, arthritis, and chorea. It occurs 2–4 weeks after infection and can lead to permanent rheumatic heart disease. Full 10-day antibiotics are essential to prevent ARF."}},{"@type":"Question","name":"How accurate is the McIsaac score?","acceptedAnswer":{"@type":"Answer","text":"The McIsaac score has 90–99% NPV at score ≤1 (GAS unlikely). It is useful for deciding who needs testing but is not perfect for diagnosis; RADT/culture remains essential before empiric antibiotics."}}]}
+  </script>
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"Centor/McIsaac Strep Score","item":"https://tinyhumanmd.com/calculators/strep/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MedicalWebPage","name":"Centor / McIsaac Strep Pharyngitis Score","description":"Free Centor/McIsaac strep pharyngitis calculator. Assess group A streptococcal infection probability with clinical criteria and age adjustment. RADT and culture recommendations included.","url":"https://tinyhumanmd.com/calculators/strep/","inLanguage":"en-US","isAccessibleForFree":true,"about":[{"@type":"MedicalCondition","name":"Acute Pharyngitis","dateModified":"2026-06-15"},{"@type":"MedicalCondition","name":"Group A Streptococcal Infection"},{"@type":"MedicalCondition","name":"Acute Rheumatic Fever"}],"specialty":{"@type":"MedicalSpecialty","name":"Pediatrics"}}
+  </script>
+
+  <script src="../../shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../../shared/nav.js"></script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../../shared/analytics-config.js"></script>
+  <script src="../../shared/analytics.js"></script>
+  <script src="../../shared/seo.js"></script>
+  <script src="../../shared/pdf.js"></script>
+  <script src="strep.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

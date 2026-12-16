@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Pediatric UTI Risk Calculator (Shaikh 2018) | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/uti/" />
+  <meta name="description" content="Estimate pre-test probability of urinary tract infection in febrile infants 2-24 months, a simplified model after Shaikh 2018. Free, works offline." />
+  <meta name="keywords" content="UTI calculator, urinary tract infection, febrile infant, urine test, pyuria, pre-test probability, pediatric UTI, febrile children, urine culture, UTICalc, Shaikh 2018, infant fever, UTI screening" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/uti/" />
+  <meta property="og:title" content="Pediatric UTI Risk Calculator (Shaikh 2018) | TinyHumanMD" />
+  <meta property="og:description" content="Free UTI risk calculator for febrile infants. Simplified pre-test probability score. Links to canonical uticalc.pitt.edu for validated regression." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pediatric UTI Risk Calculator (Shaikh 2018) | TinyHumanMD" />
+  <meta name="twitter:description" content="Free UTI pre-test probability estimator for febrile infants 2–24 months. Works offline." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/design.css" />
+  <link rel="stylesheet" href="uti.css" />
+  <link rel="manifest" href="../../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-amber">Shaikh 2018. Approximation</span>
+        <h1 class="tool-title">Pediatric UTI Risk Calculator (Shaikh 2018)</h1>
+        <p class="tool-subtitle">Estimate pre-test probability of urinary tract infection in febrile infants 2–24 months using a simplified scoring approximation.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Canonical tool disclaimer -->
+      <div class="callout callout-warn">
+        <strong>Important:</strong> This is a simplified scoring approximation. For the validated published probability, use the canonical UTICalc tool: <a href="https://uticalc.pitt.edu" target="_blank" rel="noopener">uticalc.pitt.edu</a>
+      </div>
+
+      <div class="tool-card">
+        <h2>Pre-Test Risk Factors</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ageMonths">Age (months)</label>
+            <input type="number" id="ageMonths" inputmode="decimal" step="0.1" placeholder="e.g. 6" min="2" max="24" />
+            <span class="helper">2–24 months</span>
+          </div>
+          <div class="form-group">
+            <label>Sex</label>
+            <div class="radio-group">
+              <label><input type="radio" name="sex" value="female" /> Female</label>
+              <label><input type="radio" name="sex" value="circumcised" /> Male circumcised</label>
+              <label><input type="radio" name="sex" value="uncircumcised" /> Male uncircumcised</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Race</label>
+            <div class="radio-group">
+              <label><input type="radio" name="race" value="black" /> Black</label>
+              <label><input type="radio" name="race" value="nonblack" /> Non-Black</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="tmax">Maximum Temperature</label>
+            <div class="temp-input">
+              <input type="number" id="tmax" inputmode="decimal" step="0.1" placeholder="e.g. 39" min="35" max="42" />
+              <div class="unit-toggle">
+                <button type="button" class="unit-btn active" data-unit="c" aria-pressed="true">°C</button>
+                <button type="button" class="unit-btn" data-unit="f" aria-pressed="false">°F</button>
+              </div>
+            </div>
+            <span class="helper">Current unit: <span id="tempUnit">°C</span></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Duration of Fever</label>
+            <div class="radio-group">
+              <label><input type="radio" name="duration" value="short" /> &lt; 48 hours</label>
+              <label><input type="radio" name="duration" value="long" /> ≥ 48 hours</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Other Source of Fever on Exam</label>
+            <div class="radio-group">
+              <label><input type="radio" name="otherSource" value="yes" /> Yes</label>
+              <label><input type="radio" name="otherSource" value="no" /> No</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible post-test section -->
+        <div style="margin-top:var(--s-6);border-top:1px solid var(--c-border-light);padding-top:var(--s-6)">
+          <button class="btn btn-secondary btn-sm" id="togglePostTest" style="margin-bottom:var(--s-4)">+ Add UA Results (Optional)</button>
+          <div id="postTestSection" style="display:none">
+            <h2>Urinalysis Results (Optional)</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="le">Leukocyte Esterase</label>
+                <select id="le">
+                  <option value="">Not done / Choose...</option>
+                  <option value="none">None</option>
+                  <option value="trace">Trace</option>
+                  <option value="plus">+</option>
+                  <option value="plusplus">++</option>
+                  <option value="plusplusplus">+++</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="nitrite">Nitrite</label>
+                <select id="nitrite">
+                  <option value="">Not done / Choose...</option>
+                  <option value="negative">Negative</option>
+                  <option value="positive">Positive</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="wbc">WBC per HPF</label>
+                <input type="number" id="wbc" inputmode="numeric" step="1" placeholder="e.g. 15" min="0" max="200" />
+              </div>
+              <div class="form-group">
+                <label for="bacteria">Bacteria on Gram Stain</label>
+                <select id="bacteria">
+                  <option value="">Not done / Choose...</option>
+                  <option value="none">None</option>
+                  <option value="few">Few</option>
+                  <option value="many">Many</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="preTestErrors" role="alert" aria-live="polite" style="margin-top:var(--s-4);margin-bottom:var(--s-4);padding:var(--s-3);border-radius:var(--radius-md);background-color:#fee2e2;color:#991b1b;border:1px solid #fecaca;display:none"></div>
+
+        <div class="form-row" style="margin-top:var(--s-6)">
+          <button class="btn btn-primary" id="calcBtn">Calculate</button>
+          <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Results Card -->
+      <div class="tool-card" id="resultsCard" style="display:none" role="status" aria-live="polite">
+        <div id="staleNotice" class="stale-notice" hidden>Inputs changed. Recalculate to update these results.</div>
+        <h2>Pre-Test Probability Assessment</h2>
+        <div id="preTestBanner" class="risk-banner"></div>
+        <div class="result-grid" id="resultsGrid"></div>
+
+        <!-- Post-test banner (conditional) -->
+        <div id="postTestBanner" style="display:none; margin-top:var(--s-4);">
+          <h3 style="margin-bottom:var(--s-3)">Urinalysis Interpretation</h3>
+          <div id="postTestMsg" class="risk-banner"></div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-secondary" id="downloadPdfBtn" hidden>Download PDF</button>
+        </div>
+
+        <div style="margin-top:var(--s-6);padding-top:var(--s-6);border-top:1px solid var(--c-border-light)">
+          <p style="font-size:var(--text-sm);color:var(--c-text-secondary)">
+            For the validated published probability and more detailed decision support, visit the canonical tool:
+            <br />
+            <a href="https://uticalc.pitt.edu" target="_blank" rel="noopener" style="font-weight:600">uticalc.pitt.edu</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data never leaves this device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions About UTI in Febrile Infants</h2>
+
+      <div class="faq-item"><button class="faq-question">What is the risk of UTI in a febrile infant?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The risk of urinary tract infection (UTI) in febrile infants 2–24 months varies widely based on clinical risk factors. Studies show that 5–10% of febrile infants without a source have a UTI. Risk is higher in uncircumcised males, females, infants <12 months, and non-Black infants. The presence of pyuria (elevated white blood cells in urine) increases post-test probability substantially.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">Who needs screening for UTI?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The American Academy of Pediatrics recommends urinalysis and urine culture in febrile infants 2–24 months <strong>without a source of fever</strong> (e.g., no otitis media, respiratory symptoms, or other localizing signs). Risk-based screening considers age, sex, race, fever characteristics, and clinical findings. This calculator estimates pre-test probability to guide testing decisions.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What is a "pre-test probability" score?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>Pre-test probability</strong> is the chance that a patient has a disease before any diagnostic test is performed. It is based on demographic and clinical characteristics. This calculator provides a simplified score (0–8 points) that maps to probability bands (e.g., <2%, 2–5%, 5–10%, >10%). Higher pre-test probability strengthens the case for urinalysis and culture.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What does "post-test probability" mean?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>Post-test probability</strong> is the chance that a patient actually has the disease given the results of a diagnostic test. Abnormal urinalysis findings (leukocyte esterase, nitrite, elevated WBC, bacteria) substantially increase the post-test probability of UTI. When post-test probability is high, empirical antibiotics (pending culture) are often recommended.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What is the significance of pyuria and bacteria in urine?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>Pyuria</strong> (elevated white blood cells in urine) and <strong>bacteriuria</strong> (bacteria on Gram stain) are indicators of urinary tract inflammation and/or infection. Leukocyte esterase and nitrite are surrogate markers. In the context of a high pre-test probability, positive UA findings increase the likelihood of true UTI. Urine culture remains the gold standard for diagnosis and allows identification of the organism and antibiotic susceptibilities.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">Why is circumcision status important for UTI risk?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>Multiple studies have shown that <strong>uncircumcised males have a higher risk of UTI</strong> compared to circumcised males (5–10 fold increase in some studies). This is thought to be due to colonization of the prepuce with uropathogens and retention of urine. Circumcision is a protective factor, reducing the pre-test probability substantially.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What is the Shaikh 2018 calculator?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>Shaikh et al. (JAMA Pediatrics 2018) developed a <strong>logistic regression calculator</strong> to estimate the pre-test probability of UTI in febrile children 2–24 months. The published calculator uses a complex regression model and is available at <a href="https://uticalc.pitt.edu" target="_blank" rel="noopener">uticalc.pitt.edu</a>. This simplified scoring version provides a quick approximation for clinical use; the canonical tool should be used for precise probability estimates.</p></div></div>
+    </div>
+  </section>
+
+  <div id="related-tools-placeholder"></div>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p>Based on <a href="https://jamanetwork.com/journals/jamapediatrics/fullarticle/2680273" target="_blank" rel="noopener">Shaikh N et al. JAMA Pediatr 2018;172(6):550-556</a>. Simplified scoring approximation.</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols. This page implements a simplified scoring approximation; for the validated published probability use the canonical UTICalc tool: <a href="https://uticalc.pitt.edu" target="_blank" rel="noopener">uticalc.pitt.edu</a></p>
+      <p class="footer-legal-links"><a href="/guides/">Clinical Guides</a> <span aria-hidden="true">|</span> <a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+      <p class="footer-disclaimer-short">Not medical advice. Always consult a qualified healthcare provider.</p>
+    </div>
+  </footer>
+
+  <!-- Structured Data: FAQ Schema -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the risk of UTI in a febrile infant?","acceptedAnswer":{"@type":"Answer","text":"The risk of UTI in febrile infants 2–24 months varies from 5–10% depending on risk factors. Higher risk in uncircumcised males, females, infants <12 months, and non-Black populations."}},{"@type":"Question","name":"Who needs screening for UTI?","acceptedAnswer":{"@type":"Answer","text":"AAP recommends urinalysis and urine culture in febrile infants 2–24 months without a localizable source of fever. Risk-based screening uses age, sex, race, fever duration, and clinical findings."}},{"@type":"Question","name":"What is a pre-test probability score?","acceptedAnswer":{"@type":"Answer","text":"Pre-test probability is the chance of disease before testing, based on demographics and clinical factors. This calculator provides a simplified score (0–8 points) mapping to probability bands (<2%, 2–5%, 5–10%, >10%)."}},{"@type":"Question","name":"What does post-test probability mean?","acceptedAnswer":{"@type":"Answer","text":"Post-test probability is the chance of disease given diagnostic test results. Abnormal urinalysis (LE, nitrite, elevated WBC, bacteria) increases post-test probability of UTI substantially."}},{"@type":"Question","name":"What is the significance of pyuria and bacteria in urine?","acceptedAnswer":{"@type":"Answer","text":"Pyuria (elevated WBC) and bacteriuria (bacteria on Gram stain) indicate urinary tract inflammation/infection. In high pre-test probability cases, positive findings support UTI diagnosis. Culture remains gold standard."}},{"@type":"Question","name":"Why is circumcision status important for UTI risk?","acceptedAnswer":{"@type":"Answer","text":"Uncircumcised males have 5–10-fold higher UTI risk than circumcised males due to prepucial colonization. Circumcision is a protective factor."}},{"@type":"Question","name":"What is the Shaikh 2018 calculator?","acceptedAnswer":{"@type":"Answer","text":"Shaikh et al. (JAMA Pediatrics 2018) developed a logistic regression calculator for pre-test UTI probability in febrile children 2–24 months. The canonical tool is at uticalc.pitt.edu; this page provides a simplified approximation."}}]}
+  </script>
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"UTI Risk Calculator","item":"https://tinyhumanmd.com/calculators/uti/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MedicalWebPage","name":"UTI Risk Calculator. Shaikh 2018 Pre-Test Probability","description":"Free UTI risk calculator implementing simplified Shaikh 2018 scoring for febrile infants 2–24 months. Estimates pre-test probability based on age, sex, race, fever, and urinalysis findings.","url":"https://tinyhumanmd.com/calculators/uti/","inLanguage":"en-US","isAccessibleForFree":true,"about":[{"@type":"MedicalCondition","name":"Urinary Tract Infection","dateModified":"2026-06-15"},{"@type":"MedicalCondition","name":"Febrile Infant"},{"@type":"MedicalCondition","name":"Pyuria"}],"specialty":{"@type":"MedicalSpecialty","name":"Pediatrics"}}
+  </script>
+
+  <script src="../../shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../../shared/nav.js"></script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../../shared/analytics-config.js"></script>
+  <script src="../../shared/analytics.js"></script>
+  <script src="../../shared/seo.js"></script>
+  <script src="../../shared/pdf.js"></script>
+  <script src="uti.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

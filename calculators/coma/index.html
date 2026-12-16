@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Pediatric Glasgow Coma Scale &amp; FOUR Calculator | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/coma/" />
+  <meta name="description" content="Score level of consciousness in children with the pediatric Glasgow Coma Scale (Teasdale 1974) and the FOUR Score (Wijdicks 2005). Free, works offline." />
+  <meta name="keywords" content="Glasgow Coma Scale, GCS, pediatric GCS, FOUR Score, coma scale, level of consciousness, neurological assessment, head injury, brain injury, pediatric neurology, consciousness assessment" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/coma/" />
+  <meta property="og:title" content="Pediatric Glasgow Coma Scale &amp; FOUR Calculator | TinyHumanMD" />
+  <meta property="og:description" content="Free pediatric GCS and FOUR Score calculator for assessing level of consciousness in children." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pediatric Glasgow Coma Scale &amp; FOUR Calculator | TinyHumanMD" />
+  <meta name="twitter:description" content="Pediatric Glasgow Coma Scale and FOUR Score assessment tool." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/design.css" />
+  <link rel="stylesheet" href="coma.css" />
+  <link rel="manifest" href="../../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-blue">GCS + FOUR</span>
+        <h1 class="tool-title">Pediatric Glasgow Coma Scale and FOUR Score Calculator</h1>
+        <p class="tool-subtitle">Assess level of consciousness in children using the Pediatric Glasgow Coma Scale (3–15) and FOUR Score (0–16).</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Mode Toggle -->
+      <div class="mode-toggle-wrap">
+        <div class="mode-toggle">
+          <button class="toggle-btn active" data-mode="gcs">Pediatric GCS (3–15)</button>
+          <button class="toggle-btn" data-mode="four">FOUR Score (0–16)</button>
+        </div>
+      </div>
+
+      <!-- ======== MODE A: PEDIATRIC GCS ======== -->
+      <div class="tool-card" id="gcsMode" data-mode="gcs">
+        <h2>Pediatric Glasgow Coma Scale (3–15)</h2>
+
+        <!-- Age Toggle: Pre-verbal vs Verbal -->
+        <div class="form-row" style="margin-bottom: var(--s-5)">
+          <div class="form-group">
+            <label>Age Group (determines verbal scale)</label>
+            <div class="age-toggle" id="ageToggle">
+              <button class="toggle-btn-sm" data-age="preverbal">Pre-verbal (&lt;2 y)</button>
+              <button class="toggle-btn-sm active" data-age="verbal">&ge;2 years</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Eye Opening -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gcsEye">Eye Opening (1–4)</label>
+            <select id="gcsEye" class="gcs-input" required>
+              <option value="">-- Select --</option>
+              <option value="1">1 None</option>
+              <option value="2">2 To pain</option>
+              <option value="3">3 To voice</option>
+              <option value="4">4 Spontaneous</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Verbal Response: Pre-verbal (<2 y) -->
+        <div class="form-row" id="verbalPreverbal" style="display: none">
+          <div class="form-group">
+            <label for="gcsVerbalPre">Verbal Response. Pre-verbal (1–5)</label>
+            <select id="gcsVerbalPre" class="gcs-input" required>
+              <option value="">-- Select --</option>
+              <option value="1">1 None</option>
+              <option value="2">2 Inconsolable, agitated, moans to pain</option>
+              <option value="3">3 Inconsistently consolable, cries to pain</option>
+              <option value="4">4 Cries but consolable, inappropriate interactions</option>
+              <option value="5">5 Smiles, oriented to sound, follows objects, interacts</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Verbal Response: Verbal (≥2 y) -->
+        <div class="form-row" id="verbalVerbal">
+          <div class="form-group">
+            <label for="gcsVerbalVerb">Verbal Response (1–5)</label>
+            <select id="gcsVerbalVerb" class="gcs-input" required>
+              <option value="">-- Select --</option>
+              <option value="1">1 None</option>
+              <option value="2">2 Incomprehensible sounds</option>
+              <option value="3">3 Inappropriate words</option>
+              <option value="4">4 Confused</option>
+              <option value="5">5 Oriented</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Motor -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gcsMotor">Motor (1–6)</label>
+            <select id="gcsMotor" class="gcs-input" required>
+              <option value="">-- Select --</option>
+              <option value="1">1 None</option>
+              <option value="2">2 Decerebrate (extension to pain)</option>
+              <option value="3">3 Decorticate (flexion to pain)</option>
+              <option value="4">4 Withdrawal from pain</option>
+              <option value="5">5 Localizes pain</option>
+              <option value="6">6 Obeys commands</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top: var(--s-6)">
+          <button class="btn btn-primary" id="gcsCalcBtn">Calculate GCS</button>
+          <button class="btn btn-secondary" id="gcsClearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- ======== MODE B: FOUR SCORE ======== -->
+      <div class="tool-card" id="fourMode" data-mode="four" style="display: none">
+        <h2>FOUR Score (0–16)</h2>
+        <p style="font-size: var(--text-sm); color: var(--c-text-secondary); margin-bottom: var(--s-5)">Four components: Eye, Motor, Brainstem, Respiration. Each 0–4. Lower scores indicate worse impairment.</p>
+
+        <!-- Eye (E) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fourEye">Eye (E). 0–4</label>
+            <select id="fourEye" class="four-input" required>
+              <option value="">-- Select --</option>
+              <option value="0">0 Closed even to pain</option>
+              <option value="1">1 Closed but open to pain</option>
+              <option value="2">2 Closed but open to loud voice</option>
+              <option value="3">3 Open but not tracking</option>
+              <option value="4">4 Open, tracking + blinks on command</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Motor (M) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fourMotor">Motor (M). 0–4</label>
+            <select id="fourMotor" class="four-input" required>
+              <option value="">-- Select --</option>
+              <option value="0">0 No response or generalized myoclonus</option>
+              <option value="1">1 Extension</option>
+              <option value="2">2 Flexion</option>
+              <option value="3">3 Localizing</option>
+              <option value="4">4 Thumbs-up / fist / peace sign on command</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Brainstem (B) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fourBrainstem">Brainstem (B). 0–4</label>
+            <select id="fourBrainstem" class="four-input" required>
+              <option value="">-- Select --</option>
+              <option value="0">0 Pupil, corneal, and cough reflexes absent</option>
+              <option value="1">1 Pupil AND corneal reflexes absent</option>
+              <option value="2">2 Pupil OR corneal reflex absent</option>
+              <option value="3">3 One pupil wide and fixed</option>
+              <option value="4">4 Pupil and corneal reflexes present</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Respiration (R) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fourRespiration">Respiration (R). 0–4</label>
+            <select id="fourRespiration" class="four-input" required>
+              <option value="">-- Select --</option>
+              <option value="0">0 Ventilator rate or apnea</option>
+              <option value="1">1 Breathes above ventilator rate</option>
+              <option value="2">2 Not intubated, irregular</option>
+              <option value="3">3 Not intubated, Cheyne-Stokes</option>
+              <option value="4">4 Not intubated, regular</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top: var(--s-6)">
+          <button class="btn btn-primary" id="fourCalcBtn">Calculate FOUR</button>
+          <button class="btn btn-secondary" id="fourClearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Error Messages -->
+      <div id="gcsError" role="alert" aria-live="polite" style="display: none; padding: var(--s-3) var(--s-4); background: var(--c-red-soft); color: #991b1b; border: 1px solid #fecaca; border-radius: var(--r-md); margin-bottom: var(--s-4); font-weight: 500;"></div>
+      <div id="fourError" role="alert" aria-live="polite" style="display: none; padding: var(--s-3) var(--s-4); background: var(--c-red-soft); color: #991b1b; border: 1px solid #fecaca; border-radius: var(--r-md); margin-bottom: var(--s-4); font-weight: 500;"></div>
+
+      <!-- Results Card -->
+      <div class="tool-card" id="resultsCard" style="display: none" role="status" aria-live="polite">
+        <div id="staleNotice" class="stale-notice" hidden>Inputs changed. Recalculate to update these results.</div>
+        <h2>Assessment</h2>
+        <div id="riskBanner" class="risk-banner"></div>
+        <div class="result-grid" id="resultsGrid"></div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-secondary" id="downloadPdfBtn" hidden>Download PDF</button>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data never leaves this device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions About Coma Scales</h2>
+
+      <div class="faq-item"><button class="faq-question">What is the Pediatric Glasgow Coma Scale and why is it important?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The <strong>Pediatric Glasgow Coma Scale (GCS)</strong> is a standardized assessment tool to evaluate a child's level of consciousness after head injury or acute illness. It scores three domains: <strong>eye opening</strong> (1–4), <strong>verbal response</strong> (1–5, adjusted for age), and <strong>motor response</strong> (1–6), totaling 3–15. A lower score indicates more severe impairment of consciousness.</p><p>Scores are interpreted as: <strong>13–15 mild</strong>, <strong>9–12 moderate</strong>, <strong>≤8 severe</strong> (may indicate need for intubation). The GCS is widely used in emergency departments and pediatric intensive care to guide management, predict outcomes, and monitor neurological status over time.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">How does the FOUR Score differ from the Glasgow Coma Scale?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The <strong>FOUR Score</strong> (Full Outline of UnResponsiveness) is a newer alternative to GCS designed to overcome some GCS limitations. It assesses four domains: <strong>eye opening</strong>, <strong>motor response</strong>, <strong>brainstem reflexes</strong>, and <strong>respiration</strong>, each scored 0–4, for a total of 0–16. <strong>Lower = worse.</strong></p><p>Advantages of FOUR over GCS: (1) <strong>assesses brainstem function directly</strong> via pupil and corneal reflexes, (2) includes <strong>respiratory assessment</strong>, (3) <strong>no verbal component</strong> (works better with intubated patients), (4) <strong>inter-rater reliability</strong> may be superior. FOUR scores are interpreted as: <strong>13–16 minimal impairment</strong>, <strong>9–12 moderate</strong>, <strong>5–8 severe</strong>, <strong>0–4 highly predictive of mortality</strong>.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">When should I use Pediatric GCS vs FOUR Score?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>Use Pediatric GCS</strong> when: (1) patient is extubated and capable of verbal response, (2) your institution's standard is GCS, (3) follow-up GCS trends are already established.</p><p><strong>Use FOUR Score</strong> when: (1) patient is intubated and cannot speak, (2) you want direct assessment of brainstem reflexes, (3) you want inclusion of respiratory assessment, (4) your institution or critical care protocol uses FOUR as standard. Many units now use FOUR for intubated patients and GCS for those who can speak.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What does a GCS score of 8 or below mean?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>A <strong>GCS ≤8 represents severe impairment of consciousness</strong>. These patients cannot open eyes spontaneously, have severely limited or absent motor response, and/or have minimal to no verbal response (age-adjusted). Patients with GCS ≤8 are at high risk of airway compromise and are usually candidates for <strong>intubation and mechanical ventilation</strong> to protect the airway.</p><p>A GCS ≤8 is considered a clinical emergency and warrants immediate neuroimaging (CT/MRI), ICU-level monitoring, and specialist consultation. Prognosis depends on the underlying cause (trauma, hypoxia, infection, metabolic derangement).</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What does a FOUR Score of 0–4 mean?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>A <strong>FOUR Score of 0–4 is highly predictive of mortality</strong> and represents profound impairment: the patient has little to no eye opening, no purposeful motor response, absent brainstem reflexes, and respiratory failure (apneic or ventilator-dependent). This score reflects severe brain dysfunction.</p><p>A FOUR Score in this range warrants immediate ICU care, imaging, specialist evaluation, and discussion with the family about prognosis and code status. The score provides both prognostic information and helps guide communication with family regarding expected outcomes.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">How do I score the verbal response in pre-verbal children?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The <strong>Pediatric GCS modifies the verbal scale for children under 2 years</strong> because they cannot speak intelligibly. Instead of words, the scale assesses vocal and behavioral responses: <strong>1 None</strong>, <strong>2 Inconsolable agitation</strong>, <strong>3 Persistent crying/screaming to pain</strong>, <strong>4 Crying but consolable</strong>, <strong>5 Smiles, oriented to sound, follows objects, interacts normally</strong>.</p><p>For children ≥2 years, use the verbal scale: <strong>1 None</strong>, <strong>2 Incomprehensible sounds</strong>, <strong>3 Inappropriate words</strong>, <strong>4 Confused</strong>, <strong>5 Oriented and converses normally</strong>.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">How often should I reassess coma scales?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>Reassess frequency depends on clinical stability:</strong> (1) <strong>Acute phase (hours after injury/event)</strong>: every 15–30 minutes, then every 1–2 hours as stable; (2) <strong>ICU patients</strong>: at least every shift (8-hour) or per ICU protocol; (3) <strong>Ward patients</strong>: at least daily or with any acute change; (4) <strong>Outpatient</strong>: at follow-up visits as clinically indicated.</p><p>Document serial scores to assess <strong>trend</strong>. Improving, stable, or declining. Acute decline warrants stat neuroimaging and neurologist consultation. Trends in score are often more prognostically relevant than a single measurement.</p></div></div>
+    </div>
+  </section>
+
+  <div id="related-tools-placeholder"></div>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p>Based on <a href="https://pubmed.ncbi.nlm.nih.gov/16115320/" target="_blank" rel="noopener">Holmes JF et al. Acad Emerg Med 2005;12(9):814-819</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/16175723/" target="_blank" rel="noopener">Wijdicks EFM et al. Ann Neurol 2005;58(4):585-593</a>.</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols.</p>
+      <p class="footer-legal-links"><a href="/guides/">Clinical Guides</a> <span aria-hidden="true">|</span> <a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+      <p class="footer-disclaimer-short">Not medical advice. Always consult a qualified healthcare provider.</p>
+    </div>
+  </footer>
+
+  <!-- Structured Data: FAQ Schema -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Pediatric Glasgow Coma Scale and why is it important?","acceptedAnswer":{"@type":"Answer","text":"The Pediatric GCS is a standardized assessment tool for level of consciousness after head injury. It scores eye opening (1-4), verbal response (1-5, age-adjusted), and motor response (1-6) for a total of 3-15. Lower scores indicate more severe impairment."}},{"@type":"Question","name":"How does the FOUR Score differ from the Glasgow Coma Scale?","acceptedAnswer":{"@type":"Answer","text":"The FOUR Score assesses eye opening, motor, brainstem reflexes, and respiration (each 0-4, total 0-16). Lower = worse. It has no verbal component (better for intubated patients) and directly assesses brainstem function."}},{"@type":"Question","name":"When should I use Pediatric GCS vs FOUR Score?","acceptedAnswer":{"@type":"Answer","text":"Use Pediatric GCS for extubated patients with verbal response and institutional standards. Use FOUR Score for intubated patients, direct brainstem assessment, or institutions using FOUR as standard."}},{"@type":"Question","name":"What does a GCS score of 8 or below mean?","acceptedAnswer":{"@type":"Answer","text":"GCS ≤8 represents severe impairment requiring urgent intervention. Patients are candidates for intubation and mechanical ventilation to protect airway. This is a clinical emergency."}},{"@type":"Question","name":"What does a FOUR Score of 0–4 mean?","acceptedAnswer":{"@type":"Answer","text":"FOUR 0-4 is highly predictive of mortality and represents profound impairment with absent brainstem reflexes and respiratory failure. This warrants ICU care and specialist evaluation."}},{"@type":"Question","name":"How do I score the verbal response in pre-verbal children?","acceptedAnswer":{"@type":"Answer","text":"For children <2 years, the Pediatric GCS uses vocal and behavioral responses instead of words: consolability, crying response, and social interaction are scored to yield the verbal component."}},{"@type":"Question","name":"How often should I reassess coma scales?","acceptedAnswer":{"@type":"Answer","text":"Reassess every 15-30 minutes acutely, then 1-2 hours as stable. ICU patients reassess per shift minimum. Trends in scores are often more prognostically important than individual measurements."}}]}
+  </script>
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"Coma Scales","item":"https://tinyhumanmd.com/calculators/coma/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MedicalWebPage","name":"Coma Scales: Pediatric GCS + FOUR Score","description":"Free pediatric Glasgow Coma Scale and FOUR Score calculator for assessing level of consciousness in children. Holmes et al. (2005), Wijdicks et al. (2005).","url":"https://tinyhumanmd.com/calculators/coma/","inLanguage":"en-US","isAccessibleForFree":true,"about":[{"@type":"MedicalCondition","name":"Disorders of Consciousness","dateModified":"2026-06-15"},{"@type":"MedicalCondition","name":"Coma"},{"@type":"MedicalCondition","name":"Head Injury"}],"specialty":{"@type":"MedicalSpecialty","name":"Neurology"}}
+  </script>
+
+  <script src="../../shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../../shared/nav.js"></script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../../shared/analytics-config.js"></script>
+  <script src="../../shared/analytics.js"></script>
+  <script src="../../shared/seo.js"></script>
+  <script src="../../shared/pdf.js"></script>
+  <script src="coma.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

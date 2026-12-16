@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>APGAR Score Calculator (1 &amp; 5 Minutes) | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/apgar/" />
+  <meta name="description" content="Score newborn Appearance, Pulse, Grimace, Activity and Respiration at 1 and 5 minutes with interpretation bands, per Apgar 1953. Free, works offline." />
+  <meta name="keywords" content="APGAR score, neonatal assessment, newborn score, APGAR calculator, apgar 1 minute, apgar 5 minute, newborn resuscitation, neonatal care, pediatric calculator" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/apgar/" />
+  <meta property="og:title" content="APGAR Score Calculator (1 &amp; 5 Minutes) | TinyHumanMD" />
+  <meta property="og:description" content="Calculate neonatal APGAR score at 1 and 5 minutes with interpretation bands." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="APGAR Score Calculator (1 &amp; 5 Minutes) | TinyHumanMD" />
+  <meta name="twitter:description" content="Neonatal APGAR score at 1 and 5 minutes. Appearance, Pulse, Grimace, Activity, Respiration." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/design.css" />
+  <link rel="stylesheet" href="apgar.css" />
+  <link rel="manifest" href="../../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-blue">Apgar V. 1953. Public Domain</span>
+        <h1 class="tool-title">APGAR Score Calculator for Newborns</h1>
+        <p class="tool-subtitle">Neonatal assessment at 1 and 5 minutes. Score five components (Appearance, Pulse, Grimace, Activity, Respiration) each 0–2 for a total of 0–10.</p>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- Timepoint toggle -->
+      <div class="tool-card">
+        <h2>Select Timepoint</h2>
+        <div class="timepoint-toggle" role="group" aria-label="APGAR timepoint">
+          <button type="button" class="tp-btn tp-btn-active" id="btn1min" data-tp="1" aria-pressed="true">1-Minute APGAR</button>
+          <button type="button" class="tp-btn" id="btn5min" data-tp="5" aria-pressed="false">5-Minute APGAR</button>
+        </div>
+        <p class="helper" id="tpHelper">Scoring at <strong>1 minute</strong>. Assesses transition from intrauterine to extrauterine life.</p>
+      </div>
+
+      <!-- Scoring form -->
+      <div class="tool-card">
+        <h2>Score Each Component (0–2)</h2>
+
+        <div id="formErrors" class="field-error" role="alert" aria-live="polite" style="display:none"></div>
+
+        <!-- Appearance -->
+        <div class="component-section">
+          <div class="component-header">
+            <span class="component-letter">A</span>
+            <div>
+              <div class="component-name">Appearance <span class="component-hint">(Skin Color)</span></div>
+            </div>
+          </div>
+          <div class="score-row" role="group" aria-label="Appearance score">
+            <label class="score-opt"><input type="radio" name="appearance" value="0" /><span class="score-num">0</span><span class="score-desc">Blue/pale all over</span></label>
+            <label class="score-opt"><input type="radio" name="appearance" value="1" /><span class="score-num">1</span><span class="score-desc">Blue extremities, pink body</span></label>
+            <label class="score-opt"><input type="radio" name="appearance" value="2" /><span class="score-num">2</span><span class="score-desc">Pink all over</span></label>
+          </div>
+        </div>
+
+        <!-- Pulse -->
+        <div class="component-section">
+          <div class="component-header">
+            <span class="component-letter">P</span>
+            <div>
+              <div class="component-name">Pulse <span class="component-hint">(Heart Rate)</span></div>
+            </div>
+          </div>
+          <div class="score-row" role="group" aria-label="Pulse score">
+            <label class="score-opt"><input type="radio" name="pulse" value="0" /><span class="score-num">0</span><span class="score-desc">Absent</span></label>
+            <label class="score-opt"><input type="radio" name="pulse" value="1" /><span class="score-num">1</span><span class="score-desc">&lt;100 bpm</span></label>
+            <label class="score-opt"><input type="radio" name="pulse" value="2" /><span class="score-num">2</span><span class="score-desc">&ge;100 bpm</span></label>
+          </div>
+        </div>
+
+        <!-- Grimace -->
+        <div class="component-section">
+          <div class="component-header">
+            <span class="component-letter">G</span>
+            <div>
+              <div class="component-name">Grimace <span class="component-hint">(Reflex Irritability)</span></div>
+            </div>
+          </div>
+          <div class="score-row" role="group" aria-label="Grimace score">
+            <label class="score-opt"><input type="radio" name="grimace" value="0" /><span class="score-num">0</span><span class="score-desc">No response to stimulation</span></label>
+            <label class="score-opt"><input type="radio" name="grimace" value="1" /><span class="score-num">1</span><span class="score-desc">Grimace / feeble cry</span></label>
+            <label class="score-opt"><input type="radio" name="grimace" value="2" /><span class="score-num">2</span><span class="score-desc">Vigorous cry / cough / sneeze</span></label>
+          </div>
+        </div>
+
+        <!-- Activity -->
+        <div class="component-section">
+          <div class="component-header">
+            <span class="component-letter">A</span>
+            <div>
+              <div class="component-name">Activity <span class="component-hint">(Muscle Tone)</span></div>
+            </div>
+          </div>
+          <div class="score-row" role="group" aria-label="Activity score">
+            <label class="score-opt"><input type="radio" name="activity" value="0" /><span class="score-num">0</span><span class="score-desc">Limp / no tone</span></label>
+            <label class="score-opt"><input type="radio" name="activity" value="1" /><span class="score-num">1</span><span class="score-desc">Some flexion of extremities</span></label>
+            <label class="score-opt"><input type="radio" name="activity" value="2" /><span class="score-num">2</span><span class="score-desc">Active motion / well flexed</span></label>
+          </div>
+        </div>
+
+        <!-- Respiration -->
+        <div class="component-section">
+          <div class="component-header">
+            <span class="component-letter">R</span>
+            <div>
+              <div class="component-name">Respiration <span class="component-hint">(Breathing Effort)</span></div>
+            </div>
+          </div>
+          <div class="score-row" role="group" aria-label="Respiration score">
+            <label class="score-opt"><input type="radio" name="respiration" value="0" /><span class="score-num">0</span><span class="score-desc">Absent</span></label>
+            <label class="score-opt"><input type="radio" name="respiration" value="1" /><span class="score-num">1</span><span class="score-desc">Slow / irregular / weak cry</span></label>
+            <label class="score-opt"><input type="radio" name="respiration" value="2" /><span class="score-num">2</span><span class="score-desc">Strong cry / regular</span></label>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:var(--s-5)">
+          <button class="btn btn-primary" id="calcBtn">Calculate</button>
+          <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Results card -->
+      <div class="tool-card" id="resultsCard" style="display:none" role="status" aria-live="polite">
+        <div id="staleNotice" class="stale-notice" hidden>Inputs changed. Recalculate to update these results.</div>
+        <h2>APGAR Score Result. <span id="resultTimepoint"></span></h2>
+
+        <div id="riskBanner" class="risk-banner"></div>
+
+        <div class="result-grid" id="resultsGrid"></div>
+
+        <div class="component-breakdown" id="componentBreakdown"></div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-secondary" id="downloadPdfBtn" hidden>Download PDF</button>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data never leaves this device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions About the APGAR Score</h2>
+
+      <div class="faq-item">
+        <button class="faq-question">What does APGAR stand for and who created it?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p><strong>APGAR</strong> is a mnemonic for the five components: <strong>A</strong>ppearance (skin color), <strong>P</strong>ulse (heart rate), <strong>G</strong>rimace (reflex irritability), <strong>A</strong>ctivity (muscle tone), and <strong>R</strong>espiration (breathing effort). It was developed by Dr. Virginia Apgar, an anesthesiologist at Columbia University, and first described in 1953. The acronym was created later to make the components easier to remember.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">When is the APGAR score assessed and what do the timepoints mean?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The APGAR score is routinely assessed at <strong>1 minute</strong> and <strong>5 minutes</strong> after birth. The <strong>1-minute APGAR</strong> reflects the neonate's response to the birthing process and the need for immediate resuscitation. The <strong>5-minute APGAR</strong> reflects the effectiveness of any resuscitative efforts and the baby's adaptation to extrauterine life. If the 5-minute score is &lt;7, additional APGAR scores are obtained at 10, 15, and 20 minutes.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">How is the APGAR score interpreted?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>Each of the five components is scored 0, 1, or 2, giving a total of <strong>0–10</strong>:</p>
+          <ul>
+            <li><strong>7–10 (Normal):</strong> Good transition. Most newborns score 7–9 at 1 minute; a perfect 10 is uncommon due to acrocyanosis (blue extremities).</li>
+            <li><strong>4–6 (Moderately Depressed):</strong> The baby requires some stimulation or assistance. Supplemental oxygen, positive pressure ventilation, or other support may be needed.</li>
+            <li><strong>0–3 (Severely Depressed):</strong> Immediate resuscitation is required. This typically means cardiac compressions, ventilation, or emergency medications.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Does a low APGAR score predict long-term outcomes?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The APGAR score was designed to <strong>guide immediate neonatal resuscitation</strong>, not to predict long-term neurological outcomes. A low 1-minute APGAR score does not reliably predict long-term developmental outcomes. The 5-minute score has some correlation with neonatal mortality and neurological morbidity, but is not a reliable predictor of individual neurodevelopmental outcomes. Per the AAP/ACOG Committee Opinion (2015), the APGAR score should not be used alone to diagnose hypoxic-ischemic encephalopathy or to predict neurologic outcome.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">What factors can affect the APGAR score other than asphyxia?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>Several factors unrelated to asphyxia can lower the APGAR score, including prematurity (preterm infants have lower tone and may have depressed reflexes), maternal analgesics or sedatives, congenital neuromuscular disorders, infection, and maternal magnesium therapy. Inter-observer variability in scoring is also a recognized limitation. The APGAR score should always be interpreted in the clinical context.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="related-tools-placeholder"></div>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p>Reference: <a href="https://publications.aap.org/pediatrics/article/117/4/1444/60940/" target="_blank" rel="noopener">AAP/ACOG. The Apgar Score. Pediatrics 2006;117(4):1444-1447</a> &middot; Original description: Apgar V. A proposal for a new method of evaluation of the newborn infant. Curr Res Anesth Analg 1953;32(4):260-267.</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols.</p>
+      <p class="footer-legal-links"><a href="/guides/">Clinical Guides</a> <span aria-hidden="true">|</span> <a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+      <p class="footer-disclaimer-short">Not medical advice. Always consult a qualified healthcare provider.</p>
+    </div>
+  </footer>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does APGAR stand for and who created it?","acceptedAnswer":{"@type":"Answer","text":"APGAR is a mnemonic for Appearance (skin color), Pulse (heart rate), Grimace (reflex irritability), Activity (muscle tone), and Respiration. Developed by Dr. Virginia Apgar in 1953, it is the standard neonatal assessment tool used worldwide."}},{"@type":"Question","name":"When is the APGAR score assessed?","acceptedAnswer":{"@type":"Answer","text":"The APGAR score is assessed at 1 minute and 5 minutes after birth. The 1-minute score guides immediate resuscitation; the 5-minute score reflects adaptation. If the 5-minute score is <7, additional assessments at 10, 15, and 20 minutes are obtained."}},{"@type":"Question","name":"How is the APGAR score interpreted?","acceptedAnswer":{"@type":"Answer","text":"7-10: Normal transition. 4-6: Moderately depressed, some assistance may be needed. 0-3: Severely depressed, immediate resuscitation required."}},{"@type":"Question","name":"Does a low APGAR score predict long-term outcomes?","acceptedAnswer":{"@type":"Answer","text":"The APGAR score guides immediate resuscitation and is not a reliable predictor of long-term neurological outcomes. Per AAP/ACOG 2015, the APGAR score alone should not diagnose hypoxic-ischemic encephalopathy."}},{"@type":"Question","name":"What factors can affect the APGAR score other than asphyxia?","acceptedAnswer":{"@type":"Answer","text":"Prematurity, maternal analgesics, congenital neuromuscular disorders, infection, and maternal magnesium therapy can all lower the APGAR score independent of asphyxia."}}]}
+  </script>
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://tinyhumanmd.com/calculators/"},{"@type":"ListItem","position":3,"name":"APGAR Score","item":"https://tinyhumanmd.com/calculators/apgar/"}]}
+  </script>
+  <!-- Structured Data: MedicalWebPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MedicalWebPage","name":"APGAR Score Calculator. Newborn Assessment at 1 and 5 Minutes","description":"Neonatal APGAR score calculator at 1 and 5 minutes. Five components: Appearance, Pulse, Grimace, Activity, Respiration. Interpretation bands: normal (7-10), moderately depressed (4-6), severely depressed (0-3).","url":"https://tinyhumanmd.com/calculators/apgar/","inLanguage":"en-US","isAccessibleForFree":true,"about":[{"@type":"MedicalCondition","name":"Neonatal Depression","dateModified":"2026-06-15"},{"@type":"MedicalCondition","name":"Neonatal Assessment"},{"@type":"MedicalCondition","name":"Birth Asphyxia"}],"specialty":{"@type":"MedicalSpecialty","name":"Neonatology"}}
+  </script>
+
+  <script src="../../shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../../shared/nav.js"></script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../../shared/analytics-config.js"></script>
+  <script src="../../shared/analytics.js"></script>
+  <script src="../../shared/seo.js"></script>
+  <script src="../../shared/pdf.js"></script>
+  <script src="apgar.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

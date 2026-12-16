@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Pediatric Blood Pressure Percentile Calculator | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/bp-pediatric/" />
+  <meta name="description" content="Classify blood pressure in children by age, sex and height as normal, elevated, Stage 1 or Stage 2 hypertension per AAP 2017. Free, works offline." />
+  <meta name="keywords" content="pediatric blood pressure, hypertension staging, BP percentile, AAP 2017, children blood pressure, pediatric hypertension, blood pressure classification, Flynn 2017" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/bp-pediatric/" />
+  <meta property="og:title" content="Pediatric Blood Pressure Percentile Calculator | TinyHumanMD" />
+  <meta property="og:description" content="AAP 2017 pediatric blood pressure percentile with hypertension classification: normal, elevated, Stage 1, Stage 2." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pediatric Blood Pressure Percentile Calculator | TinyHumanMD" />
+  <meta name="twitter:description" content="Classify pediatric blood pressure per AAP 2017 guidelines using age, sex, and height." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/design.css" />
+  <link rel="stylesheet" href="bp-pediatric.css" />
+  <link rel="manifest" href="../../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-blue">AAP 2017. Flynn et al.</span>
+        <h1 class="tool-title">Pediatric Blood Pressure Percentile Calculator</h1>
+        <p class="tool-subtitle">Classify blood pressure as normal, elevated, Stage 1, or Stage 2 hypertension using AAP 2017 normative tables (ages 1–17).</p>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- Approximate model callout -->
+      <div class="approx-callout" role="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <div>
+          <strong>Height-50th percentile model:</strong> This calculator uses the 50th height percentile column from AAP 2017 Tables 6 &amp; 7. Thresholds for other height percentiles (5th–95th) differ slightly. If your patient is significantly above or below average height for their age, refer to the full published tables for the most accurate classification.
+          <a href="https://pediatrics.aappublications.org/content/140/3/e20171904" target="_blank" rel="noopener">Full AAP 2017 guideline →</a>
+        </div>
+      </div>
+
+      <!-- Input form -->
+      <div class="tool-card">
+        <h2>Patient Information</h2>
+
+        <div id="formErrors" class="field-error" role="alert" aria-live="polite" style="display:none"></div>
+
+        <!-- Sex -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Biological Sex</label>
+            <div class="sex-toggle" role="group" aria-label="Select sex">
+              <button type="button" class="sex-btn sex-btn-active" id="sexMaleBtn" data-sex="M" aria-pressed="true">Male</button>
+              <button type="button" class="sex-btn" id="sexFemaleBtn" data-sex="F" aria-pressed="false">Female</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Age -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ageInput">Age (years, 1–17)</label>
+            <input type="number" id="ageInput" class="form-control" inputmode="numeric" min="1" max="17" step="1" placeholder="e.g. 8" />
+          </div>
+          <!-- Height -->
+          <div class="form-group">
+            <label for="heightInput">Height (cm)</label>
+            <input type="number" id="heightInput" class="form-control" inputmode="decimal" min="50" max="220" step="0.1" placeholder="e.g. 128" />
+          </div>
+        </div>
+
+        <!-- Blood Pressure -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sbpInput">Systolic BP (mmHg)</label>
+            <input type="number" id="sbpInput" class="form-control" inputmode="numeric" min="40" max="250" step="1" placeholder="e.g. 110" />
+          </div>
+          <div class="form-group">
+            <label for="dbpInput">Diastolic BP (mmHg)</label>
+            <input type="number" id="dbpInput" class="form-control" inputmode="numeric" min="20" max="180" step="1" placeholder="e.g. 70" />
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:var(--s-5)">
+          <button class="btn btn-primary" id="calcBtn">Calculate</button>
+          <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Results card -->
+      <div class="tool-card" id="resultsCard" style="display:none" role="status" aria-live="polite">
+        <div id="staleNotice" class="stale-notice" hidden>Inputs changed. Recalculate to update these results.</div>
+        <h2>Blood Pressure Assessment</h2>
+        <div id="riskBanner" class="risk-banner"></div>
+        <div class="result-grid" id="resultsGrid"></div>
+        <div class="bp-detail" id="bpDetail"></div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-secondary" id="downloadPdfBtn" hidden>Download PDF</button>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data never leaves this device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions About Pediatric Hypertension</h2>
+
+      <div class="faq-item">
+        <button class="faq-question">How is pediatric hypertension classified per AAP 2017?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The AAP 2017 guideline defines four BP categories for children 1–17 years:</p>
+          <ul>
+            <li><strong>Normal:</strong> SBP and DBP &lt;90th percentile</li>
+            <li><strong>Elevated BP:</strong> SBP or DBP ≥90th but &lt;95th percentile, OR SBP ≥120/&lt;80 mmHg in adolescents (regardless of percentile)</li>
+            <li><strong>Stage 1 Hypertension:</strong> SBP or DBP ≥95th percentile to &lt;95th+12 mmHg</li>
+            <li><strong>Stage 2 Hypertension:</strong> SBP or DBP ≥95th+12 mmHg OR SBP ≥140 mmHg OR DBP ≥90 mmHg in adolescents</li>
+          </ul>
+          <p>Classification is based on the <em>higher</em> of the two values (SBP or DBP).</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Why does height matter for pediatric BP classification?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>Normal BP increases with both age and height in children. Taller children normally have higher blood pressures than shorter children of the same age. The AAP 2017 tables provide BP percentiles at 7 height percentiles (5th, 10th, 25th, 50th, 75th, 90th, 95th) for each age and sex.</p>
+          <p>This calculator uses the 50th height percentile thresholds. A child at the 95th height percentile will have slightly higher normal thresholds; a child at the 5th height percentile will have slightly lower thresholds. For the most accurate classification, use the full published tables when height is significantly above or below average.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">How many readings are needed to diagnose hypertension?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>Hypertension in children requires <strong>elevated BP on 3 or more separate occasions</strong> before diagnosis. A single elevated reading triggers repeat measurement and follow-up, not immediate diagnosis. The AAP 2017 guideline recommends:</p>
+          <ul>
+            <li>Elevated BP (90th–95th %ile): Re-measure at next 1–2 visits</li>
+            <li>Stage 1 HTN confirmed: Evaluate within 1–4 weeks; consider referral</li>
+            <li>Stage 2 HTN: Prompt evaluation and treatment; refer within 1 week (or sooner if symptomatic)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">What is the correct technique for measuring blood pressure in children?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>Accurate measurement requires: (1) proper cuff size. Bladder length should be 80–100% of arm circumference, bladder width 40%; (2) child seated quietly for 5 minutes; (3) right arm at heart level; (4) auscultatory technique preferred for diagnosis. Oscillometric devices are acceptable for screening but elevated values must be confirmed by auscultation. Average of 2–3 readings on the same arm.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">When should secondary causes of hypertension be evaluated?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>Secondary hypertension is more common in children than adults. Evaluate for secondary causes when: BP is Stage 2, child is &lt;6 years, there is no family history of essential HTN, body weight does not explain the elevation, or there are signs/symptoms suggesting secondary cause (hematuria, proteinuria, abdominal bruit, virilization, moon facies).</p>
+          <p>Common secondary causes: renal parenchymal disease (most common), renovascular disease, coarctation of the aorta, endocrine causes (hyperthyroidism, Cushing syndrome, primary aldosteronism).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="related-tools-placeholder"></div>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p>Reference: <a href="https://pediatrics.aappublications.org/content/140/3/e20171904" target="_blank" rel="noopener">Flynn JT et al. Clinical Practice Guideline for Screening and Management of High Blood Pressure in Children and Adolescents. Pediatrics 2017;140(3):e20171904</a>.</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols. This calculator uses the 50th height percentile column only. See full AAP 2017 tables for other height percentiles.</p>
+      <p class="footer-legal-links"><a href="/guides/">Clinical Guides</a> <span aria-hidden="true">|</span> <a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+      <p class="footer-disclaimer-short">Not medical advice. Always consult a qualified healthcare provider.</p>
+    </div>
+  </footer>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is pediatric hypertension classified per AAP 2017?","acceptedAnswer":{"@type":"Answer","text":"AAP 2017 defines four categories: Normal (<90th %ile), Elevated BP (90–95th %ile or ≥120/80 in adolescents), Stage 1 HTN (95th to 95th+12), Stage 2 HTN (≥95th+12 or ≥140/90 in adolescents). Based on the higher of SBP or DBP."}},{"@type":"Question","name":"Why does height matter for pediatric BP classification?","acceptedAnswer":{"@type":"Answer","text":"Normal BP increases with height in children. The AAP 2017 tables provide percentiles at 7 height levels (5th–95th). This calculator uses the 50th height percentile. Taller children have slightly higher normal thresholds."}},{"@type":"Question","name":"How many readings are needed to diagnose hypertension?","acceptedAnswer":{"@type":"Answer","text":"Hypertension requires elevated BP on 3 or more separate occasions. A single elevated reading triggers follow-up. Stage 2 HTN warrants prompt evaluation within 1 week."}},{"@type":"Question","name":"What is correct technique for measuring BP in children?","acceptedAnswer":{"@type":"Answer","text":"Proper cuff size (bladder 80-100% of arm circumference), child seated 5 min, right arm at heart level, auscultatory technique for diagnosis. Average of 2-3 readings."}},{"@type":"Question","name":"When should secondary hypertension be evaluated?","acceptedAnswer":{"@type":"Answer","text":"Evaluate for secondary causes with Stage 2 BP, age <6 years, no family history of essential HTN, or signs suggesting secondary cause. Most common secondary cause: renal parenchymal disease."}}]}
+  </script>
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://tinyhumanmd.com/calculators/"},{"@type":"ListItem","position":3,"name":"Pediatric BP Percentile","item":"https://tinyhumanmd.com/calculators/bp-pediatric/"}]}
+  </script>
+  <!-- Structured Data: MedicalWebPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MedicalWebPage","name":"Pediatric Blood Pressure Percentile and Hypertension Staging Calculator","description":"AAP 2017 pediatric blood pressure percentile calculator. Classify BP as normal, elevated, Stage 1, or Stage 2 hypertension using age, sex, and height. Flynn et al. Pediatrics 2017.","url":"https://tinyhumanmd.com/calculators/bp-pediatric/","inLanguage":"en-US","isAccessibleForFree":true,"about":[{"@type":"MedicalCondition","name":"Pediatric Hypertension","dateModified":"2026-06-15"},{"@type":"MedicalCondition","name":"High Blood Pressure in Children"}],"specialty":{"@type":"MedicalSpecialty","name":"Pediatrics"}}
+  </script>
+
+  <script src="../../shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../../shared/nav.js"></script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../../shared/analytics-config.js"></script>
+  <script src="../../shared/analytics.js"></script>
+  <script src="../../shared/seo.js"></script>
+  <script src="../../shared/pdf.js"></script>
+  <script src="bp-pediatric.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Epinephrine Dose &amp; Broselow Tape Calculator | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/anaphylaxis/" />
+  <meta name="description" content="Calculate IM epinephrine 0.01 mg/kg and auto-injector strength for pediatric anaphylaxis, with Broselow length-to-weight estimation. Free, works offline." />
+  <meta name="keywords" content="anaphylaxis calculator, epinephrine dose, EpiPen, Auvi-Q, auto-injector, anaphylaxis treatment, Broselow tape, pediatric weight estimation, length to weight, IM injection, emergency medicine, anaphylactic shock, allergic reaction, pediatric dosing" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/anaphylaxis/" />
+  <meta property="og:title" content="Epinephrine Dose &amp; Broselow Tape Calculator | TinyHumanMD" />
+  <meta property="og:description" content="Free epinephrine dosing and Broselow length-to-weight calculator for anaphylaxis. Calculate auto-injector size and pediatric weight estimation." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Epinephrine Dose &amp; Broselow Tape Calculator | TinyHumanMD" />
+  <meta name="twitter:description" content="Calculate IM epinephrine 0.01 mg/kg dose and Broselow estimated weight. Offline tool." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/design.css" />
+  <link rel="stylesheet" href="anaphylaxis.css" />
+  <link rel="manifest" href="../../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-red">AAP/ACAAI</span>
+        <h1 class="tool-title">Pediatric Epinephrine Dose and Broselow Calculator</h1>
+        <p class="tool-subtitle">Calculate IM epinephrine dosing (0.01 mg/kg) and estimate pediatric weight by length using the Broselow method.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Mode Selector -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="epinephrine">Epinephrine Dose</button>
+        <button class="mode-tab" data-mode="broselow">Broselow Length-to-Weight</button>
+      </div>
+
+      <!-- MODE A: Epinephrine by Weight -->
+      <div class="tool-card mode-panel" id="mode-epinephrine">
+        <h2>Epinephrine IM Dosing by Weight</h2>
+        <p style="font-size:var(--text-sm);color:var(--c-text-secondary);margin-bottom:var(--s-4)">
+          Dose: 0.01 mg/kg IM of 1:1000 (= 1 mg/ml) epinephrine. Repeat every 5–15 min if no improvement.
+        </p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" id="weight" inputmode="decimal" step="0.5" placeholder="e.g. 25" min="1" max="150" />
+            <span class="helper">1–150 kg</span>
+            <div id="weightError" role="alert" aria-live="polite" class="error-inline"></div>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:var(--s-6)">
+          <button class="btn btn-primary" id="calcEpiBtn">Calculate Dose</button>
+          <button class="btn btn-secondary" id="clearEpiBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- MODE B: Broselow -->
+      <div class="tool-card mode-panel" id="mode-broselow" style="display:none">
+        <h2>Broselow Length-to-Weight Estimation</h2>
+        <p style="font-size:var(--text-sm);color:var(--c-text-secondary);margin-bottom:var(--s-4)">
+          Enter child's length/height in cm to estimate weight and recommended epinephrine auto-injector size.
+        </p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="length">Length/Height (cm)</label>
+            <input type="number" id="length" inputmode="decimal" step="0.1" placeholder="e.g. 110" min="50" max="155" />
+            <span class="helper">50–155 cm</span>
+            <div id="lengthError" role="alert" aria-live="polite" class="error-inline"></div>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:var(--s-6)">
+          <button class="btn btn-primary" id="calcBroBtn">Calculate Weight</button>
+          <button class="btn btn-secondary" id="clearBroBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="tool-card" id="resultsCard" style="display:none" role="status" aria-live="polite">
+        <div id="staleNotice" class="stale-notice" hidden>Inputs changed. Recalculate to update these results.</div>
+        <h2>Results</h2>
+        <div id="riskBanner" class="risk-banner"></div>
+        <div class="result-grid" id="resultsGrid"></div>
+        <div class="result-note" id="resultNote" style="margin-top:var(--s-4);font-size:var(--text-sm);color:var(--c-text-secondary)"></div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-secondary" id="downloadPdfBtn" hidden>Download PDF</button>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data never leaves this device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions About Anaphylaxis & Epinephrine</h2>
+
+      <div class="faq-item"><button class="faq-question">What is anaphylaxis and how is it treated?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>Anaphylaxis</strong> is a rapid, systemic hypersensitivity reaction characterized by sudden onset of urticaria/angioedema, respiratory distress, hypotension, GI symptoms, or loss of consciousness. Common triggers include foods, medications, insect venom, and latex.</p><p><strong>First-line treatment</strong> is immediate IM epinephrine 0.01 mg/kg of 1:1000 solution (max single dose 0.5 mg adult, often capped at 0.3 mg for children), repeated every 5–15 minutes if no improvement. Lay patient supine with legs elevated, establish IV access, give antihistamines and corticosteroids, and observe for biphasic reaction (monitor ≥4–8 hours).</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">Why is epinephrine 0.01 mg/kg the standard dose?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The 0.01 mg/kg (0.01 ml/kg of 1:1000) IM dose is supported by evidence from anaphylaxis registry data and consensus guidelines (Sicherer & Simons, Pediatrics 2017). This dose reliably reverses hypotension, urticaria, and airway symptoms in most cases. Higher doses increase risk of arrhythmia; lower doses may be inadequate.</p><p>The maximum single adult dose is capped at 0.5 mg per ACAAI/AAAAI guidelines. Many pediatric sources recommend capping children at 0.3 mg, though the 0.01 mg/kg calculation often produces lower values in younger children.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">Which auto-injector size should I use?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>Auto-injector selection depends on weight and the 0.01 mg/kg target dose:</p><ul><li><strong>&lt;7.5 kg:</strong> Ampule preferred; auto-injectors deliver fixed doses that may exceed 0.01 mg/kg target.</li><li><strong>7.5–14 kg:</strong> 0.1 mg auto-injector (Auvi-Q 0.1 mg or generic equivalent) or use ampule with syringe.</li><li><strong>15–29 kg:</strong> 0.15 mg auto-injector (EpiPen Jr, Auvi-Q 0.15 mg).</li><li><strong>≥30 kg:</strong> 0.3 mg auto-injector (EpiPen, Auvi-Q 0.3 mg).</li></ul><p>These are US labeling guidelines. Repeat IM injection every 5–15 min if symptoms persist.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What is the Broselow tape and how accurate is it?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>The <strong>Broselow tape</strong> (Lubitz et al., Ann Emerg Med 1988) is a color-coded length-to-weight estimation tool that divides children into 10 zones (Grey, Pink, Red, Purple, Yellow, White, Blue, Orange, Green, Green-extension). Each zone has an estimated weight range.</p><p>The tape is useful in emergency settings when weight is unknown. <strong>Important limitation:</strong> Broselow underestimates weight in older and obese children. Always use measured weight when available. Accuracy is ±10% in about 80% of children but can be off by 20%+ in outliers.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">Can epinephrine be given subcutaneously or intravenously for anaphylaxis?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>IM is first-line.</strong> The IM route (vastus lateralis or deltoid) is preferred because it reliably achieves therapeutic levels faster than subcutaneous (SQ). SQ is slower and not recommended for anaphylaxis.</p><p><strong>IV epinephrine</strong> (as infusion, NOT bolus in anaphylaxis) is reserved for refractory hypotensive shock and requires ICU monitoring due to risk of arrhythmia. For anaphylaxis in the ED or pre-hospital setting, always use IM first.</p></div></div>
+
+      <div class="faq-item"><button class="faq-question">What should I do after administering epinephrine?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p>After IM epinephrine, take these steps:</p><ul><li><strong>Lay supine</strong> with legs elevated (unless vomiting or respiratory distress) to maintain cerebral perfusion.</li><li><strong>Assess response</strong> in 5–15 minutes. If symptoms persist or worsen, repeat IM epinephrine.</li><li><strong>Establish IV access</strong> and give 0.5 L bolus (children: 20 ml/kg NS) for hypotension.</li><li><strong>Give H1/H2 blockers</strong> (diphenhydramine 1 mg/kg, ranitidine if IV available) and corticosteroids (methylprednisolone 1–2 mg/kg or equivalent).</li><li><strong>Observe ≥4–8 hours</strong> in ED for biphasic reaction (recurrence of symptoms 1–72 hours after initial onset, seen in ~1% of cases).</li><li><strong>Discharge with auto-injectors</strong> and emergency action plan, including trigger avoidance.</li></ul></div></div>
+
+      <div class="faq-item"><button class="faq-question">What is biphasic anaphylaxis?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="faq-answer"><p><strong>Biphasic anaphylaxis</strong> is recurrence of anaphylaxis symptoms (commonly respiratory distress, hypotension, or urticaria) that develops 1–72 hours (median ~10 hours) after the initial episode, even after successful epinephrine treatment.</p><p>Risk factors include severe initial reaction, delayed epinephrine administration, or lack of adjunctive therapy. Management includes continued observation in hospital, repeat epinephrine if recurrence, and IV access maintained throughout.</p></div></div>
+    </div>
+  </section>
+
+  <div id="related-tools-placeholder"></div>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p>Based on <a href="https://publications.aap.org/pediatrics/article/139/3/e20164006" target="_blank" rel="noopener">Sicherer SH, Simons FER. Epinephrine for first-aid management of anaphylaxis. Pediatrics 2017;139(3):e20164006</a> and Broselow tape methodology (Lubitz DS, Seidel JS, et al. Ann Emerg Med 1988;17(6):576-581).</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols.</p>
+      <p class="footer-legal-links"><a href="/guides/">Clinical Guides</a> <span aria-hidden="true">|</span> <a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+      <p class="footer-disclaimer-short">Not medical advice. Always consult a qualified healthcare provider.</p>
+    </div>
+  </footer>
+
+  <!-- Structured Data: FAQ Schema -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is anaphylaxis and how is it treated?","acceptedAnswer":{"@type":"Answer","text":"Anaphylaxis is a rapid systemic hypersensitivity reaction. First-line treatment is immediate IM epinephrine 0.01 mg/kg of 1:1000 solution, repeated every 5-15 minutes if needed."}},{"@type":"Question","name":"Why is epinephrine 0.01 mg/kg the standard dose?","acceptedAnswer":{"@type":"Answer","text":"This dose is supported by evidence from anaphylaxis registries and consensus guidelines. It reliably reverses hypotension, urticaria, and airway symptoms."}},{"@type":"Question","name":"Which auto-injector size should I use?","acceptedAnswer":{"@type":"Answer","text":"Choice depends on weight: <7.5 kg use ampule, 7.5-14 kg use 0.1 mg, 15-29 kg use 0.15 mg, ≥30 kg use 0.3 mg auto-injector."}},{"@type":"Question","name":"What is the Broselow tape and how accurate is it?","acceptedAnswer":{"@type":"Answer","text":"The Broselow tape is a color-coded length-to-weight estimation tool. It is accurate to ±10% in 80% of children but underestimates in older obese children. Use measured weight when available."}},{"@type":"Question","name":"Can epinephrine be given subcutaneously or intravenously for anaphylaxis?","acceptedAnswer":{"@type":"Answer","text":"IM is first-line. SQ is slower and not recommended. IV epinephrine is reserved for refractory hypotensive shock in ICU settings."}},{"@type":"Question","name":"What should I do after administering epinephrine?","acceptedAnswer":{"@type":"Answer","text":"Lay supine with legs elevated, assess response in 5-15 minutes, establish IV access, give antihistamines and corticosteroids, and observe ≥4-8 hours for biphasic reaction."}},{"@type":"Question","name":"What is biphasic anaphylaxis?","acceptedAnswer":{"@type":"Answer","text":"Biphasic anaphylaxis is recurrence of symptoms 1-72 hours after initial episode. Risk factors include severe initial reaction and delayed epinephrine."}}]}
+  </script>
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"Anaphylaxis Calculator","item":"https://tinyhumanmd.com/calculators/anaphylaxis/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MedicalWebPage","name":"Anaphylaxis: Epinephrine + Broselow Calculator","description":"Free epinephrine dosing and Broselow length-to-weight calculator for anaphylaxis management. Calculate IM epinephrine 0.01 mg/kg dose and auto-injector recommendations.","url":"https://tinyhumanmd.com/calculators/anaphylaxis/","inLanguage":"en-US","isAccessibleForFree":true,"about":[{"@type":"MedicalCondition","name":"Anaphylaxis","dateModified":"2026-06-15"},{"@type":"MedicalCondition","name":"Allergic Reaction"},{"@type":"MedicalCondition","name":"Anaphylactic Shock"}],"specialty":{"@type":"MedicalSpecialty","name":"Emergency Medicine"}}
+  </script>
+
+  <script src="../../shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../../shared/nav.js"></script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../../shared/analytics-config.js"></script>
+  <script src="../../shared/analytics.js"></script>
+  <script src="../../shared/seo.js"></script>
+  <script src="../../shared/pdf.js"></script>
+  <script src="anaphylaxis.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

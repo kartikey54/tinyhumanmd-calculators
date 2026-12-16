@@ -1,0 +1,151 @@
+/* Strep Calculator - Page-specific styles */
+
+.radio-group {
+  display: flex;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  transition: background var(--dur) var(--ease);
+}
+
+.radio-label:hover {
+  background: var(--c-border-light);
+}
+
+.radio-label input {
+  cursor: pointer;
+}
+
+.score-display {
+  margin-bottom: var(--s-4);
+  text-align: center;
+}
+
+.score-box {
+  display: inline-block;
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--r-md);
+  background: var(--c-bg-secondary);
+  border: 2px solid var(--c-border);
+}
+
+.score-value {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--c-primary);
+}
+
+.score-label {
+  font-size: var(--text-sm);
+  color: var(--c-text-secondary);
+  margin-top: var(--s-2);
+}
+
+.risk-banner {
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+  font-size: var(--text-base);
+  font-weight: 600;
+  margin-bottom: var(--s-4);
+  text-align: center;
+}
+
+.banner-percent {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  opacity: 0.85;
+  margin-top: var(--s-2);
+}
+
+.risk-banner.level-ok {
+  background: var(--c-green-soft);
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.risk-banner.level-warn {
+  background: var(--c-amber-soft);
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.risk-banner.level-risk-high {
+  background: var(--c-red-soft);
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.idsa-banner {
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-blue-soft);
+  border-left: 4px solid var(--c-primary);
+  border-radius: var(--r-sm);
+  font-size: var(--text-sm);
+  color: var(--c-text-secondary);
+  margin: var(--s-6) 0;
+}
+
+.idsa-banner strong {
+  color: var(--c-text);
+}
+
+@media (max-width: 768px) {
+  .radio-group {
+    flex-direction: column;
+  }
+
+  .score-value {
+    font-size: 2.5rem;
+  }
+
+  .score-box {
+    padding: var(--s-4) var(--s-5);
+  }
+}
+
+/* ── Stale-result guard ───────────────────────────────────────────
+   A rendered result must never sit beside inputs that have changed
+   since it was computed (a dose read next to a stale weight is a
+   patient-safety problem). `.is-stale` dims the card body and the
+   #staleNotice banner tells the clinician to recalculate. */
+#resultsCard.is-stale > *:not(.stale-notice) {
+  opacity: 0.3;
+  filter: grayscale(0.7);
+}
+
+.stale-notice {
+  padding: var(--s-3) var(--s-4);
+  margin-bottom: var(--s-4);
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  border-left: 4px solid #d97706;
+  border-radius: var(--r-md, 8px);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: 600;
+}
+
+/* ── Field error ─────────────────────────────────────────────────
+   Inline validation errors (AGENTS.md: role="alert", never alert()). */
+.field-error {
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-red-soft);
+  border: 1px solid #fecaca;
+  border-radius: var(--r-md);
+  color: #991b1b;
+  font-size: var(--text-sm);
+  margin-bottom: var(--s-4);
+}
+
+.field-error p { margin-bottom: var(--s-1); }
+.field-error p:last-child { margin-bottom: 0; }

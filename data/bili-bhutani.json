@@ -1,0 +1,463 @@
+{
+  "_source": "Bhutani VK, Johnson L, Sivieri EM. Predictive Ability of a Predischarge Hour-specific Serum Bilirubin for Subsequent Significant Hyperbilirubinemia in Healthy Term and Near-term Newborns. Pediatrics. 1999;103(1):6-14. doi:10.1542/peds.103.1.6",
+  "_note": "Hour-specific total serum bilirubin percentile tracks (40th / 75th / 95th), 12-144 h. APPROXIMATE: digitized from Bhutani 1999 Figure 2, which publishes the tracks only as a graph. Risk zones: low = TSB below the 40th percentile; low-intermediate = 40th to <75th; high-intermediate = 75th to <95th; high = at or above the 95th. Screening/percentile designation only - not a treatment threshold. AAP 2022 replaced this nomogram for follow-up decisions (see data/bili-aap2022-followup.json).",
+  "_unit": "mg/dL",
+  "approximate": true,
+  "approximateNote": "Values are a digitization of Bhutani 1999 Figure 2 (the paper contains no numeric table). Treat every value as +/-0.3 mg/dL and label any derived zone as approximate. A TSB within 0.3 mg/dL of a percentile track should be treated as the higher zone.",
+  "toleranceMgDl": 0.3,
+  "_meta": {
+    "dataset": "bhutani-1999-hour-specific-bilirubin-nomogram",
+    "units": "mg/dL total serum bilirubin (TSB); ageHours = postnatal age in hours",
+    "citation": "Bhutani VK, Johnson L, Sivieri EM. Predictive Ability of a Predischarge Hour-specific Serum Bilirubin for Subsequent Significant Hyperbilirubinemia in Healthy Term and Near-term Newborns. Pediatrics. 1999;103(1):6-14. doi:10.1542/peds.103.1.6",
+    "url": "https://publications.aap.org/pediatrics/article-abstract/103/1/6/62066/Predictive-Ability-of-a-Predischarge-Hour-specific",
+    "urls": [
+      "https://publications.aap.org/pediatrics/article-abstract/103/1/6/62066/Predictive-Ability-of-a-Predischarge-Hour-specific",
+      "https://pubmed.ncbi.nlm.nih.gov/9917432/"
+    ],
+    "tableReference": "Figure 2 ('Nomogram for designation of risk in 2840 well newborns at 36 or more weeks' gestational age with birth weight of 2000 g or more or 35 or more weeks' gestational age and birth weight of 2500 g or more based on the hour-specific serum bilirubin values'). The 1999 paper presents the 40th / 75th / 95th percentile tracks ONLY as a graph; it contains no numeric table of the percentile values.",
+    "valuesAreDerived": true,
+    "derivationNote": "DERIVED. Because Bhutani 1999 publishes the nomogram only as Figure 2 (a graph), every TSB value in this file is a digitization of that figure, not a transcription of a published table. Values were taken verbatim from the `riskZone.series` arrays of the open-source Biligram tool (Daniel Rosenberg MD, js/biligram.js, MIT-licensed repo), which digitizes Figure 2 on a 4-hour grid starting at 12 h. Those arrays were then independently validated by this task with a pixel-wise digitization of the printed Figure 2 image; see _meta.accuracyNote.",
+    "valueSourceUrls": [
+      "https://github.com/dmr001/biligram",
+      "https://raw.githubusercontent.com/dmr001/biligram/master/js/biligram.js"
+    ],
+    "figureImageUsedForValidation": "https://med.stanford.edu/newborns/professional-education/jaundice-and-phototherapy/bhutani-nomogram.html (image .../image.img.full.high.png/bhutaninomogram.gif, credited 'AAP 7-04' = the Bhutani nomogram as reproduced in the 2004 AAP hyperbilirubinemia guideline, Fig 2)",
+    "figureEditionNote": "The digitized image is the AAP 2004 guideline's licensed reprint of Bhutani 1999 Figure 2 (image credit 'AAP 7-04'). The reprint carries the same caption and the same three tracks as the 1999 original, so the caption quoted in tableReference is the reprint's.",
+    "gridNote": "The nomogram's percentile tracks begin at 12 h; nothing is defined before 12 h. Values are on a 4-hour grid from 12 h through 144 h inclusive (34 points). The 1999 figure's x-axis ends at 144 h, so no values beyond 144 h are provided.",
+    "truncationNote": "The upstream Biligram riskZone.series arrays run one point further, to 148 h (p95 17.4 / p75 15.3 / p40 13.0). That 35th point is intentionally not shipped because the 1999 figure's x-axis ends at 144 h, so these values are 34-of-35 verbatim from that source. Do not extrapolate past 144 h.",
+    "monotonicityNote": "The tracks are NOT monotonic in age: p95 and p75 fall by 0.1 mg/dL per 4 h step from 124 h to 144 h (p95 17.7 -> 17.3, p75 15.8 -> 15.2) and p40 is flat at 13.2 from 108 h on, which is faithful to the real nomogram (bilirubin peaks about day 4-5, then falls). Consumers must not assume monotonicity.",
+    "accuracyNote": "An independent pixel re-digitization of the figure (2026-09-03) agreed with these values to a maximum absolute difference of 0.12 mg/dL and a mean of 0.036 mg/dL over all 102 points, with zero points differing by more than 0.3. The 0.3 mg/dL tolerance in toleranceMgDl is therefore a conservative reading-error bound for UI labelling, not the measured fidelity.",
+    "riskZones": {
+      "lowRisk": "TSB < 40th percentile",
+      "lowIntermediateRisk": "40th percentile <= TSB < 75th percentile",
+      "highIntermediateRisk": "75th percentile <= TSB < 95th percentile",
+      "highRisk": "TSB >= 95th percentile",
+      "zoneDefinitionSource": "Bhutani 1999, Fig 2 and text: high-risk zone >=95th percentile track; intermediate-risk zone subdivided into upper and lower by the 75th percentile track; low-risk zone below the 40th percentile track."
+    },
+    "populationCaveat": "Nomogram derived from 2840 direct-Coombs-negative healthy term/near-term newborns (median BW 3230 g, median GA 39 wk) who did not receive phototherapy before 60 h. Does not account for gestational age or neurotoxicity risk factors. AAP 2022 explicitly REPLACED this nomogram for follow-up decisions (see aap2022-followup.json); Bhutani zones remain useful only as a descriptive/percentile risk designation.",
+    "gaps": [
+      "No 1-hour or 6-hour resolution is available: the underlying figure supports only a coarse grid, and the 4-hour grid used here is itself the digitizer's choice.",
+      "No numeric confidence interval or SD is published for any percentile track.",
+      "Values before 12 h and after 144 h are null/absent by construction (not defined in Fig 2).",
+      "The 40th/75th/95th tracks in the original figure are hand-smoothed; digitized values carry roughly +/-0.3 mg/dL of reading error (see _meta.accuracyNote).",
+      "Only the 40th / 75th / 95th tracks are published. There is no 50th percentile in this dataset; an interpolated pseudo-50th must not be presented as a percentile.",
+      "Values are stored once, as {age, threshold} rows per percentile, matching the curve convention of data/bili-thresholds.json. The source dataset stored the same 102 numbers three times (ageHoursGrid + rows + seriesByPercentile); that drift surface is not reproduced here."
+    ]
+  },
+  "percentiles": {
+    "p40": [
+      {
+        "age": 12,
+        "threshold": 3.9
+      },
+      {
+        "age": 16,
+        "threshold": 4.3
+      },
+      {
+        "age": 20,
+        "threshold": 4.7
+      },
+      {
+        "age": 24,
+        "threshold": 4.9
+      },
+      {
+        "age": 28,
+        "threshold": 5.5
+      },
+      {
+        "age": 32,
+        "threshold": 6.3
+      },
+      {
+        "age": 36,
+        "threshold": 7.0
+      },
+      {
+        "age": 40,
+        "threshold": 7.8
+      },
+      {
+        "age": 44,
+        "threshold": 8.1
+      },
+      {
+        "age": 48,
+        "threshold": 8.6
+      },
+      {
+        "age": 52,
+        "threshold": 9.0
+      },
+      {
+        "age": 56,
+        "threshold": 9.3
+      },
+      {
+        "age": 60,
+        "threshold": 9.6
+      },
+      {
+        "age": 64,
+        "threshold": 10.2
+      },
+      {
+        "age": 68,
+        "threshold": 10.7
+      },
+      {
+        "age": 72,
+        "threshold": 11.2
+      },
+      {
+        "age": 76,
+        "threshold": 11.3
+      },
+      {
+        "age": 80,
+        "threshold": 11.4
+      },
+      {
+        "age": 84,
+        "threshold": 11.6
+      },
+      {
+        "age": 88,
+        "threshold": 11.8
+      },
+      {
+        "age": 92,
+        "threshold": 12.2
+      },
+      {
+        "age": 96,
+        "threshold": 12.3
+      },
+      {
+        "age": 100,
+        "threshold": 12.5
+      },
+      {
+        "age": 104,
+        "threshold": 12.7
+      },
+      {
+        "age": 108,
+        "threshold": 12.8
+      },
+      {
+        "age": 112,
+        "threshold": 13.0
+      },
+      {
+        "age": 116,
+        "threshold": 13.1
+      },
+      {
+        "age": 120,
+        "threshold": 13.2
+      },
+      {
+        "age": 124,
+        "threshold": 13.2
+      },
+      {
+        "age": 128,
+        "threshold": 13.2
+      },
+      {
+        "age": 132,
+        "threshold": 13.2
+      },
+      {
+        "age": 136,
+        "threshold": 13.2
+      },
+      {
+        "age": 140,
+        "threshold": 13.2
+      },
+      {
+        "age": 144,
+        "threshold": 13.2
+      }
+    ],
+    "p75": [
+      {
+        "age": 12,
+        "threshold": 5.1
+      },
+      {
+        "age": 16,
+        "threshold": 5.5
+      },
+      {
+        "age": 20,
+        "threshold": 5.9
+      },
+      {
+        "age": 24,
+        "threshold": 6.1
+      },
+      {
+        "age": 28,
+        "threshold": 7.0
+      },
+      {
+        "age": 32,
+        "threshold": 8.0
+      },
+      {
+        "age": 36,
+        "threshold": 8.9
+      },
+      {
+        "age": 40,
+        "threshold": 9.9
+      },
+      {
+        "age": 44,
+        "threshold": 10.3
+      },
+      {
+        "age": 48,
+        "threshold": 10.8
+      },
+      {
+        "age": 52,
+        "threshold": 11.3
+      },
+      {
+        "age": 56,
+        "threshold": 12.0
+      },
+      {
+        "age": 60,
+        "threshold": 12.6
+      },
+      {
+        "age": 64,
+        "threshold": 12.9
+      },
+      {
+        "age": 68,
+        "threshold": 13.1
+      },
+      {
+        "age": 72,
+        "threshold": 13.4
+      },
+      {
+        "age": 76,
+        "threshold": 13.8
+      },
+      {
+        "age": 80,
+        "threshold": 14.3
+      },
+      {
+        "age": 84,
+        "threshold": 14.7
+      },
+      {
+        "age": 88,
+        "threshold": 14.7
+      },
+      {
+        "age": 92,
+        "threshold": 15.0
+      },
+      {
+        "age": 96,
+        "threshold": 15.2
+      },
+      {
+        "age": 100,
+        "threshold": 15.3
+      },
+      {
+        "age": 104,
+        "threshold": 15.4
+      },
+      {
+        "age": 108,
+        "threshold": 15.5
+      },
+      {
+        "age": 112,
+        "threshold": 15.6
+      },
+      {
+        "age": 116,
+        "threshold": 15.7
+      },
+      {
+        "age": 120,
+        "threshold": 15.8
+      },
+      {
+        "age": 124,
+        "threshold": 15.7
+      },
+      {
+        "age": 128,
+        "threshold": 15.6
+      },
+      {
+        "age": 132,
+        "threshold": 15.5
+      },
+      {
+        "age": 136,
+        "threshold": 15.4
+      },
+      {
+        "age": 140,
+        "threshold": 15.3
+      },
+      {
+        "age": 144,
+        "threshold": 15.2
+      }
+    ],
+    "p95": [
+      {
+        "age": 12,
+        "threshold": 7.1
+      },
+      {
+        "age": 16,
+        "threshold": 7.2
+      },
+      {
+        "age": 20,
+        "threshold": 7.4
+      },
+      {
+        "age": 24,
+        "threshold": 7.8
+      },
+      {
+        "age": 28,
+        "threshold": 8.9
+      },
+      {
+        "age": 32,
+        "threshold": 10.0
+      },
+      {
+        "age": 36,
+        "threshold": 11.1
+      },
+      {
+        "age": 40,
+        "threshold": 12.2
+      },
+      {
+        "age": 44,
+        "threshold": 12.5
+      },
+      {
+        "age": 48,
+        "threshold": 13.2
+      },
+      {
+        "age": 52,
+        "threshold": 13.8
+      },
+      {
+        "age": 56,
+        "threshold": 14.4
+      },
+      {
+        "age": 60,
+        "threshold": 15.2
+      },
+      {
+        "age": 64,
+        "threshold": 15.4
+      },
+      {
+        "age": 68,
+        "threshold": 15.6
+      },
+      {
+        "age": 72,
+        "threshold": 15.9
+      },
+      {
+        "age": 76,
+        "threshold": 16.2
+      },
+      {
+        "age": 80,
+        "threshold": 16.4
+      },
+      {
+        "age": 84,
+        "threshold": 16.7
+      },
+      {
+        "age": 88,
+        "threshold": 17.0
+      },
+      {
+        "age": 92,
+        "threshold": 17.2
+      },
+      {
+        "age": 96,
+        "threshold": 17.4
+      },
+      {
+        "age": 100,
+        "threshold": 17.4
+      },
+      {
+        "age": 104,
+        "threshold": 17.5
+      },
+      {
+        "age": 108,
+        "threshold": 17.5
+      },
+      {
+        "age": 112,
+        "threshold": 17.5
+      },
+      {
+        "age": 116,
+        "threshold": 17.6
+      },
+      {
+        "age": 120,
+        "threshold": 17.7
+      },
+      {
+        "age": 124,
+        "threshold": 17.6
+      },
+      {
+        "age": 128,
+        "threshold": 17.5
+      },
+      {
+        "age": 132,
+        "threshold": 17.4
+      },
+      {
+        "age": 136,
+        "threshold": 17.4
+      },
+      {
+        "age": 140,
+        "threshold": 17.3
+      },
+      {
+        "age": 144,
+        "threshold": 17.3
+      }
+    ]
+  }
+}

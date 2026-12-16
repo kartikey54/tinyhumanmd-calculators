@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Neonatal Early-Onset Sepsis (EOS) Calculator | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/eos/" />
+  <meta name="description" content="Approximate early-onset sepsis risk for newborns 34 weeks and over from maternal risk factors and exam, after Kuzniewicz 2017. Free, works offline." />
+  <meta name="keywords" content="neonatal sepsis calculator, EOS calculator, early onset sepsis, Kaiser Permanente sepsis, Escobar 2014, neonatal sepsis risk, GBS prophylaxis, maternal fever, newborn infection, neonatal early onset sepsis, sepsis risk newborn, GBS sepsis, chorioamnionitis, neonatal infection risk, neonatology calculator" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/eos/" />
+  <meta property="og:title" content="Neonatal Early-Onset Sepsis (EOS) Calculator | TinyHumanMD" />
+  <meta property="og:description" content="Approximate neonatal early-onset sepsis risk calculator. Simplified scoring model based on Kaiser Permanente framework. Links to canonical Escobar regression tool." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Neonatal Early-Onset Sepsis (EOS) Calculator | TinyHumanMD" />
+  <meta name="twitter:description" content="Approximate neonatal EOS risk calculator. For validated probability use canonical Kaiser tool. Works offline." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/design.css" />
+  <link rel="stylesheet" href="eos.css" />
+  <link rel="manifest" href="../../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-amber">Kaiser Escobar 2014 &mdash; Approximation</span>
+        <h1 class="tool-title">Neonatal Early-Onset Sepsis Calculator (Approximate)</h1>
+        <p class="tool-subtitle">Estimate neonatal early-onset sepsis risk in newborns &ge;34 weeks using a simplified scoring model based on the Kaiser Permanente framework.</p>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- Critical Callout. Canonical Tool Pointer -->
+      <div class="canonical-callout level-warn" role="note" aria-label="Important approximation notice">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div>
+          <strong>This is a simplified scoring approximation, NOT the proprietary Escobar regression.</strong>
+          For the validated published probability, use the canonical Kaiser tool:
+          <a href="https://neonatalsepsiscalculator.kaiserpermanente.org/" target="_blank" rel="noopener">neonatalsepsiscalculator.kaiserpermanente.org</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <h2>Infant &amp; Maternal Risk Factors</h2>
+
+        <!-- Population gate error -->
+        <div id="gaError" class="field-error" role="alert" aria-live="polite" style="display:none">
+          Calculator validated for &ge;34 weeks gestation only.
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gaInput">Gestational Age (weeks, e.g. 39.4)</label>
+            <input type="number" id="gaInput" inputmode="decimal" step="0.1" min="34" max="43" placeholder="e.g. 39.0" />
+            <span class="helper">Range: 34&ndash;43 weeks. Enter decimal weeks (e.g. 38.4).</span>
+          </div>
+          <div class="form-group">
+            <label for="incidence">Local EOS Incidence (per 1000 live births)</label>
+            <input type="number" id="incidence" inputmode="decimal" step="0.1" min="0.1" max="4" value="0.5" />
+            <span class="helper">Default 0.5. Range 0.1&ndash;4.0.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Highest Maternal Antepartum Temperature</label>
+            <div class="temp-toggle-row">
+              <input type="number" id="tempValue" inputmode="decimal" step="0.1" min="35" max="42" value="37.0" class="temp-input" aria-label="Temperature value" />
+              <div class="unit-toggle" role="group" aria-label="Temperature unit">
+                <button type="button" class="unit-btn unit-btn-active" id="btnCelsius" data-unit="C" aria-pressed="true">°C</button>
+                <button type="button" class="unit-btn" id="btnFahrenheit" data-unit="F" aria-pressed="false">°F</button>
+              </div>
+            </div>
+            <span class="helper" id="tempHelper">No fever default: 37.0&deg;C (98.6&deg;F)</span>
+          </div>
+          <div class="form-group">
+            <label for="romHours">Rupture of Membranes Duration (hours)</label>
+            <input type="number" id="romHours" inputmode="numeric" step="1" min="0" max="96" value="0" placeholder="0" />
+            <span class="helper">Hours from rupture to delivery. Range 0&ndash;96.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group radio-group">
+            <label>Maternal GBS Status</label>
+            <label class="radio-opt"><input type="radio" name="gbs" value="positive" /> GBS-positive</label>
+            <label class="radio-opt"><input type="radio" name="gbs" value="negative" /> GBS-negative</label>
+            <label class="radio-opt"><input type="radio" name="gbs" value="unknown" checked /> Unknown / not done</label>
+          </div>
+          <div class="form-group radio-group">
+            <label>Maternal Antibiotic Type</label>
+            <label class="radio-opt"><input type="radio" name="abx" value="broad_ge4" /> Broad-spectrum &ge;4 hr before delivery</label>
+            <label class="radio-opt"><input type="radio" name="abx" value="broad_2to4_or_gbs_ge2" /> Broad-spectrum 2&ndash;3.9 hr <em>or</em> GBS-specific &ge;2 hr before delivery</label>
+            <label class="radio-opt"><input type="radio" name="abx" value="gbs_lt2" /> GBS-specific &lt;2 hr before delivery</label>
+            <label class="radio-opt"><input type="radio" name="abx" value="none" checked /> No antibiotics</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group radio-group">
+            <label>Clinical Exam at Birth</label>
+            <label class="radio-opt"><input type="radio" name="exam" value="well" /> Well-appearing (no signs of distress)</label>
+            <label class="radio-opt"><input type="radio" name="exam" value="equivocal" /> Equivocal (transient distress, abnormal vitals but improving)</label>
+            <label class="radio-opt"><input type="radio" name="exam" value="ill" /> Clinical illness (persistent distress, hemodynamic instability)</label>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:var(--s-4)">
+          <button class="btn btn-primary" id="calcBtn">Calculate</button>
+          <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+
+        <!-- Inline field errors -->
+        <div id="formErrors" class="field-error" role="alert" aria-live="polite" style="display:none"></div>
+      </div>
+
+      <!-- Results card. Hidden until calculated -->
+      <div class="tool-card" id="resultsCard" style="display:none" role="status" aria-live="polite">
+        <div id="staleNotice" class="stale-notice" hidden>Inputs changed. Recalculate to update these results.</div>
+        <h2>EOS Risk Assessment</h2>
+
+        <div id="riskBanner" class="risk-banner"></div>
+
+        <div class="result-grid" id="resultsGrid"></div>
+
+        <!-- Contributing factors -->
+        <div id="factorsSection" class="factors-section" style="display:none">
+          <h3>Contributing Risk Factors</h3>
+          <ul id="factorsList" class="factors-list"></ul>
+        </div>
+
+        <!-- Canonical tool re-link inside results -->
+        <div class="canonical-result-link" role="note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          This probability is an <strong>approximation</strong>. For the published Escobar logistic regression probability, use the
+          <a href="https://neonatalsepsiscalculator.kaiserpermanente.org/" target="_blank" rel="noopener">canonical Kaiser Permanente EOS calculator</a>.
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-secondary" id="downloadPdfBtn" hidden>Download PDF</button>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data never leaves this device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions About Neonatal Early-Onset Sepsis &amp; the Kaiser EOS Calculator</h2>
+
+      <div class="faq-item">
+        <button class="faq-question">What is neonatal early-onset sepsis (EOS) and who is at risk?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p><strong>Neonatal early-onset sepsis (EOS)</strong> is a bloodstream infection occurring in the first 72 hours of life (some definitions extend to 7 days). It is caused by bacteria acquired from the maternal genital tract during labor and delivery, most commonly <em>Group B Streptococcus (GBS)</em> and <em>Escherichia coli</em>.</p>
+          <p>Key risk factors include maternal GBS colonization, inadequate intrapartum antibiotic prophylaxis, prolonged rupture of membranes (&ge;18 hours), maternal fever or chorioamnionitis, and lower gestational age. EOS in term and late-preterm infants (&ge;34 weeks) is relatively rare, occurring in approximately 0.5 per 1000 live births in North America, but carries significant morbidity and mortality when it occurs.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">What is the Kaiser Permanente EOS calculator and who developed it?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The <strong>Kaiser Permanente EOS Calculator</strong> is a validated clinical decision support tool based on a multivariate logistic regression model developed by Escobar GJ and colleagues (Pediatrics 2014). It estimates the probability of early-onset sepsis using maternal risk factors and is refined by the infant's post-delivery clinical exam.</p>
+          <p>The tool was validated in a large cohort of over 600,000 newborns ≥34 weeks gestation in Kaiser Permanente Northern California. The original regression model incorporating maternal risk factors was published by Puopolo KM et al. (Pediatrics 2011). The canonical online tool is freely available at <a href="https://neonatalsepsiscalculator.kaiserpermanente.org/" target="_blank" rel="noopener">neonatalsepsiscalculator.kaiserpermanente.org</a>.</p>
+          <p><strong>This page provides a simplified approximation, not the validated regression.</strong> Always use the canonical tool for the published probability.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Why does this page say "approximate". Why not use the exact Escobar regression?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The Escobar 2014 logistic regression uses proprietary coefficients that are not fully published in the open literature in a form that allows complete reproduction. The Kaiser Permanente online tool implements the validated regression. To avoid presenting a number that could be mistaken for the validated probability, this page uses a <strong>simplified multiplicative scoring scheme</strong> as an approximation and prominently links to the canonical tool.</p>
+          <p>The approximate model captures the same qualitative direction of risk (higher maternal temperature, longer ROM duration, GBS-positive with no prophylaxis all increase risk; adequate broad-spectrum prophylaxis decreases it) but the exact numeric output will differ from the canonical tool. Do not use this page's probability output for clinical decisions. Use the canonical Kaiser tool for that.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">What gestational ages is the EOS calculator validated for?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The Kaiser EOS calculator is validated for newborns <strong>&ge;34 weeks gestation</strong> (late-preterm and term). This includes late-preterm infants (34&ndash;36 weeks), early-term (37&ndash;38 weeks), and full-term (39&ndash;41 weeks) newborns.</p>
+          <p>It is <strong>not intended for very preterm infants</strong> (&lt;34 weeks), who have different sepsis risk epidemiology, different pathogen profiles, and are typically managed under separate neonatal intensive care unit protocols. Very preterm infants routinely receive empirical antibiotics due to prematurity itself, independent of the EOS calculator.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">How does the clinical exam tier change management recommendations?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The Kaiser EOS framework integrates pre-delivery maternal risk factors with the infant's <strong>post-delivery clinical exam</strong> to determine management. The three exam categories are:</p>
+          <ul>
+            <li><strong>Well-appearing:</strong> No signs of cardiopulmonary or neurological distress. With low pre-test risk, routine care without workup is appropriate.</li>
+            <li><strong>Equivocal:</strong> Transient signs of distress (e.g., tachypnea, temperature instability) that are improving. Typically warrants close observation: vital signs every 4 hours for 24 hours and reassessment.</li>
+            <li><strong>Clinical illness:</strong> Persistent respiratory distress, hemodynamic instability, or signs of systemic illness. Warrants blood culture and empirical antibiotic therapy regardless of pre-test probability.</li>
+          </ul>
+          <p>Clinical exam is the dominant factor: a well-appearing infant with high pre-test risk may not require immediate workup, while a clinically ill infant should be treated regardless of pre-test risk tier.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">What is adequate GBS intrapartum antibiotic prophylaxis (IAP)?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p><strong>Adequate GBS intrapartum prophylaxis</strong> per CDC/ACOG guidelines requires:</p>
+          <ul>
+            <li>Penicillin G (preferred), ampicillin, or cefazolin administered <strong>&ge;4 hours before delivery</strong></li>
+            <li>Alternative agents (clindamycin, vancomycin) for penicillin-allergic patients may be considered adequate when given sufficiently early, but require susceptibility testing confirmation</li>
+          </ul>
+          <p>Prophylaxis is indicated for GBS-positive mothers, those with unknown GBS status at &lt;37 weeks or with specific risk factors, or those who had a prior infant with GBS disease. The Kaiser calculator specifically differentiates between broad-spectrum antibiotics &ge;4 hours before delivery (most protective), GBS-specific antibiotics 2&ndash;3.9 hours before delivery, GBS-specific antibiotics &lt;2 hours before delivery (insufficient), and no antibiotics.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">How does maternal fever affect neonatal EOS risk?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p><strong>Maternal intrapartum fever</strong> (&ge;38.0&deg;C / 100.4&deg;F) is one of the strongest risk factors for neonatal EOS and is a key component of the Kaiser calculator. Higher temperatures confer incrementally greater risk.</p>
+          <p>Maternal fever during labor may indicate <strong>chorioamnionitis</strong> (infection of the amniotic fluid, membranes, and/or placenta), which dramatically increases EOS risk. Chorioamnionitis diagnosis is clinical and may be based on fever alone or combined with other signs (uterine tenderness, foul-smelling amniotic fluid, fetal tachycardia, maternal leukocytosis).</p>
+          <p>Even epidural-associated fever (not due to infection) has been associated with increased neonatal evaluations and antibiotic exposure, highlighting the clinical challenge in distinguishing infectious from non-infectious maternal fever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="related-tools-placeholder"></div>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p>References: <a href="https://publications.aap.org/pediatrics/article/128/5/e1155/65255/" target="_blank" rel="noopener">Puopolo KM et al. Pediatrics 2011;128(5):e1155-1163</a> &middot; <a href="https://publications.aap.org/pediatrics/article/133/1/30/31419/" target="_blank" rel="noopener">Escobar GJ et al. Pediatrics 2014;133(1):30-36</a></p>
+      <p>Canonical Kaiser tool: <a href="https://neonatalsepsiscalculator.kaiserpermanente.org/" target="_blank" rel="noopener">neonatalsepsiscalculator.kaiserpermanente.org</a></p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols. This page provides input capture and tier recommendations matching the Kaiser framework; for the published Escobar regression probability, use the canonical Kaiser tool. Do not use this page as the sole basis for treatment decisions.</p>
+      <p class="footer-legal-links"><a href="/guides/">Clinical Guides</a> <span aria-hidden="true">|</span> <a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+      <p class="footer-disclaimer-short">Not medical advice. Always consult a qualified healthcare provider.</p>
+    </div>
+  </footer>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is neonatal early-onset sepsis (EOS) and who is at risk?","acceptedAnswer":{"@type":"Answer","text":"Neonatal EOS is a bloodstream infection in the first 72 hours of life, commonly caused by Group B Streptococcus or E. coli acquired during labor. Risk factors include maternal GBS colonization, prolonged ROM ≥18 hours, maternal fever, chorioamnionitis, inadequate prophylaxis, and lower gestational age."}},{"@type":"Question","name":"What is the Kaiser Permanente EOS calculator and who developed it?","acceptedAnswer":{"@type":"Answer","text":"The Kaiser EOS calculator is a validated logistic regression model by Escobar GJ et al. (Pediatrics 2014), based on the Puopolo 2011 model, validated in 600,000+ newborns ≥34 weeks. The canonical tool is at neonatalsepsiscalculator.kaiserpermanente.org. This page is a simplified approximation only."}},{"@type":"Question","name":"Why does this page say approximate. Why not use the exact Escobar regression?","acceptedAnswer":{"@type":"Answer","text":"The proprietary regression coefficients are not fully published in reproducible form. This page uses a simplified scoring approximation that captures the same qualitative risk direction. For the validated probability, use the canonical Kaiser tool."}},{"@type":"Question","name":"What gestational ages is the EOS calculator validated for?","acceptedAnswer":{"@type":"Answer","text":"The Kaiser EOS calculator is validated for newborns ≥34 weeks gestation (late-preterm and term). It is not intended for very preterm infants <34 weeks, who have different sepsis epidemiology and management."}},{"@type":"Question","name":"How does the clinical exam tier change management recommendations?","acceptedAnswer":{"@type":"Answer","text":"Well-appearing infants with low pre-test risk receive routine care. Equivocal (transient distress, improving) infants require vital signs every 4 hours for 24 hours and reassessment. Clinically ill infants (persistent distress, hemodynamic instability) require blood culture and empirical antibiotics."}},{"@type":"Question","name":"What is adequate GBS intrapartum antibiotic prophylaxis?","acceptedAnswer":{"@type":"Answer","text":"Adequate prophylaxis is penicillin G, ampicillin, or cefazolin given ≥4 hours before delivery. The Kaiser calculator distinguishes broad-spectrum ≥4 hr (most protective), GBS-specific 2-3.9 hr, GBS-specific <2 hr (insufficient), and no antibiotics."}},{"@type":"Question","name":"How does maternal fever affect neonatal EOS risk?","acceptedAnswer":{"@type":"Answer","text":"Maternal intrapartum fever ≥38°C is one of the strongest EOS risk factors and may indicate chorioamnionitis. Higher temperatures confer incrementally greater neonatal sepsis risk and are a key component of the Kaiser model."}}]}
+  </script>
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://tinyhumanmd.com/calculators/"},{"@type":"ListItem","position":3,"name":"Kaiser EOS Calculator","item":"https://tinyhumanmd.com/calculators/eos/"}]}
+  </script>
+  <!-- Structured Data: MedicalWebPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MedicalWebPage","name":"Kaiser EOS Calculator (Approximate). Neonatal Early-Onset Sepsis Risk","description":"Approximate neonatal early-onset sepsis risk calculator for newborns ≥34 weeks, based on simplified Kaiser Permanente scoring. Links to canonical Escobar regression tool.","url":"https://tinyhumanmd.com/calculators/eos/","inLanguage":"en-US","isAccessibleForFree":true,"about":[{"@type":"MedicalCondition","name":"Neonatal Early-Onset Sepsis","dateModified":"2026-06-15"},{"@type":"MedicalCondition","name":"Neonatal Infection"},{"@type":"MedicalCondition","name":"Group B Streptococcus"},{"@type":"MedicalCondition","name":"Chorioamnionitis"}],"specialty":{"@type":"MedicalSpecialty","name":"Neonatology"}}
+  </script>
+
+  <script src="../../shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../../shared/nav.js"></script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../../shared/analytics-config.js"></script>
+  <script src="../../shared/analytics.js"></script>
+  <script src="../../shared/seo.js"></script>
+  <script src="../../shared/pdf.js"></script>
+  <script src="eos.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

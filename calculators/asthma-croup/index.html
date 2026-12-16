@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Westley Croup &amp; PRAM Asthma Score Calculator | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/asthma-croup/" />
+  <meta name="description" content="Grade respiratory distress in children with the Westley croup score (Westley 1978) and the PRAM asthma severity score (Chalut 2000). Free, works offline." />
+  <meta name="keywords" content="croup calculator, Westley score, PRAM score, asthma severity, respiratory distress, pediatric asthma, croup scoring, PRAM calculator, Westley croup, acute asthma assessment" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/asthma-croup/" />
+  <meta property="og:title" content="Westley Croup &amp; PRAM Asthma Score Calculator | TinyHumanMD" />
+  <meta property="og:description" content="Free Westley croup score and PRAM asthma severity calculator. Assess respiratory distress in children with croup or acute asthma." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Westley Croup &amp; PRAM Asthma Score Calculator | TinyHumanMD" />
+  <meta name="twitter:description" content="Free Westley croup score and PRAM asthma severity calculator. Works offline." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/design.css" />
+  <link rel="stylesheet" href="asthma-croup.css" />
+  <link rel="manifest" href="../../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-blue">Westley + PRAM</span>
+        <h1 class="tool-title">Westley Croup and PRAM Asthma Severity Calculator</h1>
+        <p class="tool-subtitle">Assess respiratory distress in children using two validated scoring systems: Westley croup score and PRAM asthma severity measure.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="tool-card">
+        <!-- Mode selector tabs -->
+        <div class="mode-tabs">
+          <button class="tab-btn active" data-mode="westley">Westley Croup Score</button>
+          <button class="tab-btn" data-mode="pram">PRAM (Asthma)</button>
+        </div>
+
+        <!-- WESTLEY MODE -->
+        <div class="mode-content active" id="mode-westley">
+          <h2>Westley Croup Score</h2>
+          <p class="mode-description">5-item assessment for laryngotracheitis/croup severity (0–17 points)</p>
+
+          <div class="form-group">
+            <label>Inspiratory Stridor</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="westley-stridor" value="0" /> None (0)</label>
+              <label class="radio-label"><input type="radio" name="westley-stridor" value="1" /> When agitated (1)</label>
+              <label class="radio-label"><input type="radio" name="westley-stridor" value="2" /> At rest (2)</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Retractions</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="westley-retractions" value="0" /> None (0)</label>
+              <label class="radio-label"><input type="radio" name="westley-retractions" value="1" /> Mild (1)</label>
+              <label class="radio-label"><input type="radio" name="westley-retractions" value="2" /> Moderate (2)</label>
+              <label class="radio-label"><input type="radio" name="westley-retractions" value="3" /> Severe (3)</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Air Entry</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="westley-air-entry" value="0" /> Normal (0)</label>
+              <label class="radio-label"><input type="radio" name="westley-air-entry" value="1" /> Decreased (1)</label>
+              <label class="radio-label"><input type="radio" name="westley-air-entry" value="2" /> Markedly decreased (2)</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Cyanosis</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="westley-cyanosis" value="0" /> None (0)</label>
+              <label class="radio-label"><input type="radio" name="westley-cyanosis" value="4" /> With agitation (4)</label>
+              <label class="radio-label"><input type="radio" name="westley-cyanosis" value="5" /> At rest (5)</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Level of Consciousness</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="westley-loc" value="0" /> Normal (0)</label>
+              <label class="radio-label"><input type="radio" name="westley-loc" value="5" /> Disoriented/decreased (5)</label>
+            </div>
+          </div>
+
+          <div class="running-score">
+            <span>Score: </span><strong id="westley-running-score">-</strong>
+          </div>
+
+          <div class="form-row" style="margin-top:var(--s-6)">
+            <button class="btn btn-primary" id="westley-calc-btn">Calculate</button>
+            <button class="btn btn-secondary" id="westley-clear-btn">Clear</button>
+          </div>
+        </div>
+
+        <!-- PRAM MODE -->
+        <div class="mode-content" id="mode-pram">
+          <h2>PRAM (Asthma Severity)</h2>
+          <p class="mode-description">5-item assessment for acute asthma severity in children 2–17 years (0–12 points)</p>
+
+          <div class="form-group">
+            <label>Suprasternal Retractions</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="pram-suprasternal" value="0" /> Absent (0)</label>
+              <label class="radio-label"><input type="radio" name="pram-suprasternal" value="2" /> Present (2)</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Scalene Retractions</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="pram-scalene" value="0" /> Absent (0)</label>
+              <label class="radio-label"><input type="radio" name="pram-scalene" value="2" /> Present (2)</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Air Entry</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="pram-air-entry" value="0" /> Normal (0)</label>
+              <label class="radio-label"><input type="radio" name="pram-air-entry" value="1" /> Decreased at base (1)</label>
+              <label class="radio-label"><input type="radio" name="pram-air-entry" value="2" /> Decreased at apex + base (2)</label>
+              <label class="radio-label"><input type="radio" name="pram-air-entry" value="3" /> Minimal/absent (3)</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Wheezing</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="pram-wheezing" value="0" /> Absent (0)</label>
+              <label class="radio-label"><input type="radio" name="pram-wheezing" value="1" /> Expiratory only (1)</label>
+              <label class="radio-label"><input type="radio" name="pram-wheezing" value="2" /> Inspiratory + expiratory (2)</label>
+              <label class="radio-label"><input type="radio" name="pram-wheezing" value="3" /> Audible without stethoscope OR silent chest with severe distress (3)</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Oxygen Saturation</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="pram-o2sat" value="0" /> ≥95% (0)</label>
+              <label class="radio-label"><input type="radio" name="pram-o2sat" value="1" /> 92–94% (1)</label>
+              <label class="radio-label"><input type="radio" name="pram-o2sat" value="2" /> <92% (2)</label>
+            </div>
+          </div>
+
+          <div class="running-score">
+            <span>Score: </span><strong id="pram-running-score">-</strong>
+          </div>
+
+          <div class="form-row" style="margin-top:var(--s-6)">
+            <button class="btn btn-primary" id="pram-calc-btn">Calculate</button>
+            <button class="btn btn-secondary" id="pram-clear-btn">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Validation errors (inline, per AGENTS.md. Never alert()) -->
+      <div id="formErrors" class="field-error" role="alert" aria-live="polite" style="display:none"></div>
+
+      <!-- Results Card -->
+      <div class="tool-card" id="resultsCard" style="display:none" role="status" aria-live="polite">
+        <div id="staleNotice" class="stale-notice" hidden>Inputs changed. Recalculate to update these results.</div>
+        <h2>Assessment Result</h2>
+        <div id="riskBanner" class="risk-banner"></div>
+        <div class="result-grid" id="resultsGrid"></div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-secondary" id="downloadPdfBtn" hidden>Download PDF</button>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data never leaves this device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions About Croup and Asthma Severity Scores</h2>
+
+      <div class="faq-item">
+        <button class="faq-question">What is the Westley croup score?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The <strong>Westley score</strong> is a 5-item assessment (0&ndash;17 points) that measures croup severity based on inspiratory stridor, retractions, air entry, cyanosis, and level of consciousness.</p>
+          <p>Reference: Westley CR, Cotton EK, Brooks JG. <em>Am J Dis Child</em>. 1978;132(5):484-487.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">What is the PRAM asthma severity score?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p><strong>PRAM</strong> (Preschool Respiratory Assessment Measure) is a 5-item validated assessment (0&ndash;12 points) for acute asthma severity in children aged 2&ndash;17 years. Items are suprasternal retractions, scalene retractions, air entry, wheezing, and oxygen saturation.</p>
+          <p>Reference: Chalut DS, Ducharme FM, Davis GM. <em>J Pediatr</em>. 2000;137(6):762-768.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">How is the Westley croup score interpreted?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>Westley score bands:</p>
+          <ul>
+            <li><strong>&le;2:</strong> Mild. Continue observation</li>
+            <li><strong>3&ndash;7:</strong> Moderate. Monitor closely</li>
+            <li><strong>8&ndash;11:</strong> Severe. Consider intervention</li>
+            <li><strong>&ge;12:</strong> Impending respiratory failure. Immediate intervention required</li>
+          </ul>
+          <p>Interpret alongside work of breathing, response to therapy, and the child&rsquo;s trajectory. Every item must be scored. A partially completed form cannot be interpreted.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="related-tools-placeholder"></div>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p><strong>References:</strong></p>
+      <ul style="margin: var(--s-2) 0; padding-left: var(--s-5);">
+        <li>Westley CR, Cotton EK, Brooks JG. Nebulized racemic epinephrine by IPPB for the treatment of croup. <em>Am J Dis Child</em>. 1978;132(5):484-487.</li>
+        <li>Chalut DS, Ducharme FM, Davis GM. The Preschool Respiratory Assessment Measure (PRAM): a responsive index of acute asthma severity. <em>J Pediatr</em>. 2000;137(6):762-768.</li>
+      </ul>
+      <p style="font-size: var(--text-sm); margin-top: var(--s-4);">PRAM validated 2–17 years. Westley validated for laryngotracheitis/croup in children.</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols.</p>
+      <p class="footer-legal-links"><a href="/guides/">Clinical Guides</a> <span aria-hidden="true">|</span> <a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+      <p class="footer-disclaimer-short">Not medical advice. Always consult a qualified healthcare provider.</p>
+    </div>
+  </footer>
+
+  <!-- Structured Data: FAQ Schema -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Westley croup score?","acceptedAnswer":{"@type":"Answer","text":"The Westley score is a 5-item assessment (0-17 points) that measures croup severity based on stridor, retractions, air entry, cyanosis, and level of consciousness."}},{"@type":"Question","name":"What is the PRAM asthma severity score?","acceptedAnswer":{"@type":"Answer","text":"PRAM (Preschool Respiratory Assessment Measure) is a 5-item validated assessment (0-12 points) for acute asthma severity in children aged 2-17 years."}},{"@type":"Question","name":"How is the Westley croup score interpreted?","acceptedAnswer":{"@type":"Answer","text":"Westley bands: ≤2 mild (continue observation); 3–7 moderate (monitor closely); 8–11 severe (consider intervention); ≥12 impending respiratory failure (immediate intervention). Every one of the 5 items must be scored; a partially completed form cannot be interpreted."}}]}
+  </script>
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://tinyhumanmd.com/calculators/"},{"@type":"ListItem","position":3,"name":"Asthma & Croup Severity","item":"https://tinyhumanmd.com/calculators/asthma-croup/"}]}
+  </script>
+  <!-- Structured Data: MedicalWebPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MedicalWebPage","name":"Croup (Westley) & Asthma (PRAM) Severity Calculator","description":"Free Westley croup score and PRAM asthma severity calculator. Assess respiratory distress in children with croup or acute asthma using two validated scoring systems.","url":"https://tinyhumanmd.com/calculators/asthma-croup/","inLanguage":"en-US","isAccessibleForFree":true,"about":[{"@type":"MedicalCondition","name":"Croup","dateModified":"2026-06-15"},{"@type":"MedicalCondition","name":"Asthma"},{"@type":"MedicalCondition","name":"Respiratory Distress"}],"specialty":{"@type":"MedicalSpecialty","name":"Pediatrics"}}
+  </script>
+
+  <script src="../../shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../../shared/nav.js"></script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../../shared/analytics-config.js"></script>
+  <script src="../../shared/analytics.js"></script>
+  <script src="../../shared/seo.js"></script>
+  <script src="../../shared/pdf.js"></script>
+  <script src="asthma-croup.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>

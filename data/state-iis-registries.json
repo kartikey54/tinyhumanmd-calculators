@@ -1,0 +1,371 @@
+{
+ "_source": "State Immunization Information System (IIS) public landing pages. Compiled and link-checked 2026-07-28.",
+ "_note": "confirmed=curl means the URL returned HTTP 200 on a direct request. confirmed=agent means the host blocks automated requests (403 host-wide) and the page was identified by title match only. confirmed=gateway means no registry-specific page could be confirmed and this is the state immunization programme page. Several large cities run registries separate from their state IIS (New York City CIR, Philadelphia KIDS, Houston, San Antonio, Chicago).",
+ "_fallback": "https://www.cdc.gov/iis/contacts-locate-records/index.html",
+ "registries": [
+  {
+   "code": "AL",
+   "state": "Alabama",
+   "name": "ImmPRINT (Immunization Patient Registry with Integrated Technology)",
+   "url": "https://www.alabamapublichealth.gov/immunization/immprint.html",
+   "confirmed": "curl"
+  },
+  {
+   "code": "AK",
+   "state": "Alaska",
+   "name": "VacTrAK",
+   "url": "https://health.alaska.gov/en/services/vactrak/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "AZ",
+   "state": "Arizona",
+   "name": "ASIIS (Arizona State Immunization Information System)",
+   "url": "https://www.azdhs.gov/preparedness/epidemiology-disease-control/immunization/index.php",
+   "confirmed": "curl"
+  },
+  {
+   "code": "AR",
+   "state": "Arkansas",
+   "name": "AR WebIZ (Arkansas Immunization Information System)",
+   "url": "https://healthy.arkansas.gov/programs-services/data-statistics-registries/webiz-ar-immunization-info-systems/",
+   "confirmed": "agent"
+  },
+  {
+   "code": "CA",
+   "state": "California",
+   "name": "CAIR2 (California Immunization Registry)",
+   "url": "https://cair.cdph.ca.gov/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "CO",
+   "state": "Colorado",
+   "name": "CIIS (Colorado Immunization Information System)",
+   "url": "https://copublicportal.state.co.us/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "CT",
+   "state": "Connecticut",
+   "name": "CT WiZ",
+   "url": "https://portal.ct.gov/immunization/knowledge-base/articles/general-public/ct-wiz-for-public/ct-wiz-what-is",
+   "confirmed": "curl"
+  },
+  {
+   "code": "DE",
+   "state": "Delaware",
+   "name": "DelVAX (Delaware Immunization Information System)",
+   "url": "https://delvaxpublicportal.dhss.delaware.gov/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "DC",
+   "state": "District of Columbia",
+   "name": "DOCIIS (District of Columbia Immunization Information System)",
+   "url": "https://dchealth.dc.gov/dociis",
+   "confirmed": "curl"
+  },
+  {
+   "code": "FL",
+   "state": "Florida",
+   "name": "Florida SHOTS",
+   "url": "https://www.flshotsusers.com/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "GA",
+   "state": "Georgia",
+   "name": "GRITS (Georgia Registry of Immunization Transactions and Services)",
+   "url": "https://dph.georgia.gov/immunizations/georgia-immunization-registry-grits",
+   "confirmed": "curl"
+  },
+  {
+   "code": "HI",
+   "state": "Hawaii",
+   "name": "HiSIS (Hawaii State Immunization System; formerly Hawaii Immunization Registry, HIR)",
+   "url": "https://health.hawaii.gov/docd/about-us/programs/hawaii-immunization-information-system-hisis/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "ID",
+   "state": "Idaho",
+   "name": "IRIS (Idaho's Immunization Reminder Information System)",
+   "url": "https://healthandwelfare.idaho.gov/providers/immunization-providers/idahos-immunization-reminder-information-system-iris",
+   "confirmed": "curl"
+  },
+  {
+   "code": "IL",
+   "state": "Illinois",
+   "name": "I-CARE (Illinois Comprehensive Automated Immunization Registry Exchange)",
+   "url": "https://dph.illinois.gov/topics-services/prevention-wellness/immunization/icare.html",
+   "confirmed": "curl"
+  },
+  {
+   "code": "IN",
+   "state": "Indiana",
+   "name": "CHIRP (Children and Hoosiers Immunization Registry Program)",
+   "url": "https://www.in.gov/health/immunization/children-and-hoosiers-immunization-registry-program-chirp/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "IA",
+   "state": "Iowa",
+   "name": "IRIS (Immunization Registry Information System)",
+   "url": "https://hhs.iowa.gov/health-prevention/providers-professionals/immunization-registry-information-system-iris",
+   "confirmed": "curl"
+  },
+  {
+   "code": "KS",
+   "state": "Kansas",
+   "name": "KSWebIZ (Kansas Immunization Information System)",
+   "url": "https://www.kdhe.ks.gov/326/Statewide-Immunization-Registry",
+   "confirmed": "curl"
+  },
+  {
+   "code": "KY",
+   "state": "Kentucky",
+   "name": "KYIR (Kentucky Immunization Registry)",
+   "url": "https://www.chfs.ky.gov/agencies/dph/dehp/idb/Pages/kyir.aspx",
+   "confirmed": "curl"
+  },
+  {
+   "code": "LA",
+   "state": "Louisiana",
+   "name": "LINKS (Louisiana Immunization Network for Kids Statewide)",
+   "url": "https://ldh.la.gov/microsite/16",
+   "confirmed": "gateway"
+  },
+  {
+   "code": "ME",
+   "state": "Maine",
+   "name": "ImmPact",
+   "url": "https://www.maine.gov/dhhs/mecdc/infectious-disease/immunization/immpact.shtml",
+   "confirmed": "curl"
+  },
+  {
+   "code": "MD",
+   "state": "Maryland",
+   "name": "ImmuNet",
+   "url": "https://health.maryland.gov/phpa/OIDEOR/IMMUN/Pages/immunet.aspx",
+   "confirmed": "curl"
+  },
+  {
+   "code": "MA",
+   "state": "Massachusetts",
+   "name": "MIIS (Massachusetts Immunization Information System)",
+   "url": "https://www.mass.gov/massachusetts-immunization-information-system-miis",
+   "confirmed": "agent"
+  },
+  {
+   "code": "MI",
+   "state": "Michigan",
+   "name": "MCIR (Michigan Care Improvement Registry)",
+   "url": "https://mcir.org/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "MN",
+   "state": "Minnesota",
+   "name": "MIIC (Minnesota Immunization Information Connection)",
+   "url": "https://www.health.state.mn.us/people/immunize/miic/index.html",
+   "confirmed": "curl"
+  },
+  {
+   "code": "MS",
+   "state": "Mississippi",
+   "name": "MIIX (Mississippi Immunization Information eXchange)",
+   "url": "https://msdh.ms.gov/page/14,0,71,502.html",
+   "confirmed": "curl"
+  },
+  {
+   "code": "MO",
+   "state": "Missouri",
+   "name": "ShowMeVax",
+   "url": "https://health.mo.gov/prevention/wellness-prevention/immunizations/what-showmevax",
+   "confirmed": "curl"
+  },
+  {
+   "code": "MT",
+   "state": "Montana",
+   "name": "imMTrax",
+   "url": "https://dphhs.mt.gov/publichealth/imMTrax/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "NE",
+   "state": "Nebraska",
+   "name": "NESIIS (Nebraska State Immunization Information System)",
+   "url": "https://nesiis-dhhs-prod.ne.gov/prd_ir/public/clientSearch.do?language=en",
+   "confirmed": "curl"
+  },
+  {
+   "code": "NV",
+   "state": "Nevada",
+   "name": "Nevada WebIZ",
+   "url": "https://www.dpbh.nv.gov/programs/immunizations/nevada-webiz/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "NH",
+   "state": "New Hampshire",
+   "name": "NHIIS (New Hampshire Immunization Information System)",
+   "url": "https://www.dhhs.nh.gov/programs-services/disease-prevention/immunization",
+   "confirmed": "agent"
+  },
+  {
+   "code": "NJ",
+   "state": "New Jersey",
+   "name": "NJIIS (New Jersey Immunization Information System)",
+   "url": "https://njiis.nj.gov/core/web/index.html",
+   "confirmed": "curl"
+  },
+  {
+   "code": "NM",
+   "state": "New Mexico",
+   "name": "NMSIIS (New Mexico Statewide Immunization Information System)",
+   "url": "https://www.nmhealth.org/about/phd/idb/imp/siis/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "NY",
+   "state": "New York",
+   "name": "NYSIIS (New York State Immunization Information System)",
+   "url": "https://www.health.ny.gov/prevention/immunization/information_system/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "NYC",
+   "state": "New York City (separate from NYSIIS)",
+   "name": "CIR (Citywide Immunization Registry)",
+   "url": "https://a816-healthpsi.nyc.gov/CIR/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "NC",
+   "state": "North Carolina",
+   "name": "NCIR (North Carolina Immunization Registry)",
+   "url": "https://www.dph.ncdhhs.gov/programs/epidemiology/immunization/providers/ncir.htm",
+   "confirmed": "curl"
+  },
+  {
+   "code": "ND",
+   "state": "North Dakota",
+   "name": "NDIIS (North Dakota Immunization Information System)",
+   "url": "https://www.hhs.nd.gov/health/diseases-conditions-and-immunization/immunizations/ndiis",
+   "confirmed": "curl"
+  },
+  {
+   "code": "OH",
+   "state": "Ohio",
+   "name": "ImpactSIIS (Ohio Impact Statewide Immunization Information System)",
+   "url": "https://ohioimpactsiis.org/siisprod/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "OK",
+   "state": "Oklahoma",
+   "name": "OSIIS (Oklahoma State Immunization Information System)",
+   "url": "https://oklahoma.gov/health/services/personal-health/immunizations/imm-shot-records/imm-osiis.html",
+   "confirmed": "curl"
+  },
+  {
+   "code": "OR",
+   "state": "Oregon",
+   "name": "ALERT IIS (ALERT Immunization Information System)",
+   "url": "https://www.oregon.gov/oha/PH/PREVENTIONWELLNESS/VACCINESIMMUNIZATION/ALERT/Pages/index.aspx",
+   "confirmed": "curl"
+  },
+  {
+   "code": "PA",
+   "state": "Pennsylvania",
+   "name": "PIERS (Pennsylvania Immunization Electronic Registry System; replaced PA-SIIS in Jan 2024)",
+   "url": "https://www.pa.gov/agencies/health/healthcare-and-public-health-professionals/piers",
+   "confirmed": "curl"
+  },
+  {
+   "code": "RI",
+   "state": "Rhode Island",
+   "name": "RICAIR (Rhode Island Child and Adult Immunization Registry)",
+   "url": "https://health.ri.gov/immunization/rhode-island-child-and-adult-immunization-registry-ricair",
+   "confirmed": "curl"
+  },
+  {
+   "code": "SC",
+   "state": "South Carolina",
+   "name": "SIMON (Statewide Immunization Online Network)",
+   "url": "https://dph.sc.gov/professionals/simon",
+   "confirmed": "curl"
+  },
+  {
+   "code": "SD",
+   "state": "South Dakota",
+   "name": "SDIIS (South Dakota Immunization Information System)",
+   "url": "https://doh.sd.gov/topics/immunizations-vaccinations/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "TN",
+   "state": "Tennessee",
+   "name": "TennIIS (Tennessee Immunization Information System)",
+   "url": "https://www.tennesseeiis.gov/tnsiis/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "TX",
+   "state": "Texas",
+   "name": "ImmTrac2 (Texas Immunization Registry)",
+   "url": "https://www.dshs.texas.gov/immunization-unit/immtrac2-texas-immunization-registry",
+   "confirmed": "curl"
+  },
+  {
+   "code": "UT",
+   "state": "Utah",
+   "name": "USIIS (Utah Statewide Immunization Information System)",
+   "url": "https://immunize.utah.gov/about-usiis/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "VT",
+   "state": "Vermont",
+   "name": "IMR (Vermont Immunization Registry)",
+   "url": "https://www.healthvermont.gov/stats/registries/immunization-registry",
+   "confirmed": "curl"
+  },
+  {
+   "code": "VA",
+   "state": "Virginia",
+   "name": "VIIS (Virginia Immunization Information System)",
+   "url": "https://www.vdh.virginia.gov/immunization/viis/",
+   "confirmed": "curl"
+  },
+  {
+   "code": "WA",
+   "state": "Washington",
+   "name": "WAIIS (Washington State Immunization Information System; public record access via MyIR)",
+   "url": "https://doh.wa.gov/public-health-provider-resources/healthcare-professions-and-facilities/data-exchange/immunization-information-system",
+   "confirmed": "curl"
+  },
+  {
+   "code": "WV",
+   "state": "West Virginia",
+   "name": "WVSIIS (West Virginia Statewide Immunization Information System)",
+   "url": "https://oeps.wv.gov/west-virginia-statewide-immunization-information-system-wvsiis-community",
+   "confirmed": "curl"
+  },
+  {
+   "code": "WI",
+   "state": "Wisconsin",
+   "name": "WIR (Wisconsin Immunization Registry)",
+   "url": "https://www.dhs.wisconsin.gov/immunization/wir.htm",
+   "confirmed": "curl"
+  },
+  {
+   "code": "WY",
+   "state": "Wyoming",
+   "name": "WyIR (Wyoming Immunization Registry)",
+   "url": "https://health.wyo.gov/publichealth/immunization/wyir-wyoming-immunization-registry/",
+   "confirmed": "curl"
+  }
+ ]
+}

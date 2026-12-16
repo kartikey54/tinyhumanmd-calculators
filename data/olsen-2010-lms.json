@@ -1,0 +1,737 @@
+{
+  "_meta": {
+    "dataset": "Olsen 2010 US preterm (intrauterine) growth reference - LMS parameters",
+    "citation": "Olsen IE, Groveman SA, Lawson ML, Clark RH, Zemel BS. New intrauterine growth curves based on United States data. Pediatrics. 2010;125(2):e214-e224. doi:10.1542/peds.2009-0913",
+    "source_table": "TABLE 3, \"Gender-Specific Weight-, Length-, and HC-for-Age Growth Curves L, M, and S Parameters\" (p. e219 of the published article). Values transcribed verbatim, no smoothing, interpolation, or refitting applied.",
+    "source_urls": [
+      "https://doi.org/10.1542/peds.2009-0913",
+      "https://pubmed.ncbi.nlm.nih.gov/20100760/",
+      "https://publications.aap.org/pediatrics/article/125/2/e214/72106/New-Intrauterine-Growth-Curves-Based-on-United",
+      "https://web.archive.org/web/20191208233142/https://pediatrics.aappublications.org/content/125/2/e214?ijkey=083d8b0bba09cd0f9c3ac390bb49b937a654cae1&keytype2=tf_ipsecsha",
+      "https://figures.semanticscholar.org/312fdd06cdf45ec78792cc9787d4215175af3ed1/7-Table3-1.png",
+      "https://figures.semanticscholar.org/312fdd06cdf45ec78792cc9787d4215175af3ed1/5-Table1-1.png",
+      "https://figures.semanticscholar.org/312fdd06cdf45ec78792cc9787d4215175af3ed1/6-Table2-1.png"
+    ],
+    "retrieval_note": "publications.aap.org and the article PDF are Cloudflare/paywall blocked and the article is not in PMC (closed access per OpenAlex/Europe PMC). Table 3 was read from the Semantic Scholar table image extracted from the publisher PDF (7-Table3-1.png); the archived full text (Internet Archive, 2019 snapshot with publisher access token) confirms Table 3 is the LMS table. Table 1 (female) and Table 2 (male) percentile images from the same extraction were used to validate the transcription.",
+    "derived": false,
+    "derivation_note": "No values are derived. L, M and S are the published parameters exactly as printed in Table 3 (3 decimal places for L and S, 3 decimals for M).",
+    "units": {
+      "age": "completed weeks of gestational age at birth (intrauterine / birth-size reference, 23-41 wk)",
+      "weight": "kg (Table 3 M values; the paper's percentile tables report grams)",
+      "length": "cm",
+      "headCirc": "cm"
+    },
+    "lms_formula": "X = M * (1 + L*S*z)^(1/L) for L != 0; z = ((X/M)^L - 1) / (L*S)",
+    "coverage": "23-41 completed weeks, both sexes, weight/length/head circumference. Outside 23-41 wk there are no Olsen parameters - do not extrapolate.",
+    "caveats": [
+      "Intrauterine (birth-size) reference: valid for size AT BIRTH by GA, not for postnatal serial growth (unlike Fenton).",
+      "Paper footnote: 3rd and 97th percentiles at 23 wk should be interpreted cautiously (small sample).",
+      "Paper footnote: male HC at 24 wk - all percentiles interpreted cautiously, distribution skewed left.",
+      "Final curves were truncated to 23-41 wk; 22- and 42-wk data informed curve shape but were not published as percentiles."
+    ],
+    "license_note": "Table 3 is copyrighted material: Copyright 2010 by the American Academy of Pediatrics (Pediatrics 2010;125:e214-e224). No open licence (CC or otherwise) applies; AAP-distributed Olsen chart PDFs are marked \"Reproduced with permission\". The perpetual royalty-free reproduction licence that AAP publishes applies to the Olsen 2015 BMI curves (Pediatrics 2015;135:e572), NOT to these 2010 curves. Obtain AAP/author permission before redistributing or embedding this table in a public product.",
+    "transcribed_by": "Claude Code parity task, 2026-09-03"
+  },
+  "weightForGA": {
+    "male": [
+      {
+        "age": 23,
+        "L": 1.317,
+        "M": 0.621,
+        "S": 0.136
+      },
+      {
+        "age": 24,
+        "L": 1.305,
+        "M": 0.69,
+        "S": 0.142
+      },
+      {
+        "age": 25,
+        "L": 1.289,
+        "M": 0.78,
+        "S": 0.15
+      },
+      {
+        "age": 26,
+        "L": 1.27,
+        "M": 0.89,
+        "S": 0.158
+      },
+      {
+        "age": 27,
+        "L": 1.248,
+        "M": 1.009,
+        "S": 0.165
+      },
+      {
+        "age": 28,
+        "L": 1.224,
+        "M": 1.141,
+        "S": 0.171
+      },
+      {
+        "age": 29,
+        "L": 1.196,
+        "M": 1.28,
+        "S": 0.174
+      },
+      {
+        "age": 30,
+        "L": 1.162,
+        "M": 1.443,
+        "S": 0.174
+      },
+      {
+        "age": 31,
+        "L": 1.122,
+        "M": 1.631,
+        "S": 0.171
+      },
+      {
+        "age": 32,
+        "L": 1.075,
+        "M": 1.829,
+        "S": 0.167
+      },
+      {
+        "age": 33,
+        "L": 1.021,
+        "M": 2.057,
+        "S": 0.164
+      },
+      {
+        "age": 34,
+        "L": 0.968,
+        "M": 2.285,
+        "S": 0.163
+      },
+      {
+        "age": 35,
+        "L": 0.917,
+        "M": 2.527,
+        "S": 0.171
+      },
+      {
+        "age": 36,
+        "L": 0.873,
+        "M": 2.792,
+        "S": 0.177
+      },
+      {
+        "age": 37,
+        "L": 0.839,
+        "M": 3.056,
+        "S": 0.171
+      },
+      {
+        "age": 38,
+        "L": 0.814,
+        "M": 3.306,
+        "S": 0.158
+      },
+      {
+        "age": 39,
+        "L": 0.796,
+        "M": 3.469,
+        "S": 0.146
+      },
+      {
+        "age": 40,
+        "L": 0.785,
+        "M": 3.579,
+        "S": 0.14
+      },
+      {
+        "age": 41,
+        "L": 0.776,
+        "M": 3.666,
+        "S": 0.136
+      }
+    ],
+    "female": [
+      {
+        "age": 23,
+        "L": 1.195,
+        "M": 0.584,
+        "S": 0.14
+      },
+      {
+        "age": 24,
+        "L": 1.18,
+        "M": 0.651,
+        "S": 0.149
+      },
+      {
+        "age": 25,
+        "L": 1.161,
+        "M": 0.737,
+        "S": 0.159
+      },
+      {
+        "age": 26,
+        "L": 1.14,
+        "M": 0.827,
+        "S": 0.169
+      },
+      {
+        "age": 27,
+        "L": 1.116,
+        "M": 0.936,
+        "S": 0.178
+      },
+      {
+        "age": 28,
+        "L": 1.087,
+        "M": 1.061,
+        "S": 0.185
+      },
+      {
+        "age": 29,
+        "L": 1.054,
+        "M": 1.204,
+        "S": 0.186
+      },
+      {
+        "age": 30,
+        "L": 1.015,
+        "M": 1.373,
+        "S": 0.182
+      },
+      {
+        "age": 31,
+        "L": 0.975,
+        "M": 1.546,
+        "S": 0.177
+      },
+      {
+        "age": 32,
+        "L": 0.93,
+        "M": 1.731,
+        "S": 0.172
+      },
+      {
+        "age": 33,
+        "L": 0.878,
+        "M": 1.956,
+        "S": 0.167
+      },
+      {
+        "age": 34,
+        "L": 0.827,
+        "M": 2.187,
+        "S": 0.166
+      },
+      {
+        "age": 35,
+        "L": 0.786,
+        "M": 2.413,
+        "S": 0.181
+      },
+      {
+        "age": 36,
+        "L": 0.764,
+        "M": 2.664,
+        "S": 0.192
+      },
+      {
+        "age": 37,
+        "L": 0.771,
+        "M": 2.937,
+        "S": 0.185
+      },
+      {
+        "age": 38,
+        "L": 0.796,
+        "M": 3.173,
+        "S": 0.163
+      },
+      {
+        "age": 39,
+        "L": 0.821,
+        "M": 3.338,
+        "S": 0.146
+      },
+      {
+        "age": 40,
+        "L": 0.841,
+        "M": 3.454,
+        "S": 0.137
+      },
+      {
+        "age": 41,
+        "L": 0.855,
+        "M": 3.53,
+        "S": 0.134
+      }
+    ]
+  },
+  "lengthForGA": {
+    "male": [
+      {
+        "age": 23,
+        "L": 1.608,
+        "M": 30.282,
+        "S": 0.057
+      },
+      {
+        "age": 24,
+        "L": 1.748,
+        "M": 31.543,
+        "S": 0.059
+      },
+      {
+        "age": 25,
+        "L": 1.889,
+        "M": 32.862,
+        "S": 0.062
+      },
+      {
+        "age": 26,
+        "L": 2.029,
+        "M": 34.265,
+        "S": 0.064
+      },
+      {
+        "age": 27,
+        "L": 2.159,
+        "M": 35.732,
+        "S": 0.065
+      },
+      {
+        "age": 28,
+        "L": 2.264,
+        "M": 37.221,
+        "S": 0.066
+      },
+      {
+        "age": 29,
+        "L": 2.335,
+        "M": 38.669,
+        "S": 0.065
+      },
+      {
+        "age": 30,
+        "L": 2.367,
+        "M": 40.11,
+        "S": 0.064
+      },
+      {
+        "age": 31,
+        "L": 2.357,
+        "M": 41.555,
+        "S": 0.062
+      },
+      {
+        "age": 32,
+        "L": 2.314,
+        "M": 42.974,
+        "S": 0.06
+      },
+      {
+        "age": 33,
+        "L": 2.244,
+        "M": 44.368,
+        "S": 0.058
+      },
+      {
+        "age": 34,
+        "L": 2.163,
+        "M": 45.658,
+        "S": 0.057
+      },
+      {
+        "age": 35,
+        "L": 2.074,
+        "M": 46.876,
+        "S": 0.057
+      },
+      {
+        "age": 36,
+        "L": 1.973,
+        "M": 48.102,
+        "S": 0.057
+      },
+      {
+        "age": 37,
+        "L": 1.866,
+        "M": 49.27,
+        "S": 0.055
+      },
+      {
+        "age": 38,
+        "L": 1.769,
+        "M": 50.249,
+        "S": 0.052
+      },
+      {
+        "age": 39,
+        "L": 1.689,
+        "M": 51.007,
+        "S": 0.049
+      },
+      {
+        "age": 40,
+        "L": 1.626,
+        "M": 51.612,
+        "S": 0.047
+      },
+      {
+        "age": 41,
+        "L": 1.572,
+        "M": 52.122,
+        "S": 0.046
+      }
+    ],
+    "female": [
+      {
+        "age": 23,
+        "L": 1.613,
+        "M": 29.861,
+        "S": 0.055
+      },
+      {
+        "age": 24,
+        "L": 1.799,
+        "M": 31.074,
+        "S": 0.058
+      },
+      {
+        "age": 25,
+        "L": 2.005,
+        "M": 32.323,
+        "S": 0.062
+      },
+      {
+        "age": 26,
+        "L": 2.234,
+        "M": 33.638,
+        "S": 0.065
+      },
+      {
+        "age": 27,
+        "L": 2.395,
+        "M": 35.047,
+        "S": 0.067
+      },
+      {
+        "age": 28,
+        "L": 2.396,
+        "M": 36.522,
+        "S": 0.068
+      },
+      {
+        "age": 29,
+        "L": 2.231,
+        "M": 38.041,
+        "S": 0.068
+      },
+      {
+        "age": 30,
+        "L": 2.125,
+        "M": 39.545,
+        "S": 0.066
+      },
+      {
+        "age": 31,
+        "L": 2.217,
+        "M": 40.961,
+        "S": 0.063
+      },
+      {
+        "age": 32,
+        "L": 2.172,
+        "M": 42.334,
+        "S": 0.061
+      },
+      {
+        "age": 33,
+        "L": 1.938,
+        "M": 43.701,
+        "S": 0.059
+      },
+      {
+        "age": 34,
+        "L": 1.784,
+        "M": 44.978,
+        "S": 0.058
+      },
+      {
+        "age": 35,
+        "L": 1.746,
+        "M": 46.167,
+        "S": 0.058
+      },
+      {
+        "age": 36,
+        "L": 1.75,
+        "M": 47.356,
+        "S": 0.058
+      },
+      {
+        "age": 37,
+        "L": 1.809,
+        "M": 48.501,
+        "S": 0.056
+      },
+      {
+        "age": 38,
+        "L": 1.84,
+        "M": 49.476,
+        "S": 0.052
+      },
+      {
+        "age": 39,
+        "L": 1.883,
+        "M": 50.214,
+        "S": 0.05
+      },
+      {
+        "age": 40,
+        "L": 1.922,
+        "M": 50.788,
+        "S": 0.047
+      },
+      {
+        "age": 41,
+        "L": 1.958,
+        "M": 51.271,
+        "S": 0.046
+      }
+    ]
+  },
+  "headCircForGA": {
+    "male": [
+      {
+        "age": 23,
+        "L": 1.45,
+        "M": 21.349,
+        "S": 0.049
+      },
+      {
+        "age": 24,
+        "L": 1.51,
+        "M": 22.246,
+        "S": 0.049
+      },
+      {
+        "age": 25,
+        "L": 1.57,
+        "M": 23.174,
+        "S": 0.05
+      },
+      {
+        "age": 26,
+        "L": 1.63,
+        "M": 24.164,
+        "S": 0.051
+      },
+      {
+        "age": 27,
+        "L": 1.685,
+        "M": 25.178,
+        "S": 0.052
+      },
+      {
+        "age": 28,
+        "L": 1.727,
+        "M": 26.145,
+        "S": 0.052
+      },
+      {
+        "age": 29,
+        "L": 1.75,
+        "M": 27.062,
+        "S": 0.052
+      },
+      {
+        "age": 30,
+        "L": 1.756,
+        "M": 27.987,
+        "S": 0.052
+      },
+      {
+        "age": 31,
+        "L": 1.747,
+        "M": 28.935,
+        "S": 0.052
+      },
+      {
+        "age": 32,
+        "L": 1.734,
+        "M": 29.855,
+        "S": 0.051
+      },
+      {
+        "age": 33,
+        "L": 1.727,
+        "M": 30.758,
+        "S": 0.051
+      },
+      {
+        "age": 34,
+        "L": 1.729,
+        "M": 31.63,
+        "S": 0.051
+      },
+      {
+        "age": 35,
+        "L": 1.736,
+        "M": 32.448,
+        "S": 0.051
+      },
+      {
+        "age": 36,
+        "L": 1.744,
+        "M": 33.212,
+        "S": 0.051
+      },
+      {
+        "age": 37,
+        "L": 1.748,
+        "M": 33.869,
+        "S": 0.05
+      },
+      {
+        "age": 38,
+        "L": 1.75,
+        "M": 34.358,
+        "S": 0.048
+      },
+      {
+        "age": 39,
+        "L": 1.751,
+        "M": 34.638,
+        "S": 0.046
+      },
+      {
+        "age": 40,
+        "L": 1.752,
+        "M": 34.832,
+        "S": 0.045
+      },
+      {
+        "age": 41,
+        "L": 1.752,
+        "M": 35.033,
+        "S": 0.044
+      }
+    ],
+    "female": [
+      {
+        "age": 23,
+        "L": 1.338,
+        "M": 20.863,
+        "S": 0.052
+      },
+      {
+        "age": 24,
+        "L": 1.412,
+        "M": 21.759,
+        "S": 0.051
+      },
+      {
+        "age": 25,
+        "L": 1.5,
+        "M": 22.667,
+        "S": 0.052
+      },
+      {
+        "age": 26,
+        "L": 1.599,
+        "M": 23.584,
+        "S": 0.053
+      },
+      {
+        "age": 27,
+        "L": 1.685,
+        "M": 24.541,
+        "S": 0.054
+      },
+      {
+        "age": 28,
+        "L": 1.74,
+        "M": 25.529,
+        "S": 0.056
+      },
+      {
+        "age": 29,
+        "L": 1.771,
+        "M": 26.525,
+        "S": 0.055
+      },
+      {
+        "age": 30,
+        "L": 1.778,
+        "M": 27.507,
+        "S": 0.054
+      },
+      {
+        "age": 31,
+        "L": 1.774,
+        "M": 28.433,
+        "S": 0.052
+      },
+      {
+        "age": 32,
+        "L": 1.754,
+        "M": 29.333,
+        "S": 0.05
+      },
+      {
+        "age": 33,
+        "L": 1.72,
+        "M": 30.241,
+        "S": 0.05
+      },
+      {
+        "age": 34,
+        "L": 1.677,
+        "M": 31.126,
+        "S": 0.05
+      },
+      {
+        "age": 35,
+        "L": 1.647,
+        "M": 31.944,
+        "S": 0.051
+      },
+      {
+        "age": 36,
+        "L": 1.629,
+        "M": 32.675,
+        "S": 0.052
+      },
+      {
+        "age": 37,
+        "L": 1.613,
+        "M": 33.289,
+        "S": 0.05
+      },
+      {
+        "age": 38,
+        "L": 1.601,
+        "M": 33.742,
+        "S": 0.047
+      },
+      {
+        "age": 39,
+        "L": 1.597,
+        "M": 34.04,
+        "S": 0.045
+      },
+      {
+        "age": 40,
+        "L": 1.595,
+        "M": 34.273,
+        "S": 0.043
+      },
+      {
+        "age": 41,
+        "L": 1.595,
+        "M": 34.497,
+        "S": 0.042
+      }
+    ]
+  }
+}

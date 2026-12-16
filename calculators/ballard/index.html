@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>New Ballard Score Gestational Age Calculator | TinyHumanMD</title>
+  <link rel="canonical" href="https://tinyhumanmd.com/calculators/ballard/" />
+  <meta name="description" content="Estimate gestational age from 20 to 44 weeks in newborns using the six neuromuscular and six physical maturity criteria of Ballard 1991. Free and offline." />
+  <meta name="keywords" content="Ballard score, New Ballard Score, gestational age estimation, neonatal maturity, neuromuscular maturity, physical maturity, premature infant, preterm, NBS, gestational age calculator" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tinyhumanmd.com/calculators/ballard/" />
+  <meta property="og:title" content="New Ballard Score Gestational Age Calculator | TinyHumanMD" />
+  <meta property="og:description" content="Estimate gestational age from 6 neuromuscular + 6 physical maturity criteria. Free, offline-capable." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="New Ballard Score Gestational Age Calculator | TinyHumanMD" />
+  <meta name="twitter:description" content="New Ballard Score for gestational age estimation in newborns, including extremely premature infants." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+  <link rel="dns-prefetch" href="https://www.clarity.ms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/design.css" />
+  <link rel="stylesheet" href="ballard.css" />
+  <link rel="manifest" href="../../manifest.json" />
+  <!-- seo-blitz -->
+  <meta property="og:image" content="https://tinyhumanmd.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://tinyhumanmd.com/og-image.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="tool-nav-placeholder"></div>
+
+  <main id="main-content">
+    <section class="tool-hero">
+      <div class="container tool-hero-inner">
+        <span class="badge badge-blue">Ballard JL et al. 1991. Public Domain</span>
+        <h1 class="tool-title">New Ballard Score Gestational Age Calculator</h1>
+        <p class="tool-subtitle">Estimate gestational age from 6 neuromuscular + 6 physical maturity criteria. Validated for newborns including extremely premature infants (&lt;26 weeks).</p>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <div id="formErrors" class="field-error" role="alert" aria-live="polite" style="display:none"></div>
+
+      <!-- Neuromuscular Maturity -->
+      <div class="tool-card">
+        <h2>Neuromuscular Maturity</h2>
+        <p class="section-hint">Each criterion scored −1 to +5. Select the option that best describes the infant.</p>
+
+        <!-- Posture -->
+        <div class="criterion-section">
+          <div class="criterion-header">
+            <span class="criterion-num">1</span>
+            <div class="criterion-name">Posture</div>
+          </div>
+          <div class="score-row score-row-6" role="group" aria-label="Posture score">
+            <label class="score-opt"><input type="radio" name="posture" value="-1" /><span class="score-num">−1</span><span class="score-desc">Flexion of wrists and ankles only; arms extended</span></label>
+            <label class="score-opt"><input type="radio" name="posture" value="0" /><span class="score-num">0</span><span class="score-desc">Arms/legs extended; no flexion</span></label>
+            <label class="score-opt"><input type="radio" name="posture" value="1" /><span class="score-num">1</span><span class="score-desc">Slight leg and hip flexion</span></label>
+            <label class="score-opt"><input type="radio" name="posture" value="2" /><span class="score-num">2</span><span class="score-desc">Moderate leg and hip flexion</span></label>
+            <label class="score-opt"><input type="radio" name="posture" value="3" /><span class="score-num">3</span><span class="score-desc">Full flexion of legs; arms semi-flexed</span></label>
+            <label class="score-opt"><input type="radio" name="posture" value="4" /><span class="score-num">4</span><span class="score-desc">Full flexion of arms and legs</span></label>
+            <label class="score-opt"><input type="radio" name="posture" value="5" /><span class="score-num">5</span><span class="score-desc">Fully flexed, tightly. Hypertonia</span></label>
+          </div>
+        </div>
+
+        <!-- Square Window -->
+        <div class="criterion-section">
+          <div class="criterion-header">
+            <span class="criterion-num">2</span>
+            <div class="criterion-name">Square Window <span class="criterion-hint">(wrist flexion angle)</span></div>
+          </div>
+          <div class="score-row score-row-6" role="group" aria-label="Square Window score">
+            <label class="score-opt"><input type="radio" name="squareWindow" value="-1" /><span class="score-num">−1</span><span class="score-desc">&gt;90°</span></label>
+            <label class="score-opt"><input type="radio" name="squareWindow" value="0" /><span class="score-num">0</span><span class="score-desc">90°</span></label>
+            <label class="score-opt"><input type="radio" name="squareWindow" value="1" /><span class="score-num">1</span><span class="score-desc">60°</span></label>
+            <label class="score-opt"><input type="radio" name="squareWindow" value="2" /><span class="score-num">2</span><span class="score-desc">45°</span></label>
+            <label class="score-opt"><input type="radio" name="squareWindow" value="3" /><span class="score-num">3</span><span class="score-desc">30°</span></label>
+            <label class="score-opt"><input type="radio" name="squareWindow" value="4" /><span class="score-num">4</span><span class="score-desc">0°</span></label>
+            <label class="score-opt"><input type="radio" name="squareWindow" value="5" /><span class="score-num">5</span><span class="score-desc">&lt;0° (hyperflexion)</span></label>
+          </div>
+        </div>
+
+        <!-- Arm Recoil -->
+        <div class="criterion-section">
+          <div class="criterion-header">
+            <span class="criterion-num">3</span>
+            <div class="criterion-name">Arm Recoil</div>
+          </div>
+          <div class="score-row score-row-6" role="group" aria-label="Arm Recoil score">
+            <label class="score-opt"><input type="radio" name="armRecoil" value="-1" /><span class="score-num">−1</span><span class="score-desc">None. Remains extended</span></label>
+            <label class="score-opt"><input type="radio" name="armRecoil" value="0" /><span class="score-num">0</span><span class="score-desc">Sluggish; incomplete recoil (&gt;180° angle)</span></label>
+            <label class="score-opt"><input type="radio" name="armRecoil" value="1" /><span class="score-num">1</span><span class="score-desc">Incomplete; slow recoil (100–180°)</span></label>
+            <label class="score-opt"><input type="radio" name="armRecoil" value="2" /><span class="score-num">2</span><span class="score-desc">Brisk recoil (90–100°)</span></label>
+            <label class="score-opt"><input type="radio" name="armRecoil" value="3" /><span class="score-num">3</span><span class="score-desc">Strong recoil (&lt;90°)</span></label>
+            <label class="score-opt"><input type="radio" name="armRecoil" value="4" /><span class="score-num">4</span><span class="score-desc">Very brisk recoil to &lt;90°</span></label>
+            <label class="score-opt"><input type="radio" name="armRecoil" value="5" /><span class="score-num">5</span><span class="score-desc">Immediate, full recoil</span></label>
+          </div>
+        </div>
+
+        <!-- Popliteal Angle -->
+        <div class="criterion-section">
+          <div class="criterion-header">
+            <span class="criterion-num">4</span>
+            <div class="criterion-name">Popliteal Angle</div>
+          </div>
+          <div class="score-row score-row-6" role="group" aria-label="Popliteal Angle score">
+            <label class="score-opt"><input type="radio" name="poplitealAngle" value="-1" /><span class="score-num">−1</span><span class="score-desc">180°</span></label>
+            <label class="score-opt"><input type="radio" name="poplitealAngle" value="0" /><span class="score-num">0</span><span class="score-desc">160°</span></label>
+            <label class="score-opt"><input type="radio" name="poplitealAngle" value="1" /><span class="score-num">1</span><span class="score-desc">140°</span></label>
+            <label class="score-opt"><input type="radio" name="poplitealAngle" value="2" /><span class="score-num">2</span><span class="score-desc">120°</span></label>
+            <label class="score-opt"><input type="radio" name="poplitealAngle" value="3" /><span class="score-num">3</span><span class="score-desc">100°</span></label>
+            <label class="score-opt"><input type="radio" name="poplitealAngle" value="4" /><span class="score-num">4</span><span class="score-desc">90°</span></label>
+            <label class="score-opt"><input type="radio" name="poplitealAngle" value="5" /><span class="score-num">5</span><span class="score-desc">&lt;90°</span></label>
+          </div>
+        </div>
+
+        <!-- Scarf Sign -->
+        <div class="criterion-section">
+          <div class="criterion-header">
+            <span class="criterion-num">5</span>
+            <div class="criterion-name">Scarf Sign</div>
+          </div>
+          <div class="score-row score-row-6" role="group" aria-label="Scarf Sign score">
+            <label class="score-opt"><input type="radio" name="scarfSign" value="-1" /><span class="score-num">−1</span><span class="score-desc">Elbow crosses midline easily; no resistance</span></label>
+            <label class="score-opt"><input type="radio" name="scarfSign" value="0" /><span class="score-num">0</span><span class="score-desc">Elbow to or past midline</span></label>
+            <label class="score-opt"><input type="radio" name="scarfSign" value="1" /><span class="score-num">1</span><span class="score-desc">Elbow near midline</span></label>
+            <label class="score-opt"><input type="radio" name="scarfSign" value="2" /><span class="score-num">2</span><span class="score-desc">Elbow midline</span></label>
+            <label class="score-opt"><input type="radio" name="scarfSign" value="3" /><span class="score-num">3</span><span class="score-desc">Elbow does not reach midline</span></label>
+            <label class="score-opt"><input type="radio" name="scarfSign" value="4" /><span class="score-num">4</span><span class="score-desc">Elbow far from midline</span></label>
+            <label class="score-opt"><input type="radio" name="scarfSign" value="5" /><span class="score-num">5</span><span class="score-desc">Elbow does not pass anterior axillary line</span></label>
+          </div>
+        </div>
+
+        <!-- Heel to Ear -->
+        <div class="criterion-section">
+          <div class="criterion-header">
+            <span class="criterion-num">6</span>
+            <div class="criterion-name">Heel to Ear</div>
+          </div>
+          <div class="score-row score-row-6" role="group" aria-label="Heel to Ear score">
+            <label class="score-opt"><input type="radio" name="heelToEar" value="-1" /><span class="score-num">−1</span><span class="score-desc">Heel easily to ear; knee fully extended</span></label>
+            <label class="score-opt"><input type="radio" name="heelToEar" value="0" /><span class="score-num">0</span><span class="score-desc">Heel to ear with minor resistance</span></label>
+            <label class="score-opt"><input type="radio" name="heelToEar" value="1" /><span class="score-num">1</span><span class="score-desc">Heel close to ear; some resistance</span></label>
+            <label class="score-opt"><input type="radio" name="heelToEar" value="2" /><span class="score-num">2</span><span class="score-desc">Heel halfway to ear</span></label>
+            <label class="score-opt"><input type="radio" name="heelToEar" value="3" /><span class="score-num">3</span><span class="score-desc">Heel to hip level</span></label>
+            <label class="score-opt"><input type="radio" name="heelToEar" value="4" /><span class="score-num">4</span><span class="score-desc">Heel does not reach hip level</span></label>
+            <label class="score-opt"><input type="radio" name="heelToEar" value="5" /><span class="score-num">5</span><span class="score-desc">Heel far from ear; full resistance</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Physical Maturity -->
+      <div class="tool-card">
+        <h2>Physical Maturity</h2>
+        <p class="section-hint">Each criterion scored 0 to +5 (or −1 for extremely premature skin). Select the option that best describes the infant.</p>
+
+        <!-- Skin -->
+        <div class="criterion-section">
+          <div class="criterion-header">
+            <span class="criterion-num">7</span>
+            <div class="criterion-name">Skin</div>
+          </div>
+          <div class="score-row score-row-6" role="group" aria-label="Skin score">
+            <label class="score-opt"><input type="radio" name="skin" value="-1" /><span class="score-num">−1</span><span class="score-desc">Sticky, friable, transparent</span></label>
+            <label class="score-opt"><input type="radio" name="skin" value="0" /><span class="score-num">0</span><span class="score-desc">Gelatinous, red, translucent</span></label>
+            <label class="score-opt"><input type="radio" name="skin" value="1" /><span class="score-num">1</span><span class="score-desc">Smooth, pink; visible veins</span></label>
+            <label class="score-opt"><input type="radio" name="skin" value="2" /><span class="score-num">2</span><span class="score-desc">Superficial peeling ± rash; few veins</span></label>
+            <label class="score-opt"><input type="radio" name="skin" value="3" /><span class="score-num">3</span><span class="score-desc">Cracking; pale areas; rare veins</span></label>
+            <label class="score-opt"><input type="radio" name="skin" value="4" /><span class="score-num">4</span><span class="score-desc">Parchment; deep cracking; no vessels</span></label>
+            <label class="score-opt"><input type="radio" name="skin" value="5" /><span class="score-num">5</span><span class="score-desc">Leathery, cracked, wrinkled</span></label>
+          </div>
+        </div>
+
+        <!-- Lanugo -->
+        <div class="criterion-section">
+          <div class="criterion-header">
+            <span class="criterion-num">8</span>
+            <div class="criterion-name">Lanugo</div>
+          </div>
+          <div class="score-row score-row-6" role="group" aria-label="Lanugo score">
+            <label class="score-opt"><input type="radio" name="lanugo" value="-1" /><span class="score-num">−1</span><span class="score-desc">None (extremely premature)</span></label>
+            <label class="score-opt"><input type="radio" name="lanugo" value="0" /><span class="score-num">0</span><span class="score-desc">None</span></label>
+            <label class="score-opt"><input type="radio" name="lanugo" value="1" /><span class="score-num">1</span><span class="score-desc">Sparse</span></label>
+            <label class="score-opt"><input type="radio" name="lanugo" value="2" /><span class="score-num">2</span><span class="score-desc">Abundant</span></label>
+            <label class="score-opt"><input type="radio" name="lanugo" value="3" /><span class="score-num">3</span><span class="score-desc">Thinning</span></label>
+            <label class="score-opt"><input type="radio" name="lanugo" value="4" /><span class="score-num">4</span><span class="score-desc">Bald areas</span></label>
+            <label class="score-opt"><input type="radio" name="lanugo" value="5" /><span class="score-num">5</span><span class="score-desc">Mostly bald</span></label>
+          </div>
+        </div>
+
+        <!-- Plantar Surface -->
+        <div class="criterion-section">
+          <div class="criterion-header">
+            <span class="criterion-num">9</span>
+            <div class="criterion-name">Plantar Surface</div>
+          </div>
+          <div class="score-row score-row-6" role="group" aria-label="Plantar Surface score">
+            <label class="score-opt"><input type="radio" name="plantarSurface" value="-1" /><span class="score-num">−1</span><span class="score-desc">Heel-toe &lt;40 mm: −2; 40–50 mm: −1</span></label>
+            <label class="score-opt"><input type="radio" name="plantarSurface" value="0" /><span class="score-num">0</span><span class="score-desc">No creases; heel-toe &gt;50 mm</span></label>
+            <label class="score-opt"><input type="radio" name="plantarSurface" value="1" /><span class="score-num">1</span><span class="score-desc">Faint red marks</span></label>
+            <label class="score-opt"><input type="radio" name="plantarSurface" value="2" /><span class="score-num">2</span><span class="score-desc">Anterior transverse crease only</span></label>
+            <label class="score-opt"><input type="radio" name="plantarSurface" value="3" /><span class="score-num">3</span><span class="score-desc">Creases over anterior 2/3</span></label>
+            <label class="score-opt"><input type="radio" name="plantarSurface" value="4" /><span class="score-num">4</span><span class="score-desc">Creases over entire sole</span></label>
+            <label class="score-opt"><input type="radio" name="plantarSurface" value="5" /><span class="score-num">5</span><span class="score-desc">Deep creases; prominent folds</span></label>
+          </div>
+        </div>
+
+        <!-- Breast -->
+        <div class="criterion-section">
+          <div class="criterion-header">
+            <span class="criterion-num">10</span>
+            <div class="criterion-name">Breast</div>
+          </div>
+          <div class="score-row score-row-6" role="group" aria-label="Breast score">
+            <label class="score-opt"><input type="radio" name="breast" value="-1" /><span class="score-num">−1</span><span class="score-desc">Imperceptible</span></label>
+            <label class="score-opt"><input type="radio" name="breast" value="0" /><span class="score-num">0</span><span class="score-desc">Barely perceptible</span></label>
+            <label class="score-opt"><input type="radio" name="breast" value="1" /><span class="score-num">1</span><span class="score-desc">Flat areola; no bud</span></label>
+            <label class="score-opt"><input type="radio" name="breast" value="2" /><span class="score-num">2</span><span class="score-desc">Stippled areola; 1–2 mm bud</span></label>
+            <label class="score-opt"><input type="radio" name="breast" value="3" /><span class="score-num">3</span><span class="score-desc">Raised areola; 3–4 mm bud</span></label>
+            <label class="score-opt"><input type="radio" name="breast" value="4" /><span class="score-num">4</span><span class="score-desc">Full areola; 5–10 mm bud</span></label>
+            <label class="score-opt"><input type="radio" name="breast" value="5" /><span class="score-num">5</span><span class="score-desc">Full areola; &gt;10 mm bud</span></label>
+          </div>
+        </div>
+
+        <!-- Eye / Ear -->
+        <div class="criterion-section">
+          <div class="criterion-header">
+            <span class="criterion-num">11</span>
+            <div class="criterion-name">Eye / Ear</div>
+          </div>
+          <div class="score-row score-row-6" role="group" aria-label="Eye / Ear score">
+            <label class="score-opt"><input type="radio" name="eyeEar" value="-1" /><span class="score-num">−1</span><span class="score-desc">Lids fused loosely (−1) or tightly (−2)</span></label>
+            <label class="score-opt"><input type="radio" name="eyeEar" value="0" /><span class="score-num">0</span><span class="score-desc">Lids open; pinna flat; stays folded</span></label>
+            <label class="score-opt"><input type="radio" name="eyeEar" value="1" /><span class="score-num">1</span><span class="score-desc">Sl. curved pinna; soft; slow recoil</span></label>
+            <label class="score-opt"><input type="radio" name="eyeEar" value="2" /><span class="score-num">2</span><span class="score-desc">Well-curved pinna; soft but ready recoil</span></label>
+            <label class="score-opt"><input type="radio" name="eyeEar" value="3" /><span class="score-num">3</span><span class="score-desc">Formed and firm; instant recoil</span></label>
+            <label class="score-opt"><input type="radio" name="eyeEar" value="4" /><span class="score-num">4</span><span class="score-desc">Thick cartilage; ear stiff</span></label>
+            <label class="score-opt"><input type="radio" name="eyeEar" value="5" /><span class="score-num">5</span><span class="score-desc">Thick cartilage, very stiff</span></label>
+          </div>
+        </div>
+
+        <!-- Genitals -->
+        <div class="criterion-section">
+          <div class="criterion-header">
+            <span class="criterion-num">12</span>
+            <div class="criterion-name">Genitals <span class="criterion-hint">(sex-specific. Select infant's sex first)</span></div>
+          </div>
+
+          <div class="sex-toggle-wrap">
+            <div class="sex-toggle" role="group" aria-label="Select infant sex for genitals criterion">
+              <button type="button" class="sex-btn sex-btn-active" id="sexMaleBtn" data-sex="M" aria-pressed="true">Male</button>
+              <button type="button" class="sex-btn" id="sexFemaleBtn" data-sex="F" aria-pressed="false">Female</button>
+            </div>
+          </div>
+
+          <!-- Male genitals -->
+          <div id="genitals-male">
+            <div class="score-row score-row-6" role="group" aria-label="Genitals (male) score">
+              <label class="score-opt"><input type="radio" name="genitals" value="-1" /><span class="score-num">−1</span><span class="score-desc">Scrotum flat, smooth</span></label>
+              <label class="score-opt"><input type="radio" name="genitals" value="0" /><span class="score-num">0</span><span class="score-desc">Scrotum empty; faint rugae</span></label>
+              <label class="score-opt"><input type="radio" name="genitals" value="1" /><span class="score-num">1</span><span class="score-desc">Testes in upper canal; rare rugae</span></label>
+              <label class="score-opt"><input type="radio" name="genitals" value="2" /><span class="score-num">2</span><span class="score-desc">Testes descending; few rugae</span></label>
+              <label class="score-opt"><input type="radio" name="genitals" value="3" /><span class="score-num">3</span><span class="score-desc">Testes down; good rugae</span></label>
+              <label class="score-opt"><input type="radio" name="genitals" value="4" /><span class="score-num">4</span><span class="score-desc">Testes descended; deep rugae</span></label>
+              <label class="score-opt"><input type="radio" name="genitals" value="5" /><span class="score-num">5</span><span class="score-desc">Testes pendulous; deep rugae</span></label>
+            </div>
+          </div>
+
+          <!-- Female genitals -->
+          <div id="genitals-female" style="display:none">
+            <div class="score-row score-row-6" role="group" aria-label="Genitals (female) score">
+              <label class="score-opt"><input type="radio" name="genitals" value="-1" /><span class="score-num">−1</span><span class="score-desc">Clitoris prominent; labia flat</span></label>
+              <label class="score-opt"><input type="radio" name="genitals" value="0" /><span class="score-num">0</span><span class="score-desc">Clitoris prominent; labia minora small</span></label>
+              <label class="score-opt"><input type="radio" name="genitals" value="1" /><span class="score-num">1</span><span class="score-desc">Clitoris prominent; labia minora enlarging</span></label>
+              <label class="score-opt"><input type="radio" name="genitals" value="2" /><span class="score-num">2</span><span class="score-desc">Clitoris and labia minora equally prominent</span></label>
+              <label class="score-opt"><input type="radio" name="genitals" value="3" /><span class="score-num">3</span><span class="score-desc">Labia majora and minora equally prominent</span></label>
+              <label class="score-opt"><input type="radio" name="genitals" value="4" /><span class="score-num">4</span><span class="score-desc">Labia majora large; labia minora small</span></label>
+              <label class="score-opt"><input type="radio" name="genitals" value="5" /><span class="score-num">5</span><span class="score-desc">Labia majora covers clitoris and labia minora</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:var(--s-5)">
+          <button class="btn btn-primary" id="calcBtn">Calculate</button>
+          <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Results card -->
+      <div class="tool-card" id="resultsCard" style="display:none" role="status" aria-live="polite">
+        <div id="staleNotice" class="stale-notice" hidden>Inputs changed. Recalculate to update these results.</div>
+        <h2>Ballard Score Result</h2>
+        <div id="riskBanner" class="risk-banner"></div>
+        <div class="result-grid" id="resultsGrid"></div>
+        <div class="score-breakdown" id="scoreBreakdown"></div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print</button>
+          <button type="button" class="btn btn-secondary" id="downloadPdfBtn" hidden>Download PDF</button>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data never leaves this device. No accounts. No servers. No tracking.
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions About the New Ballard Score</h2>
+
+      <div class="faq-item">
+        <button class="faq-question">What is the New Ballard Score?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The <strong>New Ballard Score (NBS)</strong> is a validated neonatal assessment tool for estimating gestational age based on physical and neuromuscular maturity. It was published by Ballard JL et al. in 1991 and expanded the original 1979 Ballard score to include extremely premature infants (as early as 20 weeks GA).</p>
+          <p>It consists of 12 criteria. 6 neuromuscular (posture, square window, arm recoil, popliteal angle, scarf sign, heel-to-ear) and 6 physical (skin, lanugo, plantar surface, breast, eye/ear, genitals). Each scored −1 to +5. Total score maps to estimated gestational age.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">When should the Ballard Score be performed?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The NBS is ideally performed within the first <strong>12–96 hours of life</strong>. Assessment before 12 hours may underestimate neuromuscular maturity (tone and flexion continue to recover from birth). Assessment after 96 hours may overestimate GA due to increasing tone with postnatal adaptation. Accuracy is ±2 weeks in most clinical settings.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">How accurate is the New Ballard Score?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The NBS is accurate to approximately <strong>±2 weeks</strong> of gestational age in trained hands. It has the highest accuracy when performed by experienced examiners between 12–96 hours of life. First-trimester ultrasound remains the most accurate method of gestational age determination when available. The NBS is most useful when prenatal dating is uncertain or unavailable.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">What is the score range and how does it map to gestational age?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>The New Ballard Score ranges from <strong>−10 to +50</strong>. Each 5-point increment corresponds to approximately 2 weeks of gestational age:</p>
+          <ul>
+            <li>Score −10 to −5: ~20 weeks</li>
+            <li>Score 0–5: ~24 weeks</li>
+            <li>Score 10–15: ~28 weeks</li>
+            <li>Score 20–25: ~32 weeks</li>
+            <li>Score 30–35: ~36 weeks</li>
+            <li>Score 40–45: ~40 weeks</li>
+            <li>Score 45–50: ~42 weeks</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">What limits the accuracy of the Ballard Score?<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="faq-answer">
+          <p>Factors that can reduce accuracy include: sedated or ill infants (reduced tone), growth restriction (may appear more mature than actual GA), timing of assessment (too early or too late), examiner experience, and infants with neuromuscular disorders. The NBS should not substitute for reliable first-trimester ultrasound dating when available.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="related-tools-placeholder"></div>
+
+  <footer class="tool-footer">
+    <div class="container tool-footer-inner">
+      <p>Reference: <a href="https://pubmed.ncbi.nlm.nih.gov/1880657/" target="_blank" rel="noopener">Ballard JL et al. New Ballard Score, expanded to include extremely premature infants. J Pediatr 1991;119(3):417-423</a>. Public domain clinical scoring system.</p>
+      <p class="disclaimer">For clinical decision support only. Not a substitute for clinical judgment. Verify against current guidelines and your institution's protocols.</p>
+      <p class="footer-legal-links"><a href="/guides/">Clinical Guides</a> <span aria-hidden="true">|</span> <a href="/terms/">Terms &amp; Medical Disclaimer</a> <span aria-hidden="true">|</span> <a href="/privacy/">Privacy Policy</a></p>
+      <p class="footer-disclaimer-short">Not medical advice. Always consult a qualified healthcare provider.</p>
+    </div>
+  </footer>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the New Ballard Score?","acceptedAnswer":{"@type":"Answer","text":"The New Ballard Score (NBS) is a validated 12-criterion neonatal assessment tool (6 neuromuscular + 6 physical) for estimating gestational age in newborns including extremely premature infants. Published by Ballard JL et al. 1991."}},{"@type":"Question","name":"When should the Ballard Score be performed?","acceptedAnswer":{"@type":"Answer","text":"Ideally within 12–96 hours of life. Assessment before 12 hours may underestimate neuromuscular maturity; after 96 hours may overestimate GA. Accuracy is ±2 weeks."}},{"@type":"Question","name":"How accurate is the New Ballard Score?","acceptedAnswer":{"@type":"Answer","text":"Accurate to approximately ±2 weeks in trained examiners performing the score between 12–96 hours of life. First-trimester ultrasound remains more accurate when available."}},{"@type":"Question","name":"What is the score range and gestational age mapping?","acceptedAnswer":{"@type":"Answer","text":"Score ranges from -10 to +50. Each 5-point increment is approximately 2 weeks GA. Score -10 = ~20 wk, 0 = ~24 wk, 10 = ~28 wk, 20 = ~32 wk, 30 = ~36 wk, 40 = ~40 wk, 50 = ~44 wk."}},{"@type":"Question","name":"What limits the accuracy of the Ballard Score?","acceptedAnswer":{"@type":"Answer","text":"Sedation, illness, growth restriction, timing of assessment, examiner experience, and neuromuscular disorders can all reduce accuracy. NBS should not substitute for reliable first-trimester ultrasound."}}]}
+  </script>
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TinyHumanMD","item":"https://tinyhumanmd.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://tinyhumanmd.com/calculators/"},{"@type":"ListItem","position":3,"name":"New Ballard Score","item":"https://tinyhumanmd.com/calculators/ballard/"}]}
+  </script>
+  <!-- Structured Data: MedicalWebPage -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MedicalWebPage","name":"New Ballard Score. Gestational Age Estimation Calculator","description":"New Ballard Score gestational age estimation calculator. 6 neuromuscular + 6 physical maturity criteria. Validated for newborns including extremely premature infants.","url":"https://tinyhumanmd.com/calculators/ballard/","inLanguage":"en-US","isAccessibleForFree":true,"about":[{"@type":"MedicalCondition","name":"Prematurity","dateModified":"2026-06-15"},{"@type":"MedicalCondition","name":"Gestational Age Assessment"},{"@type":"MedicalCondition","name":"Neonatal Assessment"}],"specialty":{"@type":"MedicalSpecialty","name":"Neonatology"}}
+  </script>
+
+  <script src="../../shared/i18n.js"></script>
+  <script src="/calculators/calculators-manifest.js"></script>
+  <script src="../../shared/nav.js"></script>
+  <script src="https://js.sentry-cdn.com/680967d9311d86ef36d47e5a0363c6ab.min.js" crossorigin="anonymous" data-lazy="no"></script>
+  <script src="/shared/sentry.js"></script>
+  <script src="../../shared/analytics-config.js"></script>
+  <script src="../../shared/analytics.js"></script>
+  <script src="../../shared/seo.js"></script>
+  <script src="../../shared/pdf.js"></script>
+  <script src="ballard.js"></script>
+  <script defer src="/shared/sw-register.js"></script>
+</body>
+</html>
