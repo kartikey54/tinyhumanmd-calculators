@@ -1,0 +1,64 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Kartikey Sharma",
+    "email": "sharmakartikey54@gmail.com",
+    "description": "Independent maintainer of the TinyHumanMD pediatric calculators. I am a software and infrastructure engineer, not a clinician. Clinical content is taken from cited published guidelines and any change to it needs a cited source and clinical review.",
+    "webpageUrl": {
+      "url": "https://tinyhumanmd.com"
+    }
+  },
+  "projects": [
+    {
+      "guid": "tinyhumanmd-calculators",
+      "name": "TinyHumanMD Calculators",
+      "description": "Nineteen free pediatric clinical calculators (growth, bilirubin, dosing, eGFR, PECARN head injury, APGAR, Ballard and others) written as plain HTML, CSS and JavaScript with no build step, no server and no tracking. Each page cites its primary source. 609 unit tests pass. New project: released as open source under Apache-2.0 on 2026-12-16, no outside contributors yet. The live site tinyhumanmd.com had 106,583 Cloudflare page views in the 30 days to 15 Dec 2026 (page views, not visitors; many are automated crawlers).",
+      "webpageUrl": {
+        "url": "https://tinyhumanmd.com"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/kartikey54/tinyhumanmd-calculators",
+        "wellKnown": "https://github.com/kartikey54/tinyhumanmd-calculators/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "healthcare",
+        "medical",
+        "pediatrics",
+        "clinical-decision-support",
+        "calculators",
+        "javascript",
+        "accessibility",
+        "i18n"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "other-after-acceptance",
+        "type": "other",
+        "description": "Payment details are provided directly to FLOSS/fund after acceptance."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "maintenance-year-1",
+        "status": "active",
+        "name": "One year of maintenance and review",
+        "description": "FLOSS/fund minimum for one year. Maintainer time to keep the calculators current, coordinate clinical-reference review of changes, pay for hosting, and make accessibility and translation fixes.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": [
+          "other-after-acceptance"
+        ]
+      }
+    ]
+  }
+}
